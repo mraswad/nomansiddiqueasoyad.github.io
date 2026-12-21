@@ -1,174 +1,126 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The personal student portfolio of Noman Siddique Asoyad.">
-    <title>Noman Siddique Asoyad | Student Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noman Siddique Asoyad — Automobile Engineering student, curious learner and aspiring engineer.">
+  <meta name="theme-color" content="#10110f">
+  <title>Noman Siddique Asoyad | Automobile Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<header class="navbar">
-    <a href="#" class="logo">NSA.</a>
-
-    <button id="theme-toggle" class="theme-btn">🌙</button><nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+  <div class="progress-track"><span id="scroll-progress"></span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Noman home">noman<span>.</span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="#home" data-en="Home" data-bn="হোম">Home</a>
+      <a href="#about" data-en="About" data-bn="পরিচিতি">About</a>
+      <a href="#education" data-en="Education" data-bn="শিক্ষা">Education</a>
+      <a href="#skills" data-en="Skills" data-bn="দক্ষতা">Skills</a>
+      <a href="#projects" data-en="Projects" data-bn="প্রজেক্ট">Projects</a>
+      <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
     </nav>
-</header>
-        <a href="#" class="logo">NSA.</a>
-
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-           
-<section class="section" id="education">
-    <p class="eyebrow">02 — EDUCATION</p>
-    <h2>My Academic Journey.</h2>
-
-    <div class="card">
-        <p class="eyebrow">CURRENT EDUCATION</p>
-        <h3>Diploma in Engineering</h3>
-        <h4>Automobile Engineering</h4>
-        <p>Mawts Institute of Technology</p>
-        <p>Currently studying — 3rd Semester</p>
-        <p>Bangladesh</p>
+    <div class="header-actions">
+      <button class="icon-btn" id="language-toggle" aria-label="Switch language" title="বাংলা / English">বাং</button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">☾</button>
     </div>
-</section>
+  </header>
 
-          
-<section class="section" id="skills">
-    <p class="eyebrow">03 — SKILLS & EXPERTISE</p>
-    <h2>My Technical Interests.</h2>
-    <p>
-        Exploring engineering, automotive technology and digital skills.
-    </p>
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <div class="availability"><span class="pulse"></span><span data-en="STUDENT PORTFOLIO · BANGLADESH" data-bn="শিক্ষার্থী পোর্টফোলিও · বাংলাদেশ">STUDENT PORTFOLIO · BANGLADESH</span></div>
+        <p class="hero-kicker" data-en="Hello, I'm" data-bn="হ্যালো, আমি">Hello, I'm</p>
+        <h1>Noman Siddique <span>Asoyad.</span></h1>
+        <p class="hero-role"><span class="role-mark">✳</span> <span data-en="Automobile Engineering Student" data-bn="অটোমোবাইল ইঞ্জিনিয়ারিং শিক্ষার্থী">Automobile Engineering Student</span></p>
+        <p class="hero-description" data-en="Curious about how things move, work and evolve. I’m learning automotive systems, engineering fundamentals and digital skills—one step at a time." data-bn="যন্ত্র কীভাবে চলে, কাজ করে এবং উন্নত হয়—তা জানতে আগ্রহী। ধাপে ধাপে অটোমোটিভ সিস্টেম, ইঞ্জিনিয়ারিংয়ের ভিত্তি ও ডিজিটাল দক্ষতা শিখছি।">Curious about how things move, work and evolve. I’m learning automotive systems, engineering fundamentals and digital skills—one step at a time.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects" data-en="Explore my work ↗" data-bn="আমার কাজ দেখুন ↗">Explore my work ↗</a>
+          <a class="button button-quiet" href="#contact" data-en="Get in touch" data-bn="যোগাযোগ করুন">Get in touch</a>
+        </div>
+        <div class="hero-meta"><span>📍 Bangladesh</span><span>·</span><span data-en="Always learning" data-bn="শিখছি প্রতিনিয়ত">Always learning</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Automotive engineering inspired illustration">
+        <div class="art-grid"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="engine-symbol">
+          <div class="engine-top"></div><div class="engine-body"><span></span><span></span><span></span></div>
+          <div class="engine-base"></div><div class="engine-pipe"></div>
+        </div>
+        <div class="art-label label-top">AUTOMOTIVE / 01</div>
+        <div class="art-label label-bottom">LEARN · BUILD · IMPROVE</div>
+        <div class="art-stamp">N<span>.</span></div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span><span data-en="SCROLL TO EXPLORE" data-bn="আরও জানতে স্ক্রল করুন">SCROLL TO EXPLORE</span></a>
+    </section>
 
-    <div class="skills">
+    <section class="content-section section-shell" id="about">
+      <div class="section-heading reveal"><p class="eyebrow">01 / ABOUT</p><h2 data-en="A little about <em>me.</em>" data-bn="আমার <em>সম্পর্কে।</em>">A little about <em>me.</em></h2></div>
+      <div class="about-layout">
+        <p class="about-lead reveal" data-en="I’m an Automobile Engineering student with a genuine interest in automotive technology, mechanical systems and practical learning." data-bn="আমি অটোমোবাইল ইঞ্জিনিয়ারিংয়ের শিক্ষার্থী। অটোমোটিভ প্রযুক্তি, মেকানিক্যাল সিস্টেম এবং হাতে-কলমে শেখার প্রতি আমার আগ্রহ রয়েছে।">I’m an Automobile Engineering student with a genuine interest in automotive technology, mechanical systems and practical learning.</p>
+        <div class="about-detail reveal"><p data-en="I enjoy exploring how vehicle components work together, strengthening my technical foundation and developing useful digital skills. My goal is to keep learning, gain practical experience and grow into a capable engineer." data-bn="গাড়ির বিভিন্ন যন্ত্রাংশ কীভাবে একসঙ্গে কাজ করে তা জানতে, প্রযুক্তিগত ভিত্তি মজবুত করতে এবং দরকারি ডিজিটাল দক্ষতা অর্জন করতে ভালো লাগে। নিয়মিত শেখা, বাস্তব অভিজ্ঞতা অর্জন এবং একজন দক্ষ ইঞ্জিনিয়ার হিসেবে নিজেকে গড়ে তোলাই আমার লক্ষ্য।">I enjoy exploring how vehicle components work together, strengthening my technical foundation and developing useful digital skills. My goal is to keep learning, gain practical experience and grow into a capable engineer.</p>
+          <div class="mini-facts"><div><strong>01</strong><span>Curiosity</span></div><div><strong>02</strong><span>Consistency</span></div><div><strong>03</strong><span>Growth</span></div></div>
+        </div>
+      </div>
+    </section>
 
-        <span>Automotive Engineering</span>
-        <span>Automotive Engine Systems</span>
-        <span>Vehicle Maintenance</span>
-        <span>Basic Electronics</span>
-        <span>Computer Applications</span>
-        <span>Microsoft Office</span>
-        <span>Web Development</span>
-        <span>Technical Learning</span>
+    <section class="content-section section-shell" id="education">
+      <div class="section-heading reveal"><p class="eyebrow">02 / EDUCATION</p><h2 data-en="The learning <em>journey.</em>" data-bn="শেখার <em>যাত্রা।</em>">The learning <em>journey.</em></h2></div>
+      <article class="education-card reveal">
+        <div class="education-index">CURRENT<br>STUDY</div>
+        <div class="education-info"><p class="card-kicker">DIPLOMA IN ENGINEERING</p><h3>Automobile Engineering</h3><p class="institution">Mawts Institute of Technology · Bangladesh</p><p class="education-note" data-en="Currently studying — 3rd Semester" data-bn="বর্তমানে অধ্যয়নরত — ৩য় সেমিস্টার">Currently studying — 3rd Semester</p></div>
+        <span class="status-pill"><i></i><span data-en="In progress" data-bn="চলমান">In progress</span></span>
+      </article>
+    </section>
 
+    <section class="content-section section-shell" id="skills">
+      <div class="section-heading reveal"><p class="eyebrow">03 / SKILLS & INTERESTS</p><h2 data-en="What I’m <em>exploring.</em>" data-bn="যেসব বিষয়ে <em>শিখছি।</em>">What I’m <em>exploring.</em></h2></div>
+      <p class="section-intro reveal" data-en="Areas I’m interested in learning and developing. These are learning interests, not claims of professional mastery." data-bn="যেসব বিষয়ে শিখতে ও দক্ষতা বাড়াতে আগ্রহী। এগুলো শেখার ক্ষেত্র—পেশাগত দক্ষতার দাবি নয়।">Areas I’m interested in learning and developing. These are learning interests, not claims of professional mastery.</p>
+      <div class="skill-grid">
+        <article class="skill-card reveal"><span class="skill-number">01</span><div class="skill-icon">⚙</div><h3>Automotive Engineering</h3><p>Vehicle systems, components and engineering fundamentals.</p></article>
+        <article class="skill-card reveal"><span class="skill-number">02</span><div class="skill-icon">⌁</div><h3>Engine Systems</h3><p>Understanding engine parts, operation and maintenance basics.</p></article>
+        <article class="skill-card reveal"><span class="skill-number">03</span><div class="skill-icon">⌘</div><h3>Computer Applications</h3><p>Building confidence with everyday productivity tools.</p></article>
+        <article class="skill-card reveal"><span class="skill-number">04</span><div class="skill-icon">〈/〉</div><h3>Web Development</h3><p>Learning to create useful websites with HTML, CSS and JavaScript.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section section-shell" id="projects">
+      <div class="section-heading reveal"><p class="eyebrow">04 / SELECTED WORK</p><h2 data-en="Learning through <em>doing.</em>" data-bn="কাজের মাধ্যমে <em>শেখা।</em>">Learning through <em>doing.</em></h2></div>
+      <p class="section-intro reveal" data-en="A starting collection of my learning activities and personal work. I’ll add more as I complete them." data-bn="আমার শেখার কাজ ও ব্যক্তিগত কাজের প্রাথমিক সংগ্রহ। নতুন কাজ শেষ হলে এখানে যোগ করব।">A starting collection of my learning activities and personal work. I’ll add more as I complete them.</p>
+      <div class="project-grid">
+        <article class="project-card reveal"><div class="project-visual project-visual-engine"><span>PROJECT / 01</span><div class="project-gear">⚙</div><small>AUTOMOTIVE STUDIES</small></div><div class="project-copy"><p class="card-kicker">ACADEMIC LEARNING</p><h3>Automotive Engineering Studies</h3><p>Exploring automotive engine systems, vehicle components and mechanical engineering concepts.</p><span class="project-tag">Ongoing learning</span></div></article>
+        <article class="project-card reveal"><div class="project-visual project-visual-web"><span>PROJECT / 02</span><div class="code-art">&lt; <b>n</b> /&gt;</div><small>PERSONAL WEB PROJECT</small></div><div class="project-copy"><p class="card-kicker">WEB DEVELOPMENT</p><h3>Personal Portfolio Website</h3><p>Creating a personal online space using HTML, CSS and JavaScript, hosted with GitHub Pages.</p><span class="project-tag">Personal project</span></div></article>
+      </div>
+    </section>
+
+    <section class="lab-section section-shell">
+      <div class="lab-copy reveal"><p class="eyebrow">05 / MINI ENGINEERING LAB</p><h2 data-en="Curiosity starts with <em>questions.</em>" data-bn="কৌতূহল শুরু হয় <em>প্রশ্ন থেকে।</em>">Curiosity starts with <em>questions.</em></h2><p data-en="Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed." data-bn="একটি বিষয় বেছে নিয়ে সংক্ষিপ্ত নোট দেখুন। এটি একটি ছোট অফলাইন ইন্টারঅ্যাকটিভ ফিচার—কোনো API বা পেইড সার্ভিস লাগবে না।">Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed.</p></div>
+      <div class="lab-widget reveal"><div class="lab-tabs" role="tablist" aria-label="Engineering topics"><button class="lab-tab active" data-topic="engine">Engine</button><button class="lab-tab" data-topic="brakes">Brakes</button><button class="lab-tab" data-topic="transmission">Transmission</button></div><div class="lab-note"><span class="lab-note-icon" id="lab-icon">⚙</span><h3 id="lab-title">Engine basics</h3><p id="lab-text">An engine converts energy from fuel into mechanical power. Learning the four-stroke cycle is a useful starting point for understanding many petrol engines.</p></div><p class="lab-footnote">A small learning resource · Not a repair guide</p></div>
+    </section>
+
+    <section class="contact-section section-shell" id="contact">
+      <div class="contact-inner reveal"><p class="eyebrow">06 / GET IN TOUCH</p><h2 data-en="Have a project or <em>idea?</em>" data-bn="কোনো প্রজেক্ট বা <em>আইডিয়া আছে?</em>">Have a project or <em>idea?</em></h2><p data-en="I’m always open to learning, connecting and exchanging ideas. Feel free to reach out." data-bn="নতুন কিছু শেখা, যোগাযোগ করা এবং আইডিয়া বিনিময়ে আমি আগ্রহী। নির্দ্বিধায় যোগাযোগ করুন।">I’m always open to learning, connecting and exchanging ideas. Feel free to reach out.</p><a class="button button-primary" href="mailto:mraswad8@email.com">Send an email ↗</a><small class="email-note">Email currently set to mraswad8@email.com — update this if it is not your real address.</small></div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell"><a class="brand" href="#home">noman<span>.</span></a><p>© <span id="year"></span> Noman Siddique Asoyad. <span data-en="Made with curiosity." data-bn="কৌতূহল নিয়ে তৈরি।">Made with curiosity.</span></p><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
+
+  <button class="assistant-launcher" id="assistant-launcher" aria-label="Open portfolio assistant">✳</button>
+  <aside class="assistant-panel" id="assistant-panel" aria-label="Portfolio assistant" aria-hidden="true">
+    <div class="assistant-head"><div><span class="assistant-dot"></span><strong>Noman's Portfolio Guide</strong></div><button id="assistant-close" aria-label="Close assistant">×</button></div>
+    <p class="assistant-greeting">Hi! I can help you explore this portfolio. Choose a question:</p>
+    <div class="assistant-questions">
+      <button data-answer="Noman is an Automobile Engineering student at Mawts Institute of Technology in Bangladesh, currently studying in the 3rd semester.">What does Noman study?</button>
+      <button data-answer="Noman is interested in automotive engineering, engine systems, vehicle maintenance, computer applications and web development.">What are his interests?</button>
+      <button data-answer="You can use the email button in the Contact section. Please verify the email address before sending.">How can I contact him?</button>
     </div>
-</section>
-
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero" id="home">
-            <p class="eyebrow">STUDENT PORTFOLIO</p>
-
-            <h1>Hello, I'm <span>Noman Siddique Asoyad.</span></h1>
-
-            <p class="description">
-                An Automobile Engineering student passionate about
-                technology, engineering and continuous learning.
-            </p>
-
-            <div class="buttons">
-                <a href="#about" class="primary-btn">Explore My Profile</a>
-                <a href="#contact" class="secondary-btn">Contact Me</a>
-            </div>
-
-            <p class="location">Based in Bangladesh 🇧🇩</p>
-        </section>
-
-        <section class="about section" id="about">
-            <p class="eyebrow">01 — ABOUT ME</p>
-            <h2>A little about myself.</h2>
-            <p>
-                I am an Automobile Engineering student interested in
-                automotive systems, modern technology and practical skills.
-                I enjoy learning new things and developing myself every day.
-            </p>
-        </section>
-
-        <section class="section" id="education">
-            <p class="eyebrow">02 — EDUCATION</p>
-            <h2>My Education.</h2>
-            <div class="card">
-                <h3>Diploma in Automobile Engineering</h3>
-                <p>Currently Studying</p>
-                <p>Bangladesh</p>
-            </div>
-        </section>
-
-        <section class="section" id="skills">
-            <p class="eyebrow">03 — SKILLS & INTERESTS</p>
-            <h2>Things I am learning.</h2>
-            <div class="skills">
-                <span>Automobile Engineering</span>
-                <span>Automotive Systems</span>
-                <span>Computer Skills</span>
-                <span>Technology</span>
-                <span>Web Development</span>
-            </div>
-        </section>
-
-        <
-<section class="section" id="projects">
-
-    <p class="eyebrow">04 — MY WORK</p>
-
-    <h2>Projects & Learning.</h2>
-
-    <p>
-        A collection of my academic work, practical learning
-        and personal experiments.
-    </p>
-
-    <div class="card">
-        <p class="eyebrow">PROJECT 01</p>
-        <h3>Automotive Engineering Studies</h3>
-        <p>
-            Exploring automotive engine systems, vehicle
-            components and mechanical engineering concepts.
-        </p>
-        <span>Academic Learning</span>
-    </div>
-
-    <div class="card">
-        <p class="eyebrow">PROJECT 02</p>
-        <h3>Personal Portfolio Website</h3>
-        <p>
-            Building my own professional website using
-            HTML, CSS and JavaScript.
-        </p>
-        <span>Web Development</span>
-    </div>
-
-</section>
-
-            <p class="eyebrow">04 — GET IN TOUCH</p>
-            <h2>Let's connect.</h2>
-            <p>Feel free to connect with me.</p>
-            <a href="mailto:your@email.com" class="primary-btn">
-                Send Me an Email
-            </a>
-        </section>
-    </main>
-
-    <footer>
-        <p>© 2026 Noman Siddique Asoyad. All rights reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
+    <div class="assistant-answer" id="assistant-answer">Select a question above to see an answer.</div>
+    <small>Offline portfolio guide · No AI API required</small>
+  </aside>
 </body>
 </html>
