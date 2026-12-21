@@ -22,7 +22,6 @@
       <a href="#about" data-en="About" data-bn="পরিচিতি">About</a>
       <a href="#education" data-en="Education" data-bn="শিক্ষা">Education</a>
       <a href="#skills" data-en="Skills" data-bn="দক্ষতা">Skills</a>
-      <a href="#cooling-lab" data-en="Cooling Lab" data-bn="কুলিং ল্যাব">Cooling Lab</a>
       <a href="#projects" data-en="Projects" data-bn="প্রজেক্ট">Projects</a>
       <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
     </nav>
@@ -90,22 +89,8 @@
       </div>
     </section>
 
-    <section class="content-section section-shell cooling-feature" id="cooling-lab">
-      <div class="section-heading reveal"><p class="eyebrow">04 / ENGINE SYSTEMS · INTERACTIVE LAB</p><h2 data-en="Explore the <em>cooling system.</em>" data-bn="ইঞ্জিনের <em>কুলিং সিস্টেম দেখুন।</em>">Explore the <em>cooling system.</em></h2></div>
-      <div class="cooling-feature-card reveal">
-        <div class="cooling-feature-art" aria-hidden="true"><span>◉</span><i></i><b>°C</b></div>
-        <div class="cooling-feature-copy">
-          <p class="card-kicker">INTERACTIVE AUTOMOTIVE SIMULATOR</p>
-          <h3>Engine Cooling Lab</h3>
-          <p data-en="Explore how coolant circulates through the engine, thermostat, radiator, water pump and fan. Adjust RPM, engine load, vehicle speed and ambient temperature, then compare a classic mechanical setup with predictive Smart AI control." data-bn="ইঞ্জিন, থার্মোস্ট্যাট, রেডিয়েটর, ওয়াটার পাম্প ও ফ্যানের মধ্যে কুল্যান্ট কীভাবে চলাচল করে তা দেখুন। RPM, ইঞ্জিন লোড, গাড়ির গতি ও বাইরের তাপমাত্রা পরিবর্তন করুন এবং ক্লাসিক মেকানিক্যাল সিস্টেমের সঙ্গে স্মার্ট AI কন্ট্রোল তুলনা করুন।">Explore how coolant circulates through the engine, thermostat, radiator, water pump and fan. Adjust RPM, engine load, vehicle speed and ambient temperature, then compare a classic mechanical setup with predictive Smart AI control.</p>
-          <a class="button button-primary" href="engine-cooling-lab.html" data-en="Launch Cooling Simulator ↗" data-bn="কুলিং সিমুলেটর চালু করুন ↗">Launch Cooling Simulator ↗</a>
-          <span class="cooling-feature-note">HTML · CSS · JavaScript · English / বাংলা</span>
-        </div>
-      </div>
-    </section>
-
     <section class="content-section section-shell" id="projects">
-      <div class="section-heading reveal"><p class="eyebrow">05 / SELECTED WORK</p><h2 data-en="Learning through <em>doing.</em>" data-bn="কাজের মাধ্যমে <em>শেখা।</em>">Learning through <em>doing.</em></h2></div>
+      <div class="section-heading reveal"><p class="eyebrow">04 / SELECTED WORK</p><h2 data-en="Learning through <em>doing.</em>" data-bn="কাজের মাধ্যমে <em>শেখা।</em>">Learning through <em>doing.</em></h2></div>
       <p class="section-intro reveal" data-en="A starting collection of my learning activities and personal work. I’ll add more as I complete them." data-bn="আমার শেখার কাজ ও ব্যক্তিগত কাজের প্রাথমিক সংগ্রহ। নতুন কাজ শেষ হলে এখানে যোগ করব।">A starting collection of my learning activities and personal work. I’ll add more as I complete them.</p>
       <div class="project-grid">
         <article class="project-card reveal"><div class="project-visual project-visual-engine"><span>PROJECT / 01</span><div class="project-gear">⚙</div><small>AUTOMOTIVE STUDIES</small></div><div class="project-copy"><p class="card-kicker">ACADEMIC LEARNING</p><h3>Automotive Engineering Studies</h3><p>Exploring automotive engine systems, vehicle components and mechanical engineering concepts.</p><span class="project-tag">Ongoing learning</span></div></article>
@@ -114,7 +99,7 @@
     </section>
 
     <section class="content-section section-shell engine-section" id="engine">
-      <div class="section-heading reveal"><p class="eyebrow">06 / ENGINE CYCLE</p><h2 data-en="How a petrol engine <em>works.</em>" data-bn="পেট্রল ইঞ্জিন কীভাবে <em>চলে।</em>">How a petrol engine <em>works.</em></h2></div>
+      <div class="section-heading reveal"><p class="eyebrow">05 / ENGINE CYCLE</p><h2 data-en="How a petrol engine <em>works.</em>" data-bn="পেট্রল ইঞ্জিন কীভাবে <em>চলে।</em>">How a petrol engine <em>works.</em></h2></div>
       <p class="section-intro reveal" data-en="A single-cylinder four-stroke engine, animated. One full cycle takes two crankshaft rotations (720°), and only one of the four strokes produces power." data-bn="একটি সিঙ্গেল-সিলিন্ডার ফোর-স্ট্রোক ইঞ্জিনের অ্যানিমেশন। একটি সম্পূর্ণ চক্রে ক্র্যাঙ্কশাফট দুইবার (৭২০°) ঘোরে, আর চারটি স্ট্রোকের মধ্যে শুধু একটি থেকেই শক্তি পাওয়া যায়।">A single-cylinder four-stroke engine, animated. One full cycle takes two crankshaft rotations (720°), and only one of the four strokes produces power.</p>
 
       <div class="engine-sim reveal" id="engine-sim">
@@ -222,14 +207,384 @@
         </div>
       </div>
     </section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engine Cooling Lab</title>
+<meta name="claude:search" content="Interactive engine water-cooling simulator. Drag RPM, load, speed and ambient sliders and watch coolant flow through the engine, thermostat, radiator, pump and fan with live gauges. Compare a classic mechanical system with a predictive Smart AI controller. Dark neon sci-fi dashboard, English and Bengali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c0b;--panel:#111513;--panel2:#161c19;--line:rgba(255,255,255,.08);--text:#e8f1ee;--mute:#8aa09a;--cyan:#22e6ff;--mint:#4dffb0;--amber:#ffb940;--red:#ff4d3d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#0f2a2e55,transparent),var(--bg);color:var(--text);font:15px/1.55 Inter,"Noto Sans Bengali",system-ui,sans-serif}
+h1,h2,h3,.mono{font-family:Orbitron,"Noto Sans Bengali",sans-serif;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+h1{margin:4px 0 6px;font-size:clamp(24px,4.4vw,40px);font-weight:700;background:linear-gradient(90deg,#fff,var(--cyan) 60%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:0;max-width:640px}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 14px #22e6ff33}
+.btn.on{border-color:var(--cyan);background:#0e2a30;color:var(--cyan)}
+.btn.warn.on{border-color:var(--red);background:#2a1210;color:var(--red)}
+</style>
+<div class="wrap">
+<div class="top">
+  <div>
+    <div class="eyebrow">Automobile Engineering · Mini Lab</div>
+    <h1 data-i18n="title">Engine Cooling Lab</h1>
+    <p class="sub" data-i18n="sub">Live water-cooling simulator — classic vs. Smart AI thermal control</p>
+  </div>
+  <button class="btn" id="lang" type="button">বাং</button>
+</div>
+
+<style>
+.sim{background:linear-gradient(180deg,var(--panel),#0d110f);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 0 40px #22e6ff12}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.badge{font-family:Orbitron,sans-serif;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid currentColor;color:var(--mint);letter-spacing:.1em}
+.badge.cold{color:var(--cyan)}.badge.hot{color:var(--amber)}.badge.crit{color:var(--red);animation:pulse .6s infinite alternate}
+.badge2{color:var(--amber);border:1px dashed var(--amber);padding:4px 10px;border-radius:99px;font-size:12px;display:none}
+@keyframes pulse{to{box-shadow:0 0 18px var(--red)}}
+canvas#cv{display:block;width:100%;aspect-ratio:2/1}
+.gauges{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.g{background:var(--panel);padding:12px 14px}
+.g small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.g b{font-family:Orbitron,sans-serif;font-size:20px;font-weight:500}
+.g span{color:var(--mute);font-size:12px;margin-left:3px}
+@media(max-width:820px){.gauges{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.gauges{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div class="sim">
+  <div class="hud">
+    <span class="badge" id="status">OPTIMAL</span>
+    <span class="badge2" id="limp" data-i18n="limp">POWER LIMIT</span>
+    <span class="mono" style="font-size:12px;color:var(--mute)" id="modeTag"></span>
+  </div>
+  <canvas id="cv" aria-label="Animated engine cooling loop"></canvas>
+  <div class="gauges">
+    <div class="g"><small data-i18n="g_cool">Coolant</small><b id="gTc">--</b><span>°C</span></div>
+    <div class="g"><small data-i18n="g_metal">Engine metal</small><b id="gTe">--</b><span>°C</span></div>
+    <div class="g"><small data-i18n="g_flow">Flow</small><b id="gF">--</b><span>L/min</span></div>
+    <div class="g"><small data-i18n="g_press">Pressure</small><b id="gP">--</b><span>bar</span></div>
+    <div class="g"><small data-i18n="g_pow">Pump + fan power</small><b id="gW">--</b><span>W</span></div>
+    <div class="g"><small data-i18n="g_level">Coolant level</small><b id="gL">--</b><span>%</span></div>
+  </div>
+</div>
+
+<style>
+.panel{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:860px){.panel{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin:0 0 12px;font-size:14px;color:var(--cyan);font-weight:500}
+.row{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+@media(max-width:480px){.row{grid-template-columns:1fr 64px}.row label{grid-column:1/-1}}
+.row output{text-align:right;font-family:Orbitron,sans-serif;font-size:13px;color:var(--mint)}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+canvas#trace{width:100%;height:110px;display:block;margin-top:6px;border-radius:10px;background:#0b0f0d;border:1px solid var(--line)}
+.note{color:var(--mute);font-size:12.5px;margin:8px 0 0}
+</style>
+<div class="panel">
+  <div class="card">
+    <h3 data-i18n="c_drive">DRIVING CONDITIONS</h3>
+    <div class="chips">
+      <button class="btn" type="button" data-sc="idle" data-i18n="s_idle">Idle</button>
+      <button class="btn" type="button" data-sc="city" data-i18n="s_city">City</button>
+      <button class="btn" type="button" data-sc="hwy" data-i18n="s_hwy">Highway</button>
+      <button class="btn" type="button" data-sc="track" data-i18n="s_track">Track</button>
+    </div>
+    <div class="row"><label for="rpm" data-i18n="l_rpm">Engine RPM</label><input id="rpm" type="range" min="800" max="7000" step="50" value="2200"><output id="rpmO"></output></div>
+    <div class="row"><label for="load" data-i18n="l_load">Throttle load</label><input id="load" type="range" min="0" max="100" value="35"><output id="loadO"></output></div>
+    <div class="row"><label for="speed" data-i18n="l_speed">Vehicle speed</label><input id="speed" type="range" min="0" max="200" value="60"><output id="speedO"></output></div>
+    <div class="row"><label for="amb" data-i18n="l_amb">Ambient temp</label><input id="amb" type="range" min="-5" max="50" value="32"><output id="ambO"></output></div>
+    <div class="row" id="topenRow"><label for="topen" data-i18n="l_topen">Thermostat opens at</label><input id="topen" type="range" min="70" max="100" value="85"><output id="topenO"></output></div>
+  </div>
+  <div class="card">
+    <h3 data-i18n="c_ctrl">CONTROL SYSTEM</h3>
+    <div class="chips">
+      <button class="btn on" type="button" id="mClassic" data-i18n="m_classic">Classic (mechanical)</button>
+      <button class="btn" type="button" id="mSmart" data-i18n="m_smart">Smart AI (predictive)</button>
+    </div>
+    <div class="chips">
+      <button class="btn" type="button" id="nano" data-i18n="nano">Nano-coolant</button>
+      <button class="btn warn" type="button" id="leak" data-i18n="leak">Simulate leak</button>
+      <button class="btn" type="button" id="refill" data-i18n="refill">Refill</button>
+      <button class="btn" type="button" id="cold" data-i18n="cold">Cold start</button>
+    </div>
+    <canvas id="trace"></canvas>
+    <p class="note" data-i18n="traceNote">Coolant temperature, last 60 s. Dashed line = 88 °C target.</p>
+  </div>
+</div>
+
+<style>
+.sec{margin-top:38px}
+.sec h2{font-size:18px;font-weight:500;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.cards .card h3{color:var(--text);font-size:13px;margin-bottom:6px}
+.cards .card p{margin:0;color:var(--mute);font-size:13.5px}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.1em;padding:2px 8px;border-radius:99px;margin-bottom:8px;border:1px solid var(--mint);color:var(--mint)}
+.tag.c{border-color:var(--amber);color:var(--amber)}
+</style>
+<div class="sec">
+  <h2 class="mono" data-i18n="h_loop">HOW THE LOOP WORKS</h2>
+  <div class="cards">
+    <div class="card"><h3 data-i18n="k1t">1 · Water jacket</h3><p data-i18n="k1d">Coolant flows through passages around the cylinders and absorbs combustion heat.</p></div>
+    <div class="card"><h3 data-i18n="k2t">2 · Thermostat</h3><p data-i18n="k2d">Stays closed on a cold engine (coolant takes the bypass), opens when hot so coolant goes to the radiator.</p></div>
+    <div class="card"><h3 data-i18n="k3t">3 · Radiator</h3><p data-i18n="k3d">Thin tubes and fins pass heat to the air. More airspeed or fan means more cooling.</p></div>
+    <div class="card"><h3 data-i18n="k4t">4 · Water pump</h3><p data-i18n="k4d">Pushes coolant around the loop. Mechanical pumps follow RPM, electric pumps can follow demand.</p></div>
+    <div class="card"><h3 data-i18n="k5t">5 · Fan</h3><p data-i18n="k5d">Forces air through the radiator when the car is slow or stopped.</p></div>
+  </div>
+</div>
+<div class="sec">
+  <h2 class="mono" data-i18n="h_fut">FUTURE UPGRADES</h2>
+  <div class="cards">
+    <div class="card"><span class="tag" data-i18n="t_sim">IN SIMULATOR</span><h3 data-i18n="f1t">Predictive AI control</h3><p data-i18n="f1d">Looks at how fast temperature is rising and acts early, so it stays near target and saves fan power.</p></div>
+    <div class="card"><span class="tag" data-i18n="t_sim">IN SIMULATOR</span><h3 data-i18n="f2t">Variable electric pump</h3><p data-i18n="f2d">Flow is set by heat load, not RPM, so it wastes less energy at idle.</p></div>
+    <div class="card"><span class="tag" data-i18n="t_sim">IN SIMULATOR</span><h3 data-i18n="f3t">Nano-coolant</h3><p data-i18n="f3d">Coolant with suspended nanoparticles that moves heat better (research stage).</p></div>
+    <div class="card"><span class="tag c" data-i18n="t_con">CONCEPT</span><h3 data-i18n="f4t">Active grille shutters</h3><p data-i18n="f4d">Close the front grille when cold to warm up faster and cut drag, open when hot.</p></div>
+    <div class="card"><span class="tag c" data-i18n="t_con">CONCEPT</span><h3 data-i18n="f5t">Digital twin + sensors</h3><p data-i18n="f5d">Many temperature sensors feeding a live model that predicts hot spots and warns early.</p></div>
+  </div>
+</div>
+</div>
+
+<script>
+const I18N={
+en:{title:"Engine Cooling Lab",sub:"Live water-cooling simulator — classic vs. Smart AI thermal control",limp:"POWER LIMIT",g_cool:"Coolant",g_metal:"Engine metal",g_flow:"Flow",g_press:"Pressure",g_pow:"Pump + fan power",g_level:"Coolant level",c_drive:"DRIVING CONDITIONS",c_ctrl:"CONTROL SYSTEM",s_idle:"Idle",s_city:"City",s_hwy:"Highway",s_track:"Track",l_rpm:"Engine RPM",l_load:"Throttle load",l_speed:"Vehicle speed",l_amb:"Ambient temp",l_topen:"Thermostat opens at",m_classic:"Classic (mechanical)",m_smart:"Smart AI (predictive)",nano:"Nano-coolant",leak:"Simulate leak",refill:"Refill",cold:"Cold start",traceNote:"Coolant temperature, last 60 s. Dashed line = 88 °C target.",h_loop:"HOW THE LOOP WORKS",h_fut:"FUTURE UPGRADES",
+k1t:"1 · Water jacket",k1d:"Coolant flows through passages around the cylinders and absorbs combustion heat.",k2t:"2 · Thermostat",k2d:"Stays closed on a cold engine (coolant takes the bypass), opens when hot so coolant goes to the radiator.",k3t:"3 · Radiator",k3d:"Thin tubes and fins pass heat to the air. More airspeed or fan means more cooling.",k4t:"4 · Water pump",k4d:"Pushes coolant around the loop. Mechanical pumps follow RPM, electric pumps can follow demand.",k5t:"5 · Fan",k5d:"Forces air through the radiator when the car is slow or stopped.",
+t_sim:"IN SIMULATOR",t_con:"CONCEPT",f1t:"Predictive AI control",f1d:"Looks at how fast temperature is rising and acts early, so it stays near target and saves fan power.",f2t:"Variable electric pump",f2d:"Flow is set by heat load, not RPM, so it wastes less energy at idle.",f3t:"Nano-coolant",f3d:"Coolant with suspended nanoparticles that moves heat better (research stage).",f4t:"Active grille shutters",f4d:"Close the front grille when cold to warm up faster and cut drag, open when hot.",f5t:"Digital twin + sensors",f5d:"Many temperature sensors feeding a live model that predicts hot spots and warns early.",
+st_cold:"WARMING UP",st_ok:"OPTIMAL",st_hot:"HOT",st_crit:"CRITICAL"},
+bn:{title:"ইঞ্জিন কুলিং ল্যাব",sub:"লাইভ ওয়াটার-কুলিং সিমুলেটর — ক্লাসিক বনাম স্মার্ট AI থার্মাল কন্ট্রোল",limp:"পাওয়ার লিমিট",g_cool:"কুল্যান্ট",g_metal:"ইঞ্জিন মেটাল",g_flow:"ফ্লো",g_press:"প্রেসার",g_pow:"পাম্প + ফ্যান পাওয়ার",g_level:"কুল্যান্ট লেভেল",c_drive:"ড্রাইভিং অবস্থা",c_ctrl:"কন্ট্রোল সিস্টেম",s_idle:"আইডল",s_city:"শহর",s_hwy:"হাইওয়ে",s_track:"ট্র্যাক",l_rpm:"ইঞ্জিন RPM",l_load:"থ্রটল লোড",l_speed:"গাড়ির গতি",l_amb:"বাইরের তাপমাত্রা",l_topen:"থার্মোস্ট্যাট খোলার তাপমাত্রা",m_classic:"ক্লাসিক (মেকানিক্যাল)",m_smart:"স্মার্ট AI (প্রেডিক্টিভ)",nano:"ন্যানো-কুল্যান্ট",leak:"লিক সিমুলেট",refill:"রিফিল",cold:"কোল্ড স্টার্ট",traceNote:"কুল্যান্টের তাপমাত্রা, শেষ ৬০ সেকেন্ড। ড্যাশ লাইন = ৮৮ °C টার্গেট।",h_loop:"লুপ কীভাবে কাজ করে",h_fut:"ভবিষ্যতের আপগ্রেড",
+k1t:"১ · ওয়াটার জ্যাকেট",k1d:"সিলিন্ডারের চারপাশের পথ দিয়ে কুল্যান্ট ঘুরে দহনের তাপ শোষণ করে।",k2t:"২ · থার্মোস্ট্যাট",k2d:"ইঞ্জিন ঠান্ডা থাকলে বন্ধ থাকে (কুল্যান্ট বাইপাসে যায়), গরম হলে খুলে রেডিয়েটরে পাঠায়।",k3t:"৩ · রেডিয়েটর",k3d:"সরু টিউব ও ফিন তাপ বাতাসে ছেড়ে দেয়। বাতাস বা ফ্যান বেশি হলে কুলিং বেশি।",k4t:"৪ · ওয়াটার পাম্প",k4d:"কুল্যান্টকে লুপে ঘোরায়। মেকানিক্যাল পাম্প RPM মেনে চলে, ইলেকট্রিক পাম্প চাহিদা মেনে চলতে পারে।",k5t:"৫ · ফ্যান",k5d:"গাড়ি ধীর বা থামা অবস্থায় রেডিয়েটরের ভেতর দিয়ে বাতাস টানে।",
+t_sim:"সিমুলেটরে আছে",t_con:"কনসেপ্ট",f1t:"প্রেডিক্টিভ AI কন্ট্রোল",f1d:"তাপমাত্রা কত দ্রুত বাড়ছে দেখে আগেই কাজ করে, তাই টার্গেটের কাছে থাকে আর ফ্যানের শক্তি বাঁচে।",f2t:"ভেরিয়েবল ইলেকট্রিক পাম্প",f2d:"ফ্লো ঠিক হয় তাপের লোড দেখে, RPM দেখে নয়, তাই আইডলে শক্তি কম লাগে।",f3t:"ন্যানো-কুল্যান্ট",f3d:"ন্যানোকণা মেশানো কুল্যান্ট যা তাপ ভালো বহন করে (গবেষণা পর্যায়ে)।",f4t:"অ্যাকটিভ গ্রিল শাটার",f4d:"ঠান্ডায় সামনের গ্রিল বন্ধ করে দ্রুত গরম হয় ও ড্র্যাগ কমে, গরমে খুলে যায়।",f5t:"ডিজিটাল টুইন + সেন্সর",f5d:"অনেক তাপমাত্রা সেন্সরের তথ্য দিয়ে লাইভ মডেল হটস্পট আগে থেকে ধরে সতর্ক করে।",
+st_cold:"গরম হচ্ছে",st_ok:"অপটিমাল",st_hot:"বেশি গরম",st_crit:"ক্রিটিক্যাল"}};
+let lang="en";
+try{lang=localStorage.getItem("ecl-lang")||"en"}catch(e){}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=I18N[lang][el.dataset.i18n];if(v)el.textContent=v});
+  document.getElementById("lang").textContent=lang==="en"?"বাং":"EN";
+  document.title=I18N[lang].title;
+}
+document.getElementById("lang").onclick=()=>{lang=lang==="en"?"bn":"en";try{localStorage.setItem("ecl-lang",lang)}catch(e){}applyLang()};
+applyLang();
+</script>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t;
+const S={rpm:2200,load:.35,speed:60,amb:32,topen:85,smart:false,nano:false,leak:false,level:1,
+  Te:78,Tc:72,dTc:0,open:0,fan:0,fanOn:false,f:.4,limp:false,Tin:70,Tout:80,Trad:60,pw:0,crank:0,fanA:0,pumpA:0,t:0,hist:[],histT:0};
+const W=1000,H=500, cv=$("cv"), ctx=cv.getContext("2d");
+function fit(c,h){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.round(r.width*d);c.height=Math.round((h||r.height)*d);return d}
+let sc=1;function resize(){const d=fit(cv,cv.getBoundingClientRect().width*H/W);sc=cv.width/W;fit($("trace"))}
+addEventListener("resize",resize);
+
+/* ---------- coolant paths ---------- */
+function mk(pts){const seg=[];let len=0;for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);len+=l}return{pts,seg,len}}
+function at(p,d){let i=0;while(i<p.seg.length-1&&d>p.seg[i]){d-=p.seg[i];i++}const t=clamp(d/p.seg[i],0,1),a=p.pts[i],b=p.pts[i+1];return[lerp(a[0],b[0],t),lerp(a[1],b[1],t)]}
+const P={
+ E:mk([[120,320],[270,320],[270,270],[120,270],[120,220],[270,220]]),
+ B:mk([[270,220],[380,220]]),
+ FEED:mk([[380,220],[380,60],[740,60],[740,110]]),
+ CORE:mk([[740,110],[880,110],[880,170],[740,170],[740,230],[880,230],[880,290],[740,290],[740,350],[880,350]]),
+ RET:mk([[880,350],[880,430],[480,430]]),
+ BYP:mk([[380,220],[380,390],[480,390],[480,430]]),
+ PUMP:mk([[480,430],[120,430],[120,320]])};
+const next={PUMP:"E",E:"B",FEED:"CORE",CORE:"RET",RET:"PUMP",BYP:"PUMP"};
+const names=Object.keys(P),totalLen=names.reduce((s,n)=>s+P[n].len,0);
+const parts=[];
+for(let i=0;i<260;i++){let r=Math.random()*totalLen,n=names[0];for(const k of names){if(r<P[k].len){n=k;break}r-=P[k].len}
+  parts.push({p:n,d:Math.random()*P[n].len,v:.8+Math.random()*.4,src:60})}
+const steam=[];
+
+/* ---------- colors ---------- */
+const stops=[[25,[34,230,255]],[65,[77,255,176]],[88,[255,185,64]],[108,[255,100,50]],[128,[255,40,50]]];
+function tc(t,a){t=clamp(t,25,128);let i=0;while(i<stops.length-2&&t>stops[i+1][0])i++;const [t0,c0]=stops[i],[t1,c1]=stops[i+1],u=clamp((t-t0)/(t1-t0),0,1);
+  return `rgba(${c0.map((v,k)=>Math.round(lerp(v,c1[k],u))).join(",")},${a??1})`}
+
+/* ---------- simulation ---------- */
+function step(dt){
+  const sd=dt*8, lf=S.level>.55?1:Math.max(.15,S.level/.55);
+  if(S.leak)S.level=Math.max(0,S.level-.01*dt);
+  const loadEff=S.load*(S.limp?.55:1), Q=6+94*(S.rpm/7000)*(.2+.8*loadEff), air=clamp(S.speed/160,0,1);
+  const pred=S.Tc+S.dTc*10;
+  let openT,fanT,f;
+  if(!S.smart){
+    f=(.22+.78*S.rpm/7000)*lf;
+    openT=clamp((S.Tc-S.topen)/10,0,1);
+    if(S.Tc>98)S.fanOn=true;else if(S.Tc<92)S.fanOn=false;
+    fanT=S.fanOn?1:0;
+    S.open+=(openT-S.open)*Math.min(1,dt*.8);
+  }else{
+    f=clamp(.3+(pred-78)/22,.25,1.2)*lf;
+    openT=clamp((pred-82)/8,0,1);
+    fanT=clamp((pred-90)/8,0,1);
+    S.open+=(openT-S.open)*Math.min(1,dt*3);
+  }
+  S.f=f;S.fan+=(fanT-S.fan)*Math.min(1,dt*2);
+  const UA=.45*(.3+1.7*S.fan+.9*air)*(S.nano?1.22:1)*Math.min(1,.4+f*.7)*lf;
+  const qc=2.4*(S.Te-S.Tc), qrad=S.open*UA*(S.Tc-S.amb)+.04*(S.Tc-S.amb);
+  const oldTc=S.Tc;
+  S.Te+=sd*(Q-qc)/60; S.Tc+=sd*(qc-qrad)/90;
+  S.Tc=clamp(S.Tc,S.amb,135);S.Te=clamp(S.Te,S.amb,220);
+  S.dTc=lerp(S.dTc,(S.Tc-oldTc)/sd,Math.min(1,dt*2));
+  if(S.smart){if(S.Tc>114)S.limp=true;else if(S.Tc<104)S.limp=false}else S.limp=false;
+  const dTe=Math.min(30,qc/(6*f)), Tout=S.Tc+dTe;
+  const dRad=Math.min(Tout-S.amb,qrad/(6*f*Math.max(S.open,.05)));
+  S.Tout=Tout;S.Trad=Tout-dRad;S.Tin=S.open*S.Trad+(1-S.open)*Tout;
+  S.pw=30+300*Math.pow(f,3)+380*Math.pow(S.fan,3);
+  S.crank+=dt*S.rpm/60*6.28*.04; S.fanA+=dt*(S.fan*16+air*4);S.pumpA+=dt*f*22;
+  /* particles */
+  const spd=f*190;
+  for(const q of parts){
+    q.d+=spd*q.v*dt;
+    while(q.d>=P[q.p].len){
+      q.d-=P[q.p].len;const old=q.p;let n=next[old];
+      if(old==="B")n=Math.random()<S.open?"FEED":"BYP";
+      if(old==="RET")q.src=S.Trad;if(old==="BYP")q.src=S.Tout;
+      q.p=n;
+    }
+  }
+  /* steam */
+  if(S.Tc>116&&Math.random()<.5)steam.push({x:150+Math.random()*130,y:150,vx:(Math.random()-.5)*10,vy:-30-Math.random()*30,a:.6});
+  if(S.level<.25&&Math.random()<.2)steam.push({x:540,y:100,vx:(Math.random()-.5)*8,vy:-25,a:.5});
+  for(let i=steam.length-1;i>=0;i--){const s=steam[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.a-=dt*.35;if(s.a<=0)steam.splice(i,1)}
+  S.histT+=dt;if(S.histT>.25){S.histT=0;S.hist.push(S.Tc);if(S.hist.length>240)S.hist.shift()}
+}
+
+/* ---------- drawing ---------- */
+function line(p,w,col){ctx.beginPath();p.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.lineWidth=w;ctx.strokeStyle=col;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke()}
+function label(t,x,y,col,al){ctx.fillStyle=col||"#8aa09a";ctx.font="11px Orbitron, sans-serif";ctx.textAlign=al||"center";ctx.fillText(t,x,y)}
+function draw(){
+  ctx.setTransform(sc,0,0,sc,0,0);ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle="rgba(255,255,255,.035)";ctx.lineWidth=1;
+  for(let x=0;x<=W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+  for(let y=0;y<=H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  /* hoses */
+  for(const n of names){if(n==="E"||n==="CORE")continue;line(P[n],15,"rgba(255,255,255,.09)");line(P[n],11,"#0b0f0d")}
+  /* engine block */
+  const gl=clamp((S.Te-60)/70,0,1);
+  ctx.save();ctx.shadowColor=tc(S.Te,.9);ctx.shadowBlur=10+gl*34;
+  ctx.fillStyle="#12181a";ctx.strokeStyle=tc(S.Te,.8);ctx.lineWidth=2;
+  ctx.beginPath();ctx.roundRect(90,145,210,215,14);ctx.fill();ctx.stroke();ctx.restore();
+  for(let i=0;i<4;i++){const cx=116+i*52,ph=S.crank+i*1.57,py=Math.sin(ph)*9;
+    ctx.fillStyle="#0b0f0d";ctx.fillRect(cx-16,150,32,48);
+    ctx.fillStyle=tc(S.Te,.75);ctx.fillRect(cx-13,158+py,26,14);
+    ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,172+py);ctx.lineTo(cx,196);ctx.stroke()}
+  line(P.E,16,"rgba(255,255,255,.1)");line(P.E,11,"#0b0f0d");
+  /* radiator */
+  ctx.fillStyle="#12181a";ctx.strokeStyle="rgba(255,255,255,.18)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.roundRect(722,92,176,278,8);ctx.fill();ctx.stroke();
+  const rc=tc(lerp(S.Tout,S.Trad,.6),.35);ctx.strokeStyle=rc;ctx.lineWidth=1.5;
+  for(let y=100;y<364;y+=7){ctx.beginPath();ctx.moveTo(726,y);ctx.lineTo(894,y);ctx.stroke()}
+  line(P.CORE,15,"rgba(255,255,255,.1)");line(P.CORE,11,"#0b0f0d");
+  /* fan */
+  const fx=952,fy=231;ctx.strokeStyle=S.fan>.05?"rgba(34,230,255,.6)":"rgba(255,255,255,.15)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(fx,fy,44,0,6.283);ctx.stroke();
+  ctx.fillStyle=S.fan>.05?"rgba(34,230,255,.35)":"rgba(255,255,255,.12)";
+  for(let i=0;i<5;i++){const a=S.fanA+i*1.2566;ctx.beginPath();ctx.moveTo(fx,fy);ctx.ellipse(fx+Math.cos(a)*22,fy+Math.sin(a)*22,22,8,a,0,6.283);ctx.fill()}
+  /* reservoir */
+  ctx.strokeStyle="rgba(255,255,255,.2)";ctx.lineWidth=2;ctx.fillStyle="#0b0f0d";ctx.beginPath();ctx.roundRect(500,100,80,72,8);ctx.fill();ctx.stroke();
+  const lh=64*S.level;ctx.fillStyle=tc(S.Tc,.45);ctx.fillRect(504,168-lh,72,lh);
+  ctx.beginPath();ctx.moveTo(540,100);ctx.lineTo(540,64);ctx.strokeStyle="rgba(255,255,255,.2)";ctx.stroke();
+  /* thermostat */
+  ctx.fillStyle="#0b0f0d";ctx.strokeStyle=S.open>.05?"var(--mint)":"rgba(255,255,255,.35)";ctx.strokeStyle=S.open>.05?"#4dffb0":"rgba(255,255,255,.35)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(380,220,13,0,6.283);ctx.fill();ctx.stroke();
+  ctx.save();ctx.translate(380,220);ctx.rotate(-1.57*S.open);ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(9,0);ctx.stroke();ctx.restore();
+  /* pump */
+  ctx.fillStyle="#0b0f0d";ctx.strokeStyle="#22e6ff";ctx.beginPath();ctx.arc(430,430,19,0,6.283);ctx.fill();ctx.stroke();
+  ctx.save();ctx.translate(430,430);ctx.rotate(S.pumpA);for(let i=0;i<6;i++){ctx.rotate(1.047);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(14,0);ctx.stroke()}ctx.restore();
+  /* particles */
+  ctx.globalCompositeOperation="lighter";
+  for(const q of parts){
+    const u=q.d/P[q.p].len,[x,y]=at(P[q.p],q.d);let t;
+    switch(q.p){case"E":t=lerp(S.Tin,S.Tout,u);break;case"CORE":t=lerp(S.Tout,S.Trad,u);break;case"RET":t=S.Trad;break;case"PUMP":t=lerp(q.src,S.Tin,u);break;default:t=S.Tout}
+    ctx.fillStyle=tc(t,.9);ctx.beginPath();ctx.arc(x,y,3,0,6.283);ctx.fill();
+    ctx.fillStyle=tc(t,.18);ctx.beginPath();ctx.arc(x,y,6,0,6.283);ctx.fill();
+  }
+  ctx.globalCompositeOperation="source-over";
+  /* steam */
+  for(const s of steam){ctx.fillStyle=`rgba(210,220,225,${s.a*.5})`;ctx.beginPath();ctx.arc(s.x,s.y,6+(1-s.a)*12,0,6.283);ctx.fill()}
+  /* AI core */
+  if(S.smart){
+    ctx.save();ctx.setLineDash([5,6]);ctx.lineDashOffset=-S.t*30;ctx.strokeStyle="rgba(34,230,255,.55)";ctx.lineWidth=1.5;
+    for(const [x,y] of [[300,275],[380,220],[430,430],[722,230]]){ctx.beginPath();ctx.moveTo(585,295);ctx.lineTo(x,y);ctx.stroke()}
+    ctx.restore();
+    ctx.fillStyle="#0b1a1d";ctx.strokeStyle="#22e6ff";ctx.lineWidth=2;ctx.shadowColor="#22e6ff";ctx.shadowBlur=14+6*Math.sin(S.t*4);
+    ctx.beginPath();ctx.roundRect(540,275,90,40,8);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+    label("AI CORE",585,300,"#22e6ff");
+  }else label("MECHANICAL",585,300,"rgba(255,255,255,.25)");
+  /* labels */
+  label("ENGINE",195,132);label("THERMOSTAT",380,200);label("RADIATOR",810,82);label("PUMP",430,468);label("FAN",952,300);label("RESERVOIR",540,92);
+  label("COLD",190,452,"#22e6ff");label("HOT",330,208,tc(S.Tout),"center");
+}
+
+/* ---------- UI ---------- */
+function trace(){
+  const c=$("trace"),x=c.getContext("2d"),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+  const lo=20,hi=130,Y=v=>h-(clamp(v,lo,hi)-lo)/(hi-lo)*h;
+  x.setLineDash([6,6]);x.strokeStyle="rgba(77,255,176,.5)";x.lineWidth=1;x.beginPath();x.moveTo(0,Y(88));x.lineTo(w,Y(88));x.stroke();
+  x.strokeStyle="rgba(255,77,61,.45)";x.beginPath();x.moveTo(0,Y(115));x.lineTo(w,Y(115));x.stroke();x.setLineDash([]);
+  if(S.hist.length<2)return;
+  x.lineWidth=2.2*(devicePixelRatio||1)/1.5;x.lineJoin="round";x.strokeStyle=tc(S.Tc);x.beginPath();
+  S.hist.forEach((v,i)=>{const px=i/239*w;i?x.lineTo(px,Y(v)):x.moveTo(px,Y(v))});x.stroke();
+}
+function ui(){
+  const tcv=S.Tc;$("gTc").textContent=tcv.toFixed(0);$("gTe").textContent=S.Te.toFixed(0);
+  $("gF").textContent=(S.f*55).toFixed(0);
+  $("gP").textContent=clamp((.95+(tcv-25)*.0095)*(.6+.4*Math.min(1,S.level/.5)),.3,1.9).toFixed(2);
+  $("gW").textContent=S.pw.toFixed(0);$("gL").textContent=(S.level*100).toFixed(0);
+  $("gTc").style.color=tc(tcv);$("gTe").style.color=tc(S.Te);
+  const st=$("status"),T=I18N[lang];let k="ok",txt=T.st_ok;
+  if(tcv<70){k="cold";txt=T.st_cold}else if(tcv>118){k="crit";txt=T.st_crit}else if(tcv>104){k="hot";txt=T.st_hot}
+  st.className="badge "+(k==="ok"?"":k);st.textContent=txt;
+  $("limp").style.display=S.limp?"inline-block":"none";
+  $("modeTag").textContent=S.smart?"MODE: SMART AI · ELECTRIC PUMP · ACTIVE THERMOSTAT":"MODE: CLASSIC · BELT PUMP · WAX THERMOSTAT";
+}
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;S.t+=dt;
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches||true){step(dt)}
+  draw();trace();ui();requestAnimationFrame(loop);
+}
+
+/* controls */
+const sl={rpm:["rpm",1,v=>v+" rpm"],load:["load",.01,v=>v+"%"],speed:["speed",1,v=>v+" km/h"],amb:["amb",1,v=>v+" °C"],topen:["topen",1,v=>v+" °C"]};
+for(const id in sl){const el=$(id),o=$(id+"O");const f=()=>{S[id]=+el.value*sl[id][1];o.textContent=sl[id][2](el.value)};el.addEventListener("input",f);f()}
+function setv(id,v){const el=$(id);el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}
+const SC={idle:[900,10,0],city:[2200,35,50],hwy:[3500,50,110],track:[6800,95,170]};
+document.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{const [r,l,s]=SC[b.dataset.sc];setv("rpm",r);setv("load",l);setv("speed",s);
+  document.querySelectorAll("[data-sc]").forEach(x=>x.classList.toggle("on",x===b))});
+function mode(sm){S.smart=sm;$("mSmart").classList.toggle("on",sm);$("mClassic").classList.toggle("on",!sm);$("topenRow").style.opacity=sm?.35:1;$("topen").disabled=sm}
+$("mClassic").onclick=()=>mode(false);$("mSmart").onclick=()=>mode(true);
+$("nano").onclick=e=>{S.nano=!S.nano;e.currentTarget.classList.toggle("on",S.nano)};
+$("leak").onclick=e=>{S.leak=!S.leak;e.currentTarget.classList.toggle("on",S.leak)};
+$("refill").onclick=()=>{S.level=1;S.leak=false;$("leak").classList.remove("on")};
+$("cold").onclick=()=>{S.Tc=S.Te=S.amb+2;S.open=0;S.fan=0;S.fanOn=false;S.limp=false;S.hist=[];S.dTc=0};
+resize();requestAnimationFrame(loop);
+})();
+</script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
 
     <section class="lab-section section-shell">
-      <div class="lab-copy reveal"><p class="eyebrow">07 / MINI ENGINEERING LAB</p><h2 data-en="Curiosity starts with <em>questions.</em>" data-bn="কৌতূহল শুরু হয় <em>প্রশ্ন থেকে।</em>">Curiosity starts with <em>questions.</em></h2><p data-en="Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed." data-bn="একটি বিষয় বেছে নিয়ে সংক্ষিপ্ত নোট দেখুন। এটি একটি ছোট অফলাইন ইন্টারঅ্যাকটিভ ফিচার—কোনো API বা পেইড সার্ভিস লাগবে না।">Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed.</p></div>
+      <div class="lab-copy reveal"><p class="eyebrow">06 / MINI ENGINEERING LAB</p><h2 data-en="Curiosity starts with <em>questions.</em>" data-bn="কৌতূহল শুরু হয় <em>প্রশ্ন থেকে।</em>">Curiosity starts with <em>questions.</em></h2><p data-en="Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed." data-bn="একটি বিষয় বেছে নিয়ে সংক্ষিপ্ত নোট দেখুন। এটি একটি ছোট অফলাইন ইন্টারঅ্যাকটিভ ফিচার—কোনো API বা পেইড সার্ভিস লাগবে না।">Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed.</p></div>
       <div class="lab-widget reveal"><div class="lab-tabs" role="tablist" aria-label="Engineering topics"><button class="lab-tab active" data-topic="engine">Engine</button><button class="lab-tab" data-topic="brakes">Brakes</button><button class="lab-tab" data-topic="transmission">Transmission</button></div><div class="lab-note"><span class="lab-note-icon" id="lab-icon">⚙</span><h3 id="lab-title">Engine basics</h3><p id="lab-text">An engine converts energy from fuel into mechanical power. Learning the four-stroke cycle is a useful starting point for understanding many petrol engines.</p></div><p class="lab-footnote">A small learning resource · Not a repair guide</p></div>
     </section>
 
     <section class="contact-section section-shell" id="contact">
-      <div class="contact-inner reveal"><p class="eyebrow">08 / GET IN TOUCH</p><h2 data-en="Have a project or <em>idea?</em>" data-bn="কোনো প্রজেক্ট বা <em>আইডিয়া আছে?</em>">Have a project or <em>idea?</em></h2><p data-en="I’m always open to learning, connecting and exchanging ideas. Feel free to reach out." data-bn="নতুন কিছু শেখা, যোগাযোগ করা এবং আইডিয়া বিনিময়ে আমি আগ্রহী। নির্দ্বিধায় যোগাযোগ করুন।">I’m always open to learning, connecting and exchanging ideas. Feel free to reach out.</p><a class="button button-primary" href="mailto:mraswad8@email.com">Send an email ↗</a><small class="email-note">Email currently set to mraswad8@email.com — update this if it is not your real address.</small></div>
+      <div class="contact-inner reveal"><p class="eyebrow">07 / GET IN TOUCH</p><h2 data-en="Have a project or <em>idea?</em>" data-bn="কোনো প্রজেক্ট বা <em>আইডিয়া আছে?</em>">Have a project or <em>idea?</em></h2><p data-en="I’m always open to learning, connecting and exchanging ideas. Feel free to reach out." data-bn="নতুন কিছু শেখা, যোগাযোগ করা এবং আইডিয়া বিনিময়ে আমি আগ্রহী। নির্দ্বিধায় যোগাযোগ করুন।">I’m always open to learning, connecting and exchanging ideas. Feel free to reach out.</p><a class="button button-primary" href="mailto:mraswad8@email.com">Send an email ↗</a><small class="email-note">Email currently set to mraswad8@email.com — update this if it is not your real address.</small></div>
     </section>
   </main>
 

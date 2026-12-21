@@ -127,15 +127,3 @@ button.button-quiet{background:transparent;border-color:var(--line)}
 .eng-note{font-size:9px;color:var(--muted);border-top:1px solid var(--line);padding-top:13px}
 @media(max-width:900px){.engine-sim{grid-template-columns:1fr}.engine-stage{width:100%;max-width:460px;margin-inline:auto}}
 @media(max-width:560px){.stroke-pills{grid-template-columns:repeat(2,1fr)}.eng-speed{margin-left:0;width:100%}.eng-speed input{flex:1}.stroke-info{min-height:0}}
-
-
-/* Engine Cooling Lab feature card */
-.cooling-feature-card{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:center;padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:4px}
-.cooling-feature-art{min-height:220px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at center,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface) 68%);border:1px solid var(--line)}
-.cooling-feature-art span{font-size:105px;color:var(--accent);line-height:1;opacity:.9}
-.cooling-feature-art i{position:absolute;width:150px;height:150px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:50%;box-shadow:0 0 35px color-mix(in srgb,var(--accent) 16%,transparent)}
-.cooling-feature-art b{position:absolute;right:18px;bottom:12px;font:600 20px "Space Grotesk";color:var(--accent)}
-.cooling-feature-copy h3{font:600 25px "Space Grotesk";margin:9px 0}
-.cooling-feature-copy>p:not(.card-kicker){color:var(--muted);font-size:13px;max-width:620px;margin-bottom:22px}
-.cooling-feature-note{display:block;margin-top:14px;color:var(--muted);font-size:10px;letter-spacing:.04em}
-@media(max-width:680px){.cooling-feature-card{grid-template-columns:1fr;padding:18px;gap:22px}.cooling-feature-art{min-height:170px}.cooling-feature-art span{font-size:85px}}
