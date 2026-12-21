@@ -1,6 +1,16 @@
-NOMAN SIDDIQUE ASWAD PORTFOLIO — FREE GITHUB PAGES UPGRADE
+NOMAN SIDDIQUE ASWAD PORTFOLIO — ENGINE CYCLE UPGRADE
 
-Files:
+NEW in this version:
+- New section "05 / ENGINE CYCLE": an interactive, animated single-cylinder four-stroke engine
+  (Intake -> Compression -> Power -> Exhaust).
+  * Piston, connecting rod, crankshaft, valves, spark plug and gas colour all move together.
+  * Play / Pause, "Next stroke", tap any stroke to replay it, and a speed slider.
+  * Works in English and Bangla, in dark and light theme, and on mobile.
+  * Pauses automatically when it is off-screen; does not autoplay if the visitor prefers reduced motion.
+  * Pure HTML + CSS + JavaScript. No library, no API, no cost.
+- "Mini Engineering Lab" is now section 06 and "Get in touch" is section 07.
+
+Files (upload all three, replacing the old ones):
 - index.html
 - style.css
 - script.js
@@ -11,10 +21,10 @@ How to publish:
 3. Upload these three files to the repository root.
 4. Choose "Commit changes".
 5. Open Settings > Pages and confirm deployment from the main branch / root folder.
-6. Wait for GitHub Pages to publish, then refresh your website.
+6. Wait for GitHub Pages to publish, then refresh your website (Ctrl+Shift+R to clear the old cache).
 
 Important:
-- The email currently remains mraswad8@email.com from your supplied source. Replace it in index.html if it is not your real email.
+- The email still says mraswad8@email.com. Replace it in index.html (search for "mraswad8@email.com", it appears twice) if it is not your real address, for example a @gmail.com address.
 - This is a static website. The portfolio guide is an offline scripted FAQ, not a live generative AI service.
-- The engineering illustration is CSS artwork, not an interactive 3D model.
+- The engine animation is a simplified learning model, not to scale and not a repair guide.
 - Google Fonts is optional; the website has fallback fonts if external fonts are unavailable.

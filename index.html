@@ -98,13 +98,123 @@
       </div>
     </section>
 
+    <section class="content-section section-shell engine-section" id="engine">
+      <div class="section-heading reveal"><p class="eyebrow">05 / ENGINE CYCLE</p><h2 data-en="How a petrol engine <em>works.</em>" data-bn="পেট্রল ইঞ্জিন কীভাবে <em>চলে।</em>">How a petrol engine <em>works.</em></h2></div>
+      <p class="section-intro reveal" data-en="A single-cylinder four-stroke engine, animated. One full cycle takes two crankshaft rotations (720°), and only one of the four strokes produces power." data-bn="একটি সিঙ্গেল-সিলিন্ডার ফোর-স্ট্রোক ইঞ্জিনের অ্যানিমেশন। একটি সম্পূর্ণ চক্রে ক্র্যাঙ্কশাফট দুইবার (৭২০°) ঘোরে, আর চারটি স্ট্রোকের মধ্যে শুধু একটি থেকেই শক্তি পাওয়া যায়।">A single-cylinder four-stroke engine, animated. One full cycle takes two crankshaft rotations (720°), and only one of the four strokes produces power.</p>
+
+      <div class="engine-sim reveal" id="engine-sim">
+        <div class="engine-stage">
+          <svg id="engine-svg" viewBox="0 0 400 470" role="img" aria-label="Animated cross-section of a single-cylinder four-stroke engine showing the piston, valves, spark plug and crankshaft">
+            <defs>
+              <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff5a2a"/>
+              </linearGradient>
+            </defs>
+
+            <circle class="e-fly" cx="200" cy="380" r="55"/>
+
+            <rect class="e-wall" x="138" y="170" width="12" height="170"/>
+            <rect class="e-wall" x="250" y="170" width="12" height="170"/>
+            <rect class="e-wall" x="138" y="120" width="124" height="50"/>
+
+            <path class="e-port-o" d="M100 143H175V170"/>
+            <path class="e-port-i" d="M100 143H175V170"/>
+            <path class="e-port-o" d="M225 170V143H340"/>
+            <path class="e-port-i" d="M225 170V143H340"/>
+            <path class="e-flow e-flow-in" id="eng-flow-in" d="M100 143H175V170"/>
+            <path class="e-flow e-flow-ex" id="eng-flow-ex" d="M225 170V143H340"/>
+
+            <rect id="eng-gas" x="150" y="170" width="100" height="15"/>
+            <rect id="eng-flame" x="150" y="170" width="100" height="15" fill="url(#flameGrad)" opacity="0"/>
+
+            <g id="eng-piston">
+              <rect class="e-piston" x="152" y="185" width="96" height="62" rx="3"/>
+              <path class="e-ring" d="M152 194H248M152 200H248"/>
+              <circle class="e-pin" cx="200" cy="230" r="6"/>
+              <text class="e-label" x="272" y="222" data-en="PISTON" data-bn="পিস্টন">PISTON</text>
+            </g>
+
+            <line class="e-rod" id="eng-rod" x1="200" y1="230" x2="200" y2="340"/>
+
+            <g id="eng-crank">
+              <path class="e-tick" d="M200 326V334M200 434V426M146 380H154M254 380H246"/>
+              <line class="e-web" x1="200" y1="380" x2="200" y2="340"/>
+              <circle class="e-cw" cx="200" cy="410" r="15"/>
+              <circle class="e-crankpin" cx="200" cy="340" r="6"/>
+              <circle class="e-crankpin" cx="200" cy="380" r="8"/>
+            </g>
+
+            <g id="eng-valve-in">
+              <line class="e-stem" x1="175" y1="104" x2="175" y2="170"/>
+              <rect class="e-valve" x="169" y="98" width="12" height="6" rx="2"/>
+              <rect class="e-valve" x="163" y="169" width="24" height="5" rx="2"/>
+            </g>
+            <g id="eng-valve-ex">
+              <line class="e-stem" x1="225" y1="104" x2="225" y2="170"/>
+              <rect class="e-valve" x="219" y="98" width="12" height="6" rx="2"/>
+              <rect class="e-valve" x="213" y="169" width="24" height="5" rx="2"/>
+            </g>
+
+            <rect class="e-valve" x="194" y="98" width="12" height="16" rx="2"/>
+            <rect class="e-plug" x="197" y="114" width="6" height="56"/>
+            <path class="e-tick" d="M200 170V177"/>
+
+            <g id="eng-spark" opacity="0" transform="translate(200 179)">
+              <circle r="9" fill="#ffd84a" opacity=".45"/>
+              <path d="M0-16V-6M0 6V16M-16 0H-6M6 0H16M-11-11L-5-5M11-11L5-5M-11 11L-5 5M11 11L5 5" stroke="#ffe27a" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <text class="e-label" x="18" y="126" data-en="INTAKE" data-bn="ইনটেক">INTAKE</text>
+            <text class="e-label" x="382" y="126" text-anchor="end" data-en="EXHAUST" data-bn="এক্সহস্ট">EXHAUST</text>
+            <text class="e-label" x="200" y="88" text-anchor="middle" data-en="SPARK PLUG" data-bn="স্পার্ক প্লাগ">SPARK PLUG</text>
+            <text class="e-label" x="200" y="458" text-anchor="middle" data-en="CRANKSHAFT" data-bn="ক্র্যাঙ্কশাফট">CRANKSHAFT</text>
+          </svg>
+        </div>
+
+        <div class="engine-panel">
+          <div>
+            <div class="eng-readout"><span data-en="Crank angle" data-bn="ক্র্যাঙ্ক অ্যাঙ্গেল">Crank angle</span><strong id="eng-angle">0°</strong><em>/ 720°</em></div>
+            <div class="eng-bar" aria-hidden="true"><span id="eng-bar-fill"></span><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i></div>
+          </div>
+
+          <div class="stroke-pills" role="group" aria-label="Engine strokes">
+            <button class="stroke-pill active" data-stroke="0" aria-current="true"><b data-en="01" data-bn="০১">01</b><span data-en="Intake" data-bn="ইনটেক">Intake</span><small data-en="Suck" data-bn="শোষণ">Suck</small></button>
+            <button class="stroke-pill" data-stroke="1"><b data-en="02" data-bn="০২">02</b><span data-en="Compression" data-bn="কম্প্রেশন">Compression</span><small data-en="Squeeze" data-bn="সংকোচন">Squeeze</small></button>
+            <button class="stroke-pill" data-stroke="2"><b data-en="03" data-bn="০৩">03</b><span data-en="Power" data-bn="পাওয়ার">Power</span><small data-en="Bang" data-bn="দহন">Bang</small></button>
+            <button class="stroke-pill" data-stroke="3"><b data-en="04" data-bn="০৪">04</b><span data-en="Exhaust" data-bn="এক্সহস্ট">Exhaust</span><small data-en="Blow" data-bn="নির্গমন">Blow</small></button>
+          </div>
+
+          <div class="stroke-info">
+            <p class="card-kicker" id="stroke-kicker" data-en="STROKE 1 OF 4 · 0°–180°" data-bn="স্ট্রোক ১ / ৪ · ০°–১৮০°">STROKE 1 OF 4 · 0°–180°</p>
+            <h3 id="stroke-title" data-en="Intake" data-bn="ইনটেক">Intake</h3>
+            <p id="stroke-text" data-en="The piston moves down and the intake valve opens. The falling piston draws the air–fuel mixture into the cylinder." data-bn="পিস্টন নিচে নামে এবং ইনটেক ভালভ খোলে। নিচে নামার সময় পিস্টন সিলিন্ডারে বায়ু-জ্বালানির মিশ্রণ টেনে নেয়।">The piston moves down and the intake valve opens. The falling piston draws the air–fuel mixture into the cylinder.</p>
+          </div>
+
+          <div class="eng-chips">
+            <span class="eng-chip" id="chip-in"><span data-en="Intake valve" data-bn="ইনটেক ভালভ">Intake valve</span><b data-en="Closed" data-bn="বন্ধ">Closed</b></span>
+            <span class="eng-chip" id="chip-ex"><span data-en="Exhaust valve" data-bn="এক্সহস্ট ভালভ">Exhaust valve</span><b data-en="Closed" data-bn="বন্ধ">Closed</b></span>
+            <span class="eng-chip" id="chip-spark"><span data-en="Spark plug" data-bn="স্পার্ক প্লাগ">Spark plug</span><b data-en="Off" data-bn="বন্ধ">Off</b></span>
+            <span class="eng-chip" id="chip-dir"><span data-en="Piston" data-bn="পিস্টন">Piston</span><b data-en="Down ↓" data-bn="নিচে ↓">Down ↓</b></span>
+          </div>
+
+          <div class="eng-controls">
+            <button class="button button-primary" id="eng-play" type="button"><span data-en="Pause" data-bn="থামান">Pause</span></button>
+            <button class="button button-quiet" id="eng-step" type="button"><span data-en="Next stroke ▸" data-bn="পরের স্ট্রোক ▸">Next stroke ▸</span></button>
+            <label class="eng-speed"><span data-en="Speed" data-bn="গতি">Speed</span><input type="range" id="eng-speed" min="0.25" max="2" step="0.25" value="1" aria-label="Animation speed"><output id="eng-speed-out" for="eng-speed">1×</output></label>
+          </div>
+
+          <p class="eng-note" data-en="Tap a stroke to replay it · Simplified learning model, not to scale · Not a repair guide" data-bn="একটি স্ট্রোকে ট্যাপ করলে সেটি আবার চলবে · সরলীকৃত শেখার মডেল, স্কেল অনুযায়ী নয় · মেরামতের গাইড নয়">Tap a stroke to replay it · Simplified learning model, not to scale · Not a repair guide</p>
+        </div>
+      </div>
+    </section>
+
     <section class="lab-section section-shell">
-      <div class="lab-copy reveal"><p class="eyebrow">05 / MINI ENGINEERING LAB</p><h2 data-en="Curiosity starts with <em>questions.</em>" data-bn="কৌতূহল শুরু হয় <em>প্রশ্ন থেকে।</em>">Curiosity starts with <em>questions.</em></h2><p data-en="Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed." data-bn="একটি বিষয় বেছে নিয়ে সংক্ষিপ্ত নোট দেখুন। এটি একটি ছোট অফলাইন ইন্টারঅ্যাকটিভ ফিচার—কোনো API বা পেইড সার্ভিস লাগবে না।">Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed.</p></div>
+      <div class="lab-copy reveal"><p class="eyebrow">06 / MINI ENGINEERING LAB</p><h2 data-en="Curiosity starts with <em>questions.</em>" data-bn="কৌতূহল শুরু হয় <em>প্রশ্ন থেকে।</em>">Curiosity starts with <em>questions.</em></h2><p data-en="Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed." data-bn="একটি বিষয় বেছে নিয়ে সংক্ষিপ্ত নোট দেখুন। এটি একটি ছোট অফলাইন ইন্টারঅ্যাকটিভ ফিচার—কোনো API বা পেইড সার্ভিস লাগবে না।">Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed.</p></div>
       <div class="lab-widget reveal"><div class="lab-tabs" role="tablist" aria-label="Engineering topics"><button class="lab-tab active" data-topic="engine">Engine</button><button class="lab-tab" data-topic="brakes">Brakes</button><button class="lab-tab" data-topic="transmission">Transmission</button></div><div class="lab-note"><span class="lab-note-icon" id="lab-icon">⚙</span><h3 id="lab-title">Engine basics</h3><p id="lab-text">An engine converts energy from fuel into mechanical power. Learning the four-stroke cycle is a useful starting point for understanding many petrol engines.</p></div><p class="lab-footnote">A small learning resource · Not a repair guide</p></div>
     </section>
 
     <section class="contact-section section-shell" id="contact">
-      <div class="contact-inner reveal"><p class="eyebrow">06 / GET IN TOUCH</p><h2 data-en="Have a project or <em>idea?</em>" data-bn="কোনো প্রজেক্ট বা <em>আইডিয়া আছে?</em>">Have a project or <em>idea?</em></h2><p data-en="I’m always open to learning, connecting and exchanging ideas. Feel free to reach out." data-bn="নতুন কিছু শেখা, যোগাযোগ করা এবং আইডিয়া বিনিময়ে আমি আগ্রহী। নির্দ্বিধায় যোগাযোগ করুন।">I’m always open to learning, connecting and exchanging ideas. Feel free to reach out.</p><a class="button button-primary" href="mailto:mraswad8@email.com">Send an email ↗</a><small class="email-note">Email currently set to mraswad8@email.com — update this if it is not your real address.</small></div>
+      <div class="contact-inner reveal"><p class="eyebrow">07 / GET IN TOUCH</p><h2 data-en="Have a project or <em>idea?</em>" data-bn="কোনো প্রজেক্ট বা <em>আইডিয়া আছে?</em>">Have a project or <em>idea?</em></h2><p data-en="I’m always open to learning, connecting and exchanging ideas. Feel free to reach out." data-bn="নতুন কিছু শেখা, যোগাযোগ করা এবং আইডিয়া বিনিময়ে আমি আগ্রহী। নির্দ্বিধায় যোগাযোগ করুন।">I’m always open to learning, connecting and exchanging ideas. Feel free to reach out.</p><a class="button button-primary" href="mailto:mraswad8@email.com">Send an email ↗</a><small class="email-note">Email currently set to mraswad8@email.com — update this if it is not your real address.</small></div>
     </section>
   </main>
 
