@@ -1,0 +1,345 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #171717;
+    line-height: 1.7;
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eeeeee;
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.95);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #111;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #000;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.15;
+    max-width: 900px;
+    margin-bottom: 25px;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: #888;
+}
+
+.description {
+    max-width: 580px;
+    color: #666;
+    font-size: 17px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.primary-btn, .secondary-btn {
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #171717;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #444;
+}
+
+.secondary-btn {
+    border: 1px solid #ddd;
+    color: #171717;
+}
+
+.secondary-btn:hover {
+    background: #f5f5f5;
+}
+
+.location {
+    margin-top: 35px;
+    color: #999;
+    font-size: 13px;
+}
+
+.section {
+    padding: 100px 12%;
+    border-top: 1px solid #eee;
+}
+
+.section h2 {
+    font-size: 36px;
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+
+.section > p:not(.eyebrow) {
+    max-width: 700px;
+    color: #666;
+}
+
+.card {
+    padding: 30px;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    max-width: 600px;
+}
+
+.card p {
+    color: #777;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skills span {
+    border: 1px solid #e5e5e5;
+    padding: 10px 18px;
+    border-radius: 30px;
+    color: #555;
+    font-size: 14px;
+}
+
+.contact .primary-btn {
+    display: inline-block;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    border-top: 1px solid #eee;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 0 5%;
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 70px 7%;
+    }
+
+    .section h2 {
+        font-size: 29px;
+    }
+}
+
+/* Dark Mode Button */
+
+.theme-btn {
+    border: 1px solid #ddd;
+    background: transparent;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+/* Dark Theme */
+
+body.dark-mode {
+    background: #111;
+    color: #f5f5f5;
+}
+
+body.dark-mode .navbar {
+    background: #111;
+    border-color: #333;
+}
+
+body.dark-mode nav a,
+body.dark-mode .logo {
+    color: #eee;
+}
+
+body.dark-mode .section {
+    border-color: #333;
+}
+
+body.dark-mode .section > p:not(.eyebrow),
+body.dark-mode .description {
+    color: #aaa;
+}
+
+body.dark-mode .card {
+    border-color: #333;
+}
+
+body.dark-mode .skills span {
+    border-color: #444;
+    color: #ddd;
+}
+
+body.dark-mode .secondary-btn {
+    color: white;
+    border-color: #555;
+}
+
+body.dark-mode footer {
+    border-color: #333;
+}
+
+body {
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Premium Typography */
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Card Hover */
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 25px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.07);
+}
+
+/* Button Hover */
+
+.primary-btn,
+.secondary-btn {
+    transition: all 0.3s ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Section Animation */
+
+.section {
+    animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Navbar Hover */
+
+nav a {
+    transition: color 0.3s ease;
+}
+
+/* Selection Color */
+
+::selection {
+    background: #222;
+    color: white;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
