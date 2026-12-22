@@ -10,33 +10,208 @@
   <meta property="og:description" content="Automobile Engineering student exploring automotive systems, interactive engineering labs and web projects.">
   <meta property="og:url" content="https://mraswad.github.io/nomansiddiqueasoyad.github.io/">
   <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://mraswad.github.io/nomansiddiqueasoyad.github.io/">
   <title>NOMAN SIDDIQUE ASWAD | Automobile Engineering Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+
+
+<!-- Embedded simulator styles, retained and consolidated in the document head -->
+<style>
+:root{--bg:#0a0c0b;--panel:#111513;--panel2:#161c19;--line:rgba(255,255,255,.08);--text:#e8f1ee;--mute:#8aa09a;--cyan:#55d6be;--mint:#8de3d2;--amber:#ffb940;--red:#ff4d3d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#0f2a2e55,transparent),var(--bg);color:var(--text);font:15px/1.55 Inter,"Noto Sans Bengali",system-ui,sans-serif}
+#cooling-lab h1,#cooling-lab h2,#cooling-lab h3,#cooling-lab .mono{font-family:Orbitron,"Noto Sans Bengali",sans-serif;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+#cooling-lab .eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+h1{margin:4px 0 6px;font-size:clamp(24px,4.4vw,40px);font-weight:700;background:linear-gradient(90deg,#fff,var(--cyan) 60%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:0;max-width:640px}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 14px #55d6be33}
+.btn.on{border-color:var(--cyan);background:#0e2a30;color:var(--cyan)}
+.btn.warn.on{border-color:var(--red);background:#2a1210;color:var(--red)}
+</style>
+
+<style>
+.sim{background:linear-gradient(180deg,var(--panel),#0d110f);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 0 40px #55d6be12}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.badge{font-family:Orbitron,sans-serif;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid currentColor;color:var(--mint);letter-spacing:.1em}
+.badge.cold{color:var(--cyan)}.badge.hot{color:var(--amber)}.badge.crit{color:var(--red);animation:pulse .6s infinite alternate}
+.badge2{color:var(--amber);border:1px dashed var(--amber);padding:4px 10px;border-radius:99px;font-size:12px;display:none}
+@keyframes pulse{to{box-shadow:0 0 18px var(--red)}}
+canvas#cv{display:block;width:100%;aspect-ratio:2/1}
+.gauges{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.g{background:var(--panel);padding:12px 14px}
+.g small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.g b{font-family:Orbitron,sans-serif;font-size:20px;font-weight:500}
+.g span{color:var(--mute);font-size:12px;margin-left:3px}
+@media(max-width:820px){.gauges{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.gauges{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<style>
+.panel{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:860px){.panel{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin:0 0 12px;font-size:14px;color:var(--cyan);font-weight:500}
+.row{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+@media(max-width:480px){.row{grid-template-columns:1fr 64px}.row label{grid-column:1/-1}}
+.row output{text-align:right;font-family:Orbitron,sans-serif;font-size:13px;color:var(--mint)}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+canvas#trace{width:100%;height:110px;display:block;margin-top:6px;border-radius:10px;background:#0b0f0d;border:1px solid var(--line)}
+.note{color:var(--mute);font-size:12.5px;margin:8px 0 0}
+</style>
+
+<style>
+.sec{margin-top:38px}
+.sec h2{font-size:18px;font-weight:500;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.cards .card h3{color:var(--text);font-size:13px;margin-bottom:6px}
+.cards .card p{margin:0;color:var(--mute);font-size:13.5px}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.1em;padding:2px 8px;border-radius:99px;margin-bottom:8px;border:1px solid var(--mint);color:var(--mint)}
+.tag.c{border-color:var(--amber);color:var(--amber)}
+</style>
+
+<style>
+
+/* ===================== ECF SIMULATOR STYLES ===================== */
+.ecf{--bg:#10110f;--pn:#161815;--ln:#2a2d27;--tx:#e8e8e3;--mt:#9a9f93;--ac:#55d6be;--hot:#ff5a3c;--ok:#4ade80;--am:#ffb020;
+  max-width:1120px;margin:0 auto;padding:20px 16px 40px;color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ecf *{box-sizing:border-box}
+.ecf-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.ecf-head h2{margin:0;font-size:clamp(1.2rem,2.6vw,1.7rem);letter-spacing:-.01em}
+.ecf-head p{margin:.2rem 0 0;color:var(--mt);font-size:.88rem;max-width:56ch}
+.ecf-tag{display:inline-block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:2px 9px;margin-bottom:6px}
+.ecf-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ecf button{font:inherit;font-size:.8rem;color:var(--tx);background:#20231e;border:1px solid #363a32;border-radius:9px;padding:6px 11px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.ecf button:hover{border-color:var(--ac)}
+.ecf button:active{transform:scale(.97)}
+.ecf button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ecf button.on{background:var(--ac);border-color:var(--ac);color:#08100d;font-weight:600}
+.ecf button.fault.on{background:var(--hot);border-color:var(--hot);color:#fff}
+.ecf-seg{display:inline-flex;gap:0}
+.ecf-seg button{border-radius:0;margin-left:-1px}
+.ecf-seg button:first-child{border-radius:9px 0 0 9px;margin-left:0}
+.ecf-seg button:last-child{border-radius:0 9px 9px 0}
+.ecf-stage{background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow-x:auto;position:relative}
+.ecf-svg{display:block;width:100%;min-width:780px;height:auto}
+.ecf-svg .body{fill:#171915;stroke:#50554b;stroke-width:1.6;transition:stroke .2s}
+.ecf-svg .pt{cursor:pointer}
+.ecf-svg .pt:hover .body,.ecf-svg .pt.sel .body{stroke:var(--ac)}
+.ecf-svg .t{fill:#d4d6cd;font:600 12px system-ui,sans-serif}
+.ecf-svg .t.s{font-size:10px;fill:#8d9286;font-weight:500}
+.ecf-svg .t.c{text-anchor:middle}.ecf-svg .t.e{text-anchor:end}
+.ecf-svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.ecf-svg .scr{fill:#07140c;stroke:#1f4730}
+.ecf-svg .g{fill:#4ade80;font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+.ecf-svg .wb{fill:none;stroke:#30342c;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.ecf-svg .wf{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 12;transition:opacity .15s}
+.ecf-svg .wf.hot{filter:drop-shadow(0 0 3px currentColor)}
+.ecf-svg .dot{fill:#7b8174}
+.ecf-svg .stud{fill:#6b7166}
+.ecf-svg .arm{stroke:#c9ccc2;stroke-width:3.5;stroke-linecap:round;fill:none}
+.ecf-svg .arm.on{stroke:#ffd27a}
+.ecf-svg .coil{fill:#241f18;stroke:#7a6a4a;stroke-width:1.5}
+.ecf-svg .fel{stroke:#c9ccc2;stroke-width:2;fill:none}
+.ecf-svg .fbr{stroke:#c9ccc2;stroke-width:2;fill:none;display:none}
+.ecf-svg .blown .body{stroke:var(--hot)}.ecf-svg .blown .fel{display:none}.ecf-svg .blown .fbr{display:block}
+.ecf-svg .led{fill:#26301f;stroke:#3a4a30;transition:fill .15s}
+.ecf-svg .led.on{fill:var(--ok);filter:drop-shadow(0 0 4px var(--ok))}
+.ecf-svg .led.on.h{fill:var(--am);filter:drop-shadow(0 0 4px var(--am))}
+.ecf-svg .blade{fill:#aab0a2;stroke:#6b7166}
+.ecf-svg .fin{stroke:#5d6356;stroke-width:2}
+.ecf-svg .spark{fill:#ffe9a8;opacity:0;pointer-events:none;filter:drop-shadow(0 0 6px #ffc54d)}
+.ecf-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}
+@media(max-width:860px){.ecf-grid{grid-template-columns:1fr}}
+.ecf-card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.ecf-card h4{margin:0 0 10px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mt);font-weight:600}
+.ecf-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ecf-sl{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:.84rem}
+.ecf-sl output{font:600 .82rem ui-monospace,Menlo,monospace;text-align:right;color:var(--ac)}
+.ecf input[type=range]{width:100%;accent-color:var(--ac)}
+.ecf input[type=range]:disabled{opacity:.35}
+.ecf-tel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ecf-tel div{background:#0f100e;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-width:0}
+.ecf-tel small{display:block;color:var(--mt);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}
+.ecf-tel b{font:600 1.08rem ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+.ecf-tel .bar{display:block;height:4px;border-radius:9px;background:#23261f;margin-top:5px;overflow:hidden}
+.ecf-tel .bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s,background .2s}
+.ecf canvas{display:block;width:100%;height:170px;background:#0f100e;border:1px solid var(--ln);border-radius:10px}
+.ecf-diag{border-left:3px solid var(--ok);background:#0f100e;padding:10px 12px;border-radius:6px;font-size:.88rem;line-height:1.55;min-height:3.4em;transition:border-color .2s}
+.ecf-diag.warn{border-color:var(--am)}.ecf-diag.bad{border-color:var(--hot)}
+.ecf-diag b{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mt);margin-bottom:2px}
+.ecf-info h5{margin:0 0 4px;font-size:.95rem}
+.ecf-info p{margin:0;color:#c9ccc2;font-size:.88rem}
+.ecf-note{color:var(--mt);font-size:.78rem;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.ecf *{transition:none!important}}
+</style>
+
+<style id="portfolio-polish">
+:root{--bg:#0b0f14;--surface:#121923;--surface2:#182330;--text:#e7edf4;--muted:#91a0b1;--line:#263442;--accent:#55d6be;--accent-dark:#35b99f}
+body{background:var(--bg)!important;color:var(--text)!important;font-family:"DM Sans",sans-serif!important;line-height:1.72;letter-spacing:-.01em}
+body.light{--bg:#f4f7f8;--surface:#fff;--surface2:#eaf0f2;--text:#17232b;--muted:#62727e;--line:#d9e2e7;--accent:#087f73;--accent-dark:#06675e}
+.site-header{background:color-mix(in srgb,var(--bg) 86%,transparent)!important;border-bottom-color:color-mix(in srgb,var(--line) 78%,transparent)}
+.hero h1{font-family:"Space Grotesk",sans-serif!important;background:none!important;color:var(--text)!important;font-weight:600;letter-spacing:-.055em}
+.hero h1 span{color:var(--accent)!important}
+.eyebrow,.card-kicker{font-family:"DM Sans",sans-serif!important;color:var(--muted)!important;font-size:10px!important;letter-spacing:.16em!important;font-weight:700!important}
+.hero-art{background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 68%)!important;border:1px solid var(--line)}
+.engine-body{background:linear-gradient(145deg,#263b3b,#121b22)!important}
+.button{border-radius:7px;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s ease,box-shadow .35s ease!important}
+.button-primary{background:var(--accent)!important;color:#071512!important}
+.button-primary:hover{background:var(--accent-dark)!important;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 20%,transparent)}
+.skill-card,.project-card,.lab-widget,.education-card{border-radius:12px!important}
+.skill-card,.project-card{background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,white 4%),var(--surface))!important;border-color:var(--line)!important}
+.skill-card:hover,.project-card:hover{transform:translateY(-6px)!important;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))!important;box-shadow:0 18px 42px #0002}
+.project-visual-engine,.project-visual-web{background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 72%)!important}
+.project-gear{color:var(--accent)!important}
+.project-tag{border-radius:999px;color:var(--accent)!important;padding:6px 11px}
+.project-status{display:inline-flex;align-items:center;gap:8px}
+.project-status i{width:7px;height:7px;border-radius:50%;background:#55d6be;box-shadow:0 0 0 4px #55d6be20}
+.project-actions{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.project-link{font-size:11px;font-weight:700;color:var(--accent);transition:color .25s ease,transform .25s ease}
+.project-link:hover{color:var(--text);transform:translateX(2px)}
+.reveal{transform:translate3d(0,20px,0)!important;filter:blur(2px)!important;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease!important}
+.reveal.visible{transform:translate3d(0,0,0)!important;filter:blur(0)!important}
+#cooling-lab{scroll-margin-top:100px}
+#ecf{scroll-margin-top:100px}
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:4px}
+@media(max-width:680px){.project-actions{gap:12px}.project-link{font-size:12px}.hero h1{letter-spacing:-.045em!important}}
+@media(prefers-reduced-motion:reduce){.engine-symbol{animation:none!important}.reveal{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="progress-track"><span id="scroll-progress"></span></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="NOMAN SIDDIQUE ASWAD home">aswad<span>.</span></a>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav class="nav-links" id="nav-links" aria-label="Main navigation">
       <a href="#home" data-en="Home" data-bn="হোম">Home</a>
       <a href="#about" data-en="About" data-bn="পরিচিতি">About</a>
       <a href="#education" data-en="Education" data-bn="শিক্ষা">Education</a>
       <a href="#skills" data-en="Skills" data-bn="দক্ষতা">Skills</a>
       <a href="#projects" data-en="Projects" data-bn="প্রজেক্ট">Projects</a>
+      <a href="#upgrade-goals" data-en="Growth" data-bn="উন্নয়ন">Growth</a>
       <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" id="language-toggle" aria-label="Switch language" title="বাংলা / English">বাং</button>
-      <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">☾</button>
+      <button class="icon-btn" id="language-toggle" type="button" aria-label="Switch language" title="বাংলা / English">বাং</button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">☾</button>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero section-shell" id="home">
       <div class="hero-copy reveal">
         <div class="availability"><span class="pulse"></span><span data-en="STUDENT PORTFOLIO · BANGLADESH" data-bn="শিক্ষার্থী পোর্টফোলিও · বাংলাদেশ">STUDENT PORTFOLIO · BANGLADESH</span></div>
@@ -50,7 +225,7 @@
         </div>
         <div class="hero-meta"><span>📍 Bangladesh</span><span>·</span><span data-en="Always learning" data-bn="শিখছি প্রতিনিয়ত">Always learning</span></div>
       </div>
-      <div class="hero-art reveal" aria-label="Automotive engineering inspired illustration">
+      <div class="hero-art reveal" aria-hidden="true">
         <div class="art-grid"></div>
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
         <div class="engine-symbol">
@@ -98,9 +273,26 @@
       <div class="section-heading reveal"><p class="eyebrow">04 / SELECTED WORK</p><h2 data-en="Learning through <em>doing.</em>" data-bn="কাজের মাধ্যমে <em>শেখা।</em>">Learning through <em>doing.</em></h2></div>
       <p class="section-intro reveal" data-en="A starting collection of my learning activities and personal work. I’ll add more as I complete them." data-bn="আমার শেখার কাজ ও ব্যক্তিগত কাজের প্রাথমিক সংগ্রহ। নতুন কাজ শেষ হলে এখানে যোগ করব।">A starting collection of my learning activities and personal work. I’ll add more as I complete them.</p>
       <div class="project-grid">
-        <article class="project-card reveal"><div class="project-visual project-visual-engine"><span>PROJECT / 01</span><div class="project-gear">⚙</div><small>AUTOMOTIVE STUDIES</small></div><div class="project-copy"><p class="card-kicker">ACADEMIC LEARNING</p><h3>Automotive Engineering Studies</h3><p>Exploring automotive engine systems, vehicle components and mechanical engineering concepts through interactive learning tools.</p><span class="project-tag project-status"><i></i> Interactive labs available</span><div class="project-actions"><a class="project-link" href="#engine">Four-stroke engine ↗</a><a class="project-link" href="#cooling-lab">Cooling simulator ↗</a></div></div></article>
+        <article class="project-card reveal"><div class="project-visual project-visual-engine"><span>PROJECT / 01</span><div class="project-gear">⚙</div><small>AUTOMOTIVE STUDIES</small></div><div class="project-copy"><p class="card-kicker">ACADEMIC LEARNING</p><h3>Automotive Engineering Studies</h3><p>Exploring automotive engine systems, vehicle components and mechanical engineering concepts through interactive learning tools.</p><span class="project-tag project-status"><i></i> Interactive labs available</span><div class="project-actions"><a class="project-link" href="#engine">Four-stroke engine ↗</a><a class="project-link" href="#cooling-lab">Cooling simulator ↗</a><a class="project-link" href="#ecf">Fan circuit ↗</a></div></div></article>
         <article class="project-card reveal"><div class="project-visual project-visual-web"><span>PROJECT / 02</span><div class="code-art">&lt; <b>n</b> /&gt;</div><small>PERSONAL WEB PROJECT</small></div><div class="project-copy"><p class="card-kicker">WEB DEVELOPMENT</p><h3>Personal Portfolio Website</h3><p>A personal online space built with HTML, CSS and JavaScript, and published through GitHub Pages.</p><span class="project-tag project-status"><i></i> Live on GitHub Pages</span><div class="project-actions"><a class="project-link" href="https://mraswad.github.io/nomansiddiqueasoyad.github.io/" target="_blank" rel="noopener noreferrer">Live website ↗</a><a class="project-link" href="https://github.com/mraswad/nomansiddiqueasoyad.github.io" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div></article>
       </div>
+    </section>
+
+    <section class="upgrade-section section-shell" id="upgrade-goals" aria-labelledby="upgrade-title">
+      <div class="upgrade-intro reveal">
+        <p class="eyebrow">01 / AREAS I WANT TO UPGRADE</p>
+        <h2 id="upgrade-title" data-en="Always improving, <em>step by step.</em>" data-bn="ধাপে ধাপে নিজেকে <em>উন্নত করছি।</em>">Always improving, <em>step by step.</em></h2>
+        <p data-en="I want to keep improving this portfolio and my engineering skills. These are the key areas I plan to focus on as I learn and build new things." data-bn="এই পোর্টফোলিও এবং আমার ইঞ্জিনিয়ারিং দক্ষতা—দুটিই ধীরে ধীরে আরও উন্নত করতে চাই। শেখা ও নতুন কিছু তৈরি করার সঙ্গে সঙ্গে যেসব বিষয়ে কাজ করার পরিকল্পনা রয়েছে, সেগুলো এখানে তুলে ধরেছি।">I want to keep improving this portfolio and my engineering skills. These are the key areas I plan to focus on as I learn and build new things.</p>
+      </div>
+      <div class="upgrade-grid">
+        <article class="upgrade-card reveal"><span>01</span><div><h3 data-en="Website design &amp; UI/UX" data-bn="ওয়েবসাইট ডিজাইন ও UI/UX">Website design &amp; UI/UX</h3><p data-en="Create a cleaner, more modern interface with clear navigation, consistent layouts and accessible design." data-bn="সহজ নেভিগেশন, সামঞ্জস্যপূর্ণ লেআউট এবং সবার ব্যবহার উপযোগী ডিজাইনের মাধ্যমে আরও পরিচ্ছন্ন ও আধুনিক ইন্টারফেস তৈরি করা।">Create a cleaner, more modern interface with clear navigation, consistent layouts and accessible design.</p></div></article>
+        <article class="upgrade-card reveal"><span>02</span><div><h3 data-en="Animation &amp; user experience" data-bn="অ্যানিমেশন ও ব্যবহার অভিজ্ঞতা">Animation &amp; user experience</h3><p data-en="Add smooth, meaningful interactions and transitions without making the website feel slow or distracting." data-bn="ওয়েবসাইটকে ধীর বা বিরক্তিকর না করে মসৃণ ও অর্থবহ অ্যানিমেশন এবং ইন্টারঅ্যাকশন যোগ করা।">Add smooth, meaningful interactions and transitions without making the website feel slow or distracting.</p></div></article>
+        <article class="upgrade-card reveal"><span>03</span><div><h3 data-en="Engineering projects &amp; simulators" data-bn="ইঞ্জিনিয়ারিং প্রজেক্ট ও সিমুলেটর">Engineering projects &amp; simulators</h3><p data-en="Expand the learning labs with more useful automotive concepts, interactive demonstrations and practical explanations." data-bn="আরও কার্যকর অটোমোটিভ ধারণা, ইন্টারঅ্যাকটিভ ডেমোনস্ট্রেশন এবং ব্যবহারিক ব্যাখ্যার মাধ্যমে লার্নিং ল্যাবগুলো সমৃদ্ধ করা।">Expand the learning labs with more useful automotive concepts, interactive demonstrations and practical explanations.</p></div></article>
+        <article class="upgrade-card reveal"><span>04</span><div><h3 data-en="Mobile responsiveness" data-bn="মোবাইল উপযোগিতা">Mobile responsiveness</h3><p data-en="Make every section, simulator and control comfortable to use across phones, tablets and desktop screens." data-bn="ফোন, ট্যাবলেট ও ডেস্কটপ—সব ধরনের স্ক্রিনে প্রতিটি সেকশন, সিমুলেটর ও কন্ট্রোল সহজে ব্যবহারযোগ্য করা।">Make every section, simulator and control comfortable to use across phones, tablets and desktop screens.</p></div></article>
+        <article class="upgrade-card reveal"><span>05</span><div><h3 data-en="Performance &amp; loading speed" data-bn="পারফরম্যান্স ও লোডিং স্পিড">Performance &amp; loading speed</h3><p data-en="Keep the website lightweight, optimize assets and make pages load quickly on slower connections." data-bn="ওয়েবসাইট হালকা রাখা, অ্যাসেট অপটিমাইজ করা এবং ধীর ইন্টারনেটেও দ্রুত লোড হওয়ার ব্যবস্থা করা।">Keep the website lightweight, optimize assets and make pages load quickly on slower connections.</p></div></article>
+        <article class="upgrade-card reveal"><span>06</span><div><h3 data-en="New features &amp; future improvements" data-bn="নতুন ফিচার ও ভবিষ্যৎ উন্নয়ন">New features &amp; future improvements</h3><p data-en="Gradually add meaningful features, improve existing tools and keep the portfolio updated as my skills grow." data-bn="দক্ষতা বাড়ার সঙ্গে সঙ্গে দরকারি নতুন ফিচার যোগ করা, বর্তমান টুলগুলো উন্নত করা এবং পোর্টফোলিও নিয়মিত আপডেট রাখা।">Gradually add meaningful features, improve existing tools and keep the portfolio updated as my skills grow.</p></div></article>
+      </div>
+      <p class="upgrade-note reveal" data-en="A continuous journey — learn, improve, build, repeat." data-bn="এটি চলমান একটি যাত্রা — শিখি, উন্নত করি, তৈরি করি, আবার শিখি।">A continuous journey — learn, improve, build, repeat.</p>
     </section>
 
     <section class="content-section section-shell engine-section" id="engine">
@@ -203,8 +395,8 @@
           </div>
 
           <div class="eng-controls">
-            <button class="button button-primary" id="eng-play" type="button"><span data-en="Pause" data-bn="থামান">Pause</span></button>
-            <button class="button button-quiet" id="eng-step" type="button"><span data-en="Next stroke ▸" data-bn="পরের স্ট্রোক ▸">Next stroke ▸</span></button>
+            <button class="button button-primary" id="eng-play" type="button" aria-label="Pause engine animation"><span data-en="Pause" data-bn="থামান">Pause</span></button>
+            <button class="button button-quiet" id="eng-step" type="button" aria-label="Play next engine stroke"><span data-en="Next stroke ▸" data-bn="পরের স্ট্রোক ▸">Next stroke ▸</span></button>
             <label class="eng-speed"><span data-en="Speed" data-bn="গতি">Speed</span><input type="range" id="eng-speed" min="0.25" max="2" step="0.25" value="1" aria-label="Animation speed"><output id="eng-speed-out" for="eng-speed">1×</output></label>
           </div>
 
@@ -213,68 +405,24 @@
       </div>
     </section>
 
-
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Engine Cooling Lab</title>
-<meta name="claude:search" content="Interactive engine water-cooling simulator. Drag RPM, load, speed and ambient sliders and watch coolant flow through the engine, thermostat, radiator, pump and fan with live gauges. Compare a classic mechanical system with a predictive Smart AI controller. Dark neon sci-fi dashboard, English and Bengali.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0a0c0b;--panel:#111513;--panel2:#161c19;--line:rgba(255,255,255,.08);--text:#e8f1ee;--mute:#8aa09a;--cyan:#22e6ff;--mint:#4dffb0;--amber:#ffb940;--red:#ff4d3d;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#0f2a2e55,transparent),var(--bg);color:var(--text);font:15px/1.55 Inter,"Noto Sans Bengali",system-ui,sans-serif}
-h1,h2,h3,.mono{font-family:Orbitron,"Noto Sans Bengali",sans-serif;letter-spacing:.04em}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-
-
-<style>
-.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-h1{margin:4px 0 6px;font-size:clamp(24px,4.4vw,40px);font-weight:700;background:linear-gradient(90deg,#fff,var(--cyan) 60%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mute);margin:0;max-width:640px}
-.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;transition:.15s}
-.btn:hover{border-color:var(--cyan);box-shadow:0 0 14px #22e6ff33}
-.btn.on{border-color:var(--cyan);background:#0e2a30;color:var(--cyan)}
-.btn.warn.on{border-color:var(--red);background:#2a1210;color:var(--red)}
-</style>
-<div class="wrap" id="cooling-lab">
+<section class="wrap" id="cooling-lab" aria-labelledby="cooling-title">
 <div class="top">
   <div>
     <div class="eyebrow">Automobile Engineering · Mini Lab</div>
-    <h1 data-i18n="title">Engine Cooling Lab</h1>
+    <h2 id="cooling-title" data-i18n="title">Engine Cooling Lab</h2>
     <p class="sub" data-i18n="sub">Live water-cooling simulator — classic vs. Smart AI thermal control</p>
   </div>
   <button class="btn" id="lang" type="button">বাং</button>
 </div>
 
-<style>
-.sim{background:linear-gradient(180deg,var(--panel),#0d110f);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 0 40px #22e6ff12}
-.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
-.badge{font-family:Orbitron,sans-serif;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid currentColor;color:var(--mint);letter-spacing:.1em}
-.badge.cold{color:var(--cyan)}.badge.hot{color:var(--amber)}.badge.crit{color:var(--red);animation:pulse .6s infinite alternate}
-.badge2{color:var(--amber);border:1px dashed var(--amber);padding:4px 10px;border-radius:99px;font-size:12px;display:none}
-@keyframes pulse{to{box-shadow:0 0 18px var(--red)}}
-canvas#cv{display:block;width:100%;aspect-ratio:2/1}
-.gauges{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
-.g{background:var(--panel);padding:12px 14px}
-.g small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.g b{font-family:Orbitron,sans-serif;font-size:20px;font-weight:500}
-.g span{color:var(--mute);font-size:12px;margin-left:3px}
-@media(max-width:820px){.gauges{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:480px){.gauges{grid-template-columns:repeat(2,1fr)}}
-</style>
+
 <div class="sim">
   <div class="hud">
     <span class="badge" id="status">OPTIMAL</span>
     <span class="badge2" id="limp" data-i18n="limp">POWER LIMIT</span>
     <span class="mono" style="font-size:12px;color:var(--mute)" id="modeTag"></span>
   </div>
-  <canvas id="cv" aria-label="Animated engine cooling loop"></canvas>
+  <canvas id="cv" role="img" aria-label="Animated engine cooling loop showing coolant circulation, radiator, pump and fan"></canvas>
   <div class="gauges">
     <div class="g"><small data-i18n="g_cool">Coolant</small><b id="gTc">--</b><span>°C</span></div>
     <div class="g"><small data-i18n="g_metal">Engine metal</small><b id="gTe">--</b><span>°C</span></div>
@@ -285,19 +433,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:2/1}
   </div>
 </div>
 
-<style>
-.panel{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:16px}
-@media(max-width:860px){.panel{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.card h3{margin:0 0 12px;font-size:14px;color:var(--cyan);font-weight:500}
-.row{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
-@media(max-width:480px){.row{grid-template-columns:1fr 64px}.row label{grid-column:1/-1}}
-.row output{text-align:right;font-family:Orbitron,sans-serif;font-size:13px;color:var(--mint)}
-input[type=range]{width:100%;accent-color:var(--cyan)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
-canvas#trace{width:100%;height:110px;display:block;margin-top:6px;border-radius:10px;background:#0b0f0d;border:1px solid var(--line)}
-.note{color:var(--mute);font-size:12.5px;margin:8px 0 0}
-</style>
+
 <div class="panel">
   <div class="card">
     <h3 data-i18n="c_drive">DRIVING CONDITIONS</h3>
@@ -325,20 +461,12 @@ canvas#trace{width:100%;height:110px;display:block;margin-top:6px;border-radius:
       <button class="btn" type="button" id="refill" data-i18n="refill">Refill</button>
       <button class="btn" type="button" id="cold" data-i18n="cold">Cold start</button>
     </div>
-    <canvas id="trace"></canvas>
+    <canvas id="trace" role="img" aria-label="Live coolant temperature history chart"></canvas>
     <p class="note" data-i18n="traceNote">Coolant temperature, last 60 s. Dashed line = 88 °C target.</p>
   </div>
 </div>
 
-<style>
-.sec{margin-top:38px}
-.sec h2{font-size:18px;font-weight:500;margin:0 0 14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.cards .card h3{color:var(--text);font-size:13px;margin-bottom:6px}
-.cards .card p{margin:0;color:var(--mute);font-size:13.5px}
-.tag{display:inline-block;font-size:10.5px;letter-spacing:.1em;padding:2px 8px;border-radius:99px;margin-bottom:8px;border:1px solid var(--mint);color:var(--mint)}
-.tag.c{border-color:var(--amber);color:var(--amber)}
-</style>
+
 <div class="sec">
   <h2 class="mono" data-i18n="h_loop">HOW THE LOOP WORKS</h2>
   <div class="cards">
@@ -374,10 +502,8 @@ st_cold:"গরম হচ্ছে",st_ok:"অপটিমাল",st_hot:"বে
 let lang="en";
 try{lang=localStorage.getItem("ecl-lang")||"en"}catch(e){}
 function applyLang(){
-  document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=I18N[lang][el.dataset.i18n];if(v)el.textContent=v});
   document.getElementById("lang").textContent=lang==="en"?"বাং":"EN";
-  document.title=I18N[lang].title;
 }
 document.getElementById("lang").onclick=()=>{lang=lang==="en"?"bn":"en";try{localStorage.setItem("ecl-lang",lang)}catch(e){}applyLang()};
 applyLang();
@@ -412,7 +538,7 @@ for(let i=0;i<260;i++){let r=Math.random()*totalLen,n=names[0];for(const k of na
 const steam=[];
 
 /* ---------- colors ---------- */
-const stops=[[25,[34,230,255]],[65,[77,255,176]],[88,[255,185,64]],[108,[255,100,50]],[128,[255,40,50]]];
+const stops=[[25,[85,214,190]],[65,[141,227,210]],[88,[255,185,64]],[108,[255,100,50]],[128,[255,40,50]]];
 function tc(t,a){t=clamp(t,25,128);let i=0;while(i<stops.length-2&&t>stops[i+1][0])i++;const [t0,c0]=stops[i],[t1,c1]=stops[i+1],u=clamp((t-t0)/(t1-t0),0,1);
   return `rgba(${c0.map((v,k)=>Math.round(lerp(v,c1[k],u))).join(",")},${a??1})`}
 
@@ -493,20 +619,20 @@ function draw(){
   for(let y=100;y<364;y+=7){ctx.beginPath();ctx.moveTo(726,y);ctx.lineTo(894,y);ctx.stroke()}
   line(P.CORE,15,"rgba(255,255,255,.1)");line(P.CORE,11,"#0b0f0d");
   /* fan */
-  const fx=952,fy=231;ctx.strokeStyle=S.fan>.05?"rgba(34,230,255,.6)":"rgba(255,255,255,.15)";ctx.lineWidth=2;
+  const fx=952,fy=231;ctx.strokeStyle=S.fan>.05?"rgba(85,214,190,.6)":"rgba(255,255,255,.15)";ctx.lineWidth=2;
   ctx.beginPath();ctx.arc(fx,fy,44,0,6.283);ctx.stroke();
-  ctx.fillStyle=S.fan>.05?"rgba(34,230,255,.35)":"rgba(255,255,255,.12)";
+  ctx.fillStyle=S.fan>.05?"rgba(85,214,190,.35)":"rgba(255,255,255,.12)";
   for(let i=0;i<5;i++){const a=S.fanA+i*1.2566;ctx.beginPath();ctx.moveTo(fx,fy);ctx.ellipse(fx+Math.cos(a)*22,fy+Math.sin(a)*22,22,8,a,0,6.283);ctx.fill()}
   /* reservoir */
   ctx.strokeStyle="rgba(255,255,255,.2)";ctx.lineWidth=2;ctx.fillStyle="#0b0f0d";ctx.beginPath();ctx.roundRect(500,100,80,72,8);ctx.fill();ctx.stroke();
   const lh=64*S.level;ctx.fillStyle=tc(S.Tc,.45);ctx.fillRect(504,168-lh,72,lh);
   ctx.beginPath();ctx.moveTo(540,100);ctx.lineTo(540,64);ctx.strokeStyle="rgba(255,255,255,.2)";ctx.stroke();
   /* thermostat */
-  ctx.fillStyle="#0b0f0d";ctx.strokeStyle=S.open>.05?"var(--mint)":"rgba(255,255,255,.35)";ctx.strokeStyle=S.open>.05?"#4dffb0":"rgba(255,255,255,.35)";ctx.lineWidth=2;
+  ctx.fillStyle="#0b0f0d";ctx.strokeStyle=S.open>.05?"var(--mint)":"rgba(255,255,255,.35)";ctx.strokeStyle=S.open>.05?"#8de3d2":"rgba(255,255,255,.35)";ctx.lineWidth=2;
   ctx.beginPath();ctx.arc(380,220,13,0,6.283);ctx.fill();ctx.stroke();
   ctx.save();ctx.translate(380,220);ctx.rotate(-1.57*S.open);ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(9,0);ctx.stroke();ctx.restore();
   /* pump */
-  ctx.fillStyle="#0b0f0d";ctx.strokeStyle="#22e6ff";ctx.beginPath();ctx.arc(430,430,19,0,6.283);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#0b0f0d";ctx.strokeStyle="#55d6be";ctx.beginPath();ctx.arc(430,430,19,0,6.283);ctx.fill();ctx.stroke();
   ctx.save();ctx.translate(430,430);ctx.rotate(S.pumpA);for(let i=0;i<6;i++){ctx.rotate(1.047);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(14,0);ctx.stroke()}ctx.restore();
   /* particles */
   ctx.globalCompositeOperation="lighter";
@@ -521,16 +647,16 @@ function draw(){
   for(const s of steam){ctx.fillStyle=`rgba(210,220,225,${s.a*.5})`;ctx.beginPath();ctx.arc(s.x,s.y,6+(1-s.a)*12,0,6.283);ctx.fill()}
   /* AI core */
   if(S.smart){
-    ctx.save();ctx.setLineDash([5,6]);ctx.lineDashOffset=-S.t*30;ctx.strokeStyle="rgba(34,230,255,.55)";ctx.lineWidth=1.5;
+    ctx.save();ctx.setLineDash([5,6]);ctx.lineDashOffset=-S.t*30;ctx.strokeStyle="rgba(85,214,190,.55)";ctx.lineWidth=1.5;
     for(const [x,y] of [[300,275],[380,220],[430,430],[722,230]]){ctx.beginPath();ctx.moveTo(585,295);ctx.lineTo(x,y);ctx.stroke()}
     ctx.restore();
-    ctx.fillStyle="#0b1a1d";ctx.strokeStyle="#22e6ff";ctx.lineWidth=2;ctx.shadowColor="#22e6ff";ctx.shadowBlur=14+6*Math.sin(S.t*4);
+    ctx.fillStyle="#0b1a1d";ctx.strokeStyle="#55d6be";ctx.lineWidth=2;ctx.shadowColor="#55d6be";ctx.shadowBlur=14+6*Math.sin(S.t*4);
     ctx.beginPath();ctx.roundRect(540,275,90,40,8);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-    label("AI CORE",585,300,"#22e6ff");
+    label("AI CORE",585,300,"#55d6be");
   }else label("MECHANICAL",585,300,"rgba(255,255,255,.25)");
   /* labels */
   label("ENGINE",195,132);label("THERMOSTAT",380,200);label("RADIATOR",810,82);label("PUMP",430,468);label("FAN",952,300);label("RESERVOIR",540,92);
-  label("COLD",190,452,"#22e6ff");label("HOT",330,208,tc(S.Tout),"center");
+  label("COLD",190,452,"#55d6be");label("HOT",330,208,tc(S.Tout),"center");
 }
 
 /* ---------- UI ---------- */
@@ -591,125 +717,9 @@ $("cold").onclick=()=>{S.Tc=S.Te=S.amb+2;S.open=0;S.fan=0;S.fanOn=false;S.limp=f
 resize();if(!coolingRoot||!("IntersectionObserver" in window))coolingRaf=requestAnimationFrame(loop);
 })();
 </script>
+</section>
 
-
-<style id="portfolio-polish">
-:root{--bg:#0b0f14;--surface:#121923;--surface2:#182330;--text:#e7edf4;--muted:#91a0b1;--line:#263442;--accent:#55d6be;--accent-dark:#35b99f}
-body{background:var(--bg)!important;color:var(--text)!important;font-family:"DM Sans",sans-serif!important;line-height:1.72;letter-spacing:-.01em}
-body.light{--bg:#f4f7f8;--surface:#fff;--surface2:#eaf0f2;--text:#17232b;--muted:#62727e;--line:#d9e2e7;--accent:#087f73;--accent-dark:#06675e}
-.site-header{background:color-mix(in srgb,var(--bg) 86%,transparent)!important;border-bottom-color:color-mix(in srgb,var(--line) 78%,transparent)}
-.hero h1{font-family:"Space Grotesk",sans-serif!important;background:none!important;color:var(--text)!important;font-weight:600;letter-spacing:-.055em}
-.hero h1 span{color:var(--accent)!important}
-.eyebrow,.card-kicker{font-family:"DM Sans",sans-serif!important;color:var(--muted)!important;font-size:10px!important;letter-spacing:.16em!important;font-weight:700!important}
-.hero-art{background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 68%)!important;border:1px solid var(--line)}
-.engine-body{background:linear-gradient(145deg,#263b3b,#121b22)!important}
-.button{border-radius:7px;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s ease,box-shadow .35s ease!important}
-.button-primary{background:var(--accent)!important;color:#071512!important}
-.button-primary:hover{background:var(--accent-dark)!important;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 20%,transparent)}
-.skill-card,.project-card,.lab-widget,.education-card{border-radius:12px!important}
-.skill-card,.project-card{background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,white 4%),var(--surface))!important;border-color:var(--line)!important}
-.skill-card:hover,.project-card:hover{transform:translateY(-6px)!important;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))!important;box-shadow:0 18px 42px #0002}
-.project-visual-engine,.project-visual-web{background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 72%)!important}
-.project-gear{color:var(--accent)!important}
-.project-tag{border-radius:999px;color:var(--accent)!important;padding:6px 11px}
-.project-status{display:inline-flex;align-items:center;gap:8px}
-.project-status i{width:7px;height:7px;border-radius:50%;background:#55d6be;box-shadow:0 0 0 4px #55d6be20}
-.project-actions{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.project-link{font-size:11px;font-weight:700;color:var(--accent);transition:color .25s ease,transform .25s ease}
-.project-link:hover{color:var(--text);transform:translateX(2px)}
-.reveal{transform:translate3d(0,20px,0)!important;filter:blur(2px)!important;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease!important}
-.reveal.visible{transform:translate3d(0,0,0)!important;filter:blur(0)!important}
-#cooling-lab{scroll-margin-top:100px}
-#ecf{scroll-margin-top:100px}
-:focus-visible{outline:2px solid var(--accent)!important;outline-offset:4px}
-@media(max-width:680px){.project-actions{gap:12px}.project-link{font-size:12px}.hero h1{letter-spacing:-.045em!important}}
-@media(prefers-reduced-motion:reduce){.engine-symbol{animation:none!important}.reveal{opacity:1!important;transform:none!important;filter:none!important}}
-</style>
-
-</body>
-</html> 
-
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Electric Cooling Fan Circuit — Live Simulator</title>
-<style>
-html,body{margin:0;background:#10110f}
-/* ===================== ECF SIMULATOR STYLES ===================== */
-.ecf{--bg:#10110f;--pn:#161815;--ln:#2a2d27;--tx:#e8e8e3;--mt:#9a9f93;--ac:#38b6ff;--hot:#ff5a3c;--ok:#4ade80;--am:#ffb020;
-  max-width:1120px;margin:0 auto;padding:20px 16px 40px;color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.ecf *{box-sizing:border-box}
-.ecf-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
-.ecf-head h2{margin:0;font-size:clamp(1.2rem,2.6vw,1.7rem);letter-spacing:-.01em}
-.ecf-head p{margin:.2rem 0 0;color:var(--mt);font-size:.88rem;max-width:56ch}
-.ecf-tag{display:inline-block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:2px 9px;margin-bottom:6px}
-.ecf-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.ecf button{font:inherit;font-size:.8rem;color:var(--tx);background:#20231e;border:1px solid #363a32;border-radius:9px;padding:6px 11px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
-.ecf button:hover{border-color:var(--ac)}
-.ecf button:active{transform:scale(.97)}
-.ecf button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.ecf button.on{background:var(--ac);border-color:var(--ac);color:#08100d;font-weight:600}
-.ecf button.fault.on{background:var(--hot);border-color:var(--hot);color:#fff}
-.ecf-seg{display:inline-flex;gap:0}
-.ecf-seg button{border-radius:0;margin-left:-1px}
-.ecf-seg button:first-child{border-radius:9px 0 0 9px;margin-left:0}
-.ecf-seg button:last-child{border-radius:0 9px 9px 0}
-.ecf-stage{background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow-x:auto;position:relative}
-.ecf-svg{display:block;width:100%;min-width:780px;height:auto}
-.ecf-svg .body{fill:#171915;stroke:#50554b;stroke-width:1.6;transition:stroke .2s}
-.ecf-svg .pt{cursor:pointer}
-.ecf-svg .pt:hover .body,.ecf-svg .pt.sel .body{stroke:var(--ac)}
-.ecf-svg .t{fill:#d4d6cd;font:600 12px system-ui,sans-serif}
-.ecf-svg .t.s{font-size:10px;fill:#8d9286;font-weight:500}
-.ecf-svg .t.c{text-anchor:middle}.ecf-svg .t.e{text-anchor:end}
-.ecf-svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.ecf-svg .scr{fill:#07140c;stroke:#1f4730}
-.ecf-svg .g{fill:#4ade80;font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace}
-.ecf-svg .wb{fill:none;stroke:#30342c;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
-.ecf-svg .wf{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 12;transition:opacity .15s}
-.ecf-svg .wf.hot{filter:drop-shadow(0 0 3px currentColor)}
-.ecf-svg .dot{fill:#7b8174}
-.ecf-svg .stud{fill:#6b7166}
-.ecf-svg .arm{stroke:#c9ccc2;stroke-width:3.5;stroke-linecap:round;fill:none}
-.ecf-svg .arm.on{stroke:#ffd27a}
-.ecf-svg .coil{fill:#241f18;stroke:#7a6a4a;stroke-width:1.5}
-.ecf-svg .fel{stroke:#c9ccc2;stroke-width:2;fill:none}
-.ecf-svg .fbr{stroke:#c9ccc2;stroke-width:2;fill:none;display:none}
-.ecf-svg .blown .body{stroke:var(--hot)}.ecf-svg .blown .fel{display:none}.ecf-svg .blown .fbr{display:block}
-.ecf-svg .led{fill:#26301f;stroke:#3a4a30;transition:fill .15s}
-.ecf-svg .led.on{fill:var(--ok);filter:drop-shadow(0 0 4px var(--ok))}
-.ecf-svg .led.on.h{fill:var(--am);filter:drop-shadow(0 0 4px var(--am))}
-.ecf-svg .blade{fill:#aab0a2;stroke:#6b7166}
-.ecf-svg .fin{stroke:#5d6356;stroke-width:2}
-.ecf-svg .spark{fill:#ffe9a8;opacity:0;pointer-events:none;filter:drop-shadow(0 0 6px #ffc54d)}
-.ecf-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}
-@media(max-width:860px){.ecf-grid{grid-template-columns:1fr}}
-.ecf-card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px}
-.ecf-card h4{margin:0 0 10px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mt);font-weight:600}
-.ecf-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.ecf-sl{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:.84rem}
-.ecf-sl output{font:600 .82rem ui-monospace,Menlo,monospace;text-align:right;color:var(--ac)}
-.ecf input[type=range]{width:100%;accent-color:var(--ac)}
-.ecf input[type=range]:disabled{opacity:.35}
-.ecf-tel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ecf-tel div{background:#0f100e;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-width:0}
-.ecf-tel small{display:block;color:var(--mt);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}
-.ecf-tel b{font:600 1.08rem ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
-.ecf-tel .bar{display:block;height:4px;border-radius:9px;background:#23261f;margin-top:5px;overflow:hidden}
-.ecf-tel .bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s,background .2s}
-.ecf canvas{display:block;width:100%;height:170px;background:#0f100e;border:1px solid var(--ln);border-radius:10px}
-.ecf-diag{border-left:3px solid var(--ok);background:#0f100e;padding:10px 12px;border-radius:6px;font-size:.88rem;line-height:1.55;min-height:3.4em;transition:border-color .2s}
-.ecf-diag.warn{border-color:var(--am)}.ecf-diag.bad{border-color:var(--hot)}
-.ecf-diag b{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mt);margin-bottom:2px}
-.ecf-info h5{margin:0 0 4px;font-size:.95rem}
-.ecf-info p{margin:0;color:#c9ccc2;font-size:.88rem}
-.ecf-note{color:var(--mt);font-size:.78rem;margin-top:10px}
-@media(prefers-reduced-motion:reduce){.ecf *{transition:none!important}}
-</style>
-
-
-
-<!-- ============ PASTE FROM HERE (section) ============ -->
+<!-- ============ ELECTRIC COOLING FAN CIRCUIT ============ -->
 <section class="ecf" id="ecf">
   <div class="ecf-head">
     <div>
@@ -732,7 +742,7 @@ html,body{margin:0;background:#10110f}
     <svg class="ecf-svg" viewBox="0 0 960 540" role="img" aria-label="Electric cooling fan circuit diagram with battery, fuses, ECU, relays and fan motor">
       <defs>
         <pattern id="ecf-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1a1d18" stroke-width="1"/></pattern>
-        <linearGradient id="ecf-tube" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="70"><stop offset="0" stop-color="#38b6ff"/><stop offset=".55" stop-color="#ffb020"/><stop offset="1" stop-color="#ff3b30"/></linearGradient>
+        <linearGradient id="ecf-tube" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="70"><stop offset="0" stop-color="#55d6be"/><stop offset=".55" stop-color="#ffb020"/><stop offset="1" stop-color="#ff3b30"/></linearGradient>
       </defs>
       <rect width="960" height="540" fill="url(#ecf-grid)"/>
 
@@ -805,7 +815,7 @@ html,body{margin:0;background:#10110f}
       <!-- NTC -->
       <g class="pt" data-k="ntc">
         <rect class="body" x="311" y="385" width="28" height="56" rx="4"/>
-        <line x1="303" y1="447" x2="347" y2="379" stroke="#38b6ff" stroke-width="2"/>
+        <line x1="303" y1="447" x2="347" y2="379" stroke="#55d6be" stroke-width="2"/>
         <text class="t s" x="350" y="404">NTC SENSOR</text>
         <text class="t s mono" x="350" y="419" data-r="eR">R 2.1 kΩ</text>
       </g>
@@ -849,7 +859,7 @@ html,body{margin:0;background:#10110f}
         <text class="t s c" x="890" y="58">COOLANT</text>
         <rect class="body" x="881" y="70" width="18" height="260" rx="9"/>
         <rect data-r="merc" x="885" y="330" width="10" height="0" rx="5" fill="url(#ecf-tube)"/>
-        <circle data-r="bulb" cx="890" cy="346" r="14" fill="#38b6ff" stroke="#50554b"/>
+        <circle data-r="bulb" cx="890" cy="346" r="14" fill="#55d6be" stroke="#50554b"/>
         <line x1="872" x2="908" y1="159.8" y2="159.8" stroke="#ffb020" stroke-dasharray="3 3"/>
         <line x1="872" x2="908" y1="136.1" y2="136.1" stroke="#ff5a3c" stroke-dasharray="3 3"/>
         <text class="t s e" x="868" y="163">LOW ON 92°</text>
@@ -911,7 +921,7 @@ html,body{margin:0;background:#10110f}
     <div class="ecf-card">
       <h4>Scope — coolant temp · fan current · rpm</h4>
       <canvas data-r="scope"></canvas>
-      <div class="ecf-note"><span style="color:#ff7a45">■</span> Temp (20–130°C) &nbsp; <span style="color:#38b6ff">■</span> Current (0–70A) &nbsp; <span style="color:#e8e8e3">■</span> RPM &nbsp; <span style="color:#ffb020">- -</span> 92° / 102° trip points</div>
+      <div class="ecf-note"><span style="color:#ff7a45">■</span> Temp (20–130°C) &nbsp; <span style="color:#55d6be">■</span> Current (0–70A) &nbsp; <span style="color:#e8e8e3">■</span> RPM &nbsp; <span style="color:#ffb020">- -</span> 92° / 102° trip points</div>
     </div>
     <div class="ecf-card">
       <h4>Technician says</h4>
@@ -1071,7 +1081,7 @@ r('sparks').innerHTML='<circle class="spark" data-r="sp1" cx="530" cy="238" r="9
   for(let i=0;i<7;i++)h+='<path class="blade" d="M720 428C706 412 708 396 722 384C734 396 732 414 720 428Z" transform="rotate('+(i*360/7)+' 720 428)"/>';
   r('blades').innerHTML=h;
   const air=r('air'),ys=[398,418,438,458];
-  window.__air=ys.map(y=>{const p=document.createElementNS(NS,'path');p.setAttribute('d','M938 '+y+' H776');p.setAttribute('fill','none');p.setAttribute('stroke','#9fd4ff');p.setAttribute('stroke-width','2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-dasharray','10 18');p.style.opacity=0;air.appendChild(p);return{p,off:0};});
+  window.__air=ys.map(y=>{const p=document.createElementNS(NS,'path');p.setAttribute('d','M938 '+y+' H776');p.setAttribute('fill','none');p.setAttribute('stroke','#8de3d2');p.setAttribute('stroke-width','2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-dasharray','10 18');p.style.opacity=0;air.appendChild(p);return{p,off:0};});
 })();
 const air=window.__air;
 
@@ -1190,9 +1200,9 @@ function scope(){
     if(hist.length<2)return;x.beginPath();x.lineWidth=lw;x.strokeStyle=col;x.lineJoin='round';
     hist.forEach((p,i)=>{const px=(i/(HMAX-1))*w,py=fy(p[key]);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();
   };
-  plot('rpm',yR,'rgba(232,232,227,.55)',1.4);plot('I',yI,'#38b6ff',1.8);plot('T',yT,'#ff7a45',2.2);
+  plot('rpm',yR,'rgba(232,232,227,.55)',1.4);plot('I',yI,'#55d6be',1.8);plot('T',yT,'#ff7a45',2.2);
 }
-const RAMP=[[56,182,255],[255,196,70],[255,90,60]];
+const RAMP=[[85,214,190],[255,196,70],[255,90,60]];
 const hue=I=>195-Math.min(1,I/40)*175;
 function ramp(I){const t=Math.min(1,I/30)*2,i=Math.min(1,Math.floor(t)),f=t-i,a=RAMP[i],b=RAMP[i+1];
   return 'rgb('+[0,1,2].map(c=>Math.round(a[c]+(b[c]-a[c])*f)).join(',')+')';}
@@ -1279,8 +1289,8 @@ function telemetry(){
   const bar=(id,pct,col)=>{const b=r(id);b.style.width=Math.min(100,pct)+'%';b.style.background=col;};
   bar('bI',S.I/60*100,ramp(S.I));
   bar('bR',S.rpm/P.RPM*100,'#e8e8e3');
-  bar('bF',fl,fl>100?'#ff5a3c':fl>75?'#ffb020':'#38b6ff');
-  bar('bA',(S.airflow||0)*100,'#9fd4ff');
+  bar('bF',fl,fl>100?'#ff5a3c':fl>75?'#ffb020':'#55d6be');
+  bar('bA',(S.airflow||0)*100,'#8de3d2');
   const [lvl,txt]=diag(S);
   const d=r('diag');d.className='ecf-diag'+(lvl==='ok'?'':' '+lvl);r('diagT').textContent=txt;
 }
@@ -1321,19 +1331,59 @@ window.__ecf={S,scenario,render:()=>render(0,0),telemetry,scope};
 
     <section class="lab-section section-shell">
       <div class="lab-copy reveal"><p class="eyebrow">06 / MINI ENGINEERING LAB</p><h2 data-en="Curiosity starts with <em>questions.</em>" data-bn="কৌতূহল শুরু হয় <em>প্রশ্ন থেকে।</em>">Curiosity starts with <em>questions.</em></h2><p data-en="Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed." data-bn="একটি বিষয় বেছে নিয়ে সংক্ষিপ্ত নোট দেখুন। এটি একটি ছোট অফলাইন ইন্টারঅ্যাকটিভ ফিচার—কোনো API বা পেইড সার্ভিস লাগবে না।">Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed.</p></div>
-      <div class="lab-widget reveal"><div class="lab-tabs" role="tablist" aria-label="Engineering topics"><button class="lab-tab active" data-topic="engine">Engine</button><button class="lab-tab" data-topic="brakes">Brakes</button><button class="lab-tab" data-topic="transmission">Transmission</button></div><div class="lab-note"><span class="lab-note-icon" id="lab-icon">⚙</span><h3 id="lab-title">Engine basics</h3><p id="lab-text">An engine converts energy from fuel into mechanical power. Learning the four-stroke cycle is a useful starting point for understanding many petrol engines.</p></div><p class="lab-footnote">A small learning resource · Not a repair guide</p></div>
+      <div class="lab-widget reveal"><div class="lab-tabs" role="tablist" aria-label="Engineering topics"><button class="lab-tab active" type="button" role="tab" aria-selected="true" tabindex="0" data-topic="engine">Engine</button><button class="lab-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-topic="brakes">Brakes</button><button class="lab-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-topic="transmission">Transmission</button></div><div class="lab-note"><span class="lab-note-icon" id="lab-icon">⚙</span><h3 id="lab-title">Engine basics</h3><p id="lab-text">An engine converts energy from fuel into mechanical power. Learning the four-stroke cycle is a useful starting point for understanding many petrol engines.</p></div><p class="lab-footnote">A small learning resource · Not a repair guide</p></div>
     </section>
 
-    <section class="contact-section section-shell" id="contact">
-      <div class="contact-inner reveal"><p class="eyebrow">07 / GET IN TOUCH</p><h2 data-en="Have a project or <em>idea?</em>" data-bn="কোনো প্রজেক্ট বা <em>আইডিয়া আছে?</em>">Have a project or <em>idea?</em></h2><p data-en="I’m always open to learning, connecting and exchanging ideas. Feel free to reach out." data-bn="নতুন কিছু শেখা, যোগাযোগ করা এবং আইডিয়া বিনিময়ে আমি আগ্রহী। নির্দ্বিধায় যোগাযোগ করুন।">I’m always open to learning, connecting and exchanging ideas. Feel free to reach out.</p><a class="button button-primary" href="mailto:mraswad8@email.com">Send an email ↗</a><small class="email-note">Email currently set to mraswad8@email.com — update this if it is not your real address.</small></div>
+    <section class="vision-section section-shell" id="vision" aria-labelledby="vision-title">
+      <div class="vision-intro reveal">
+        <p class="eyebrow">08 / MY FINAL VISION</p>
+        <h2 id="vision-title" data-en="Building a future through <em>knowledge.</em>" data-bn="জ্ঞান ও দক্ষতায় <em>ভবিষ্যৎ গড়া।</em>">Building a future through <em>knowledge.</em></h2>
+        <p data-en="My vision is to become a skilled and responsible Automobile Engineer who understands technology, solves real-world problems and keeps learning with curiosity and purpose." data-bn="আমার লক্ষ্য একজন দক্ষ ও দায়িত্বশীল অটোমোবাইল ইঞ্জিনিয়ার হয়ে ওঠা—যিনি প্রযুক্তি বোঝেন, বাস্তব সমস্যার সমাধান করেন এবং কৌতূহল ও নিষ্ঠার সঙ্গে প্রতিনিয়ত শিখে যান।">My vision is to become a skilled and responsible Automobile Engineer who understands technology, solves real-world problems and keeps learning with curiosity and purpose.</p>
+      </div>
+      <div class="vision-grid">
+        <article class="vision-card reveal"><span>01</span><div><h3 data-en="Master the fundamentals" data-bn="মৌলিক বিষয়গুলোতে দক্ষতা">Master the fundamentals</h3><p data-en="Build strong knowledge of engines, vehicle systems, diagnostics and maintenance." data-bn="ইঞ্জিন, গাড়ির বিভিন্ন সিস্টেম, ত্রুটি নির্ণয় ও রক্ষণাবেক্ষণে শক্ত ভিত্তি তৈরি করা।">Build strong knowledge of engines, vehicle systems, diagnostics and maintenance.</p></div></article>
+        <article class="vision-card reveal"><span>02</span><div><h3 data-en="Learn modern technology" data-bn="আধুনিক প্রযুক্তি শেখা">Learn modern technology</h3><p data-en="Explore electric vehicles, hybrid systems, automotive electronics and smart mobility." data-bn="ইলেকট্রিক ও হাইব্রিড গাড়ি, অটোমোটিভ ইলেকট্রনিক্স এবং স্মার্ট মোবিলিটি সম্পর্কে জানা।">Explore electric vehicles, hybrid systems, automotive electronics and smart mobility.</p></div></article>
+        <article class="vision-card reveal"><span>03</span><div><h3 data-en="Turn ideas into practice" data-bn="ধারণাকে বাস্তবে রূপ দেওয়া">Turn ideas into practice</h3><p data-en="Gain hands-on experience and create useful projects that connect engineering with technology." data-bn="হাতে-কলমে অভিজ্ঞতা অর্জন করা এবং ইঞ্জিনিয়ারিং ও প্রযুক্তির সমন্বয়ে কার্যকর প্রজেক্ট তৈরি করা।">Gain hands-on experience and create useful projects that connect engineering with technology.</p></div></article>
+        <article class="vision-card reveal"><span>04</span><div><h3 data-en="Keep growing and contributing" data-bn="নিজেকে উন্নত করা ও অবদান রাখা">Keep growing and contributing</h3><p data-en="Stay disciplined, keep learning and use my skills to make a positive contribution to the automotive field." data-bn="শৃঙ্খলাবদ্ধ থাকা, নিয়মিত শেখা এবং নিজের দক্ষতা দিয়ে অটোমোবাইল ক্ষেত্রে ইতিবাচক অবদান রাখা।">Stay disciplined, keep learning and use my skills to make a positive contribution to the automotive field.</p></div></article>
+      </div>
+      <p class="vision-signoff reveal" data-en="Learn with purpose. Build with passion. Move the future forward." data-bn="লক্ষ্য নিয়ে শিখি। আগ্রহ নিয়ে গড়ি। ভবিষ্যৎকে এগিয়ে নিই।">Learn with purpose. Build with passion. Move the future forward.</p>
+    </section>
+
+    <section class="contact-section section-shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <div class="contact-inner reveal">
+          <p class="eyebrow">09 / LET’S CONNECT</p>
+          <h2 id="contact-title" data-en="Let’s make something <em>meaningful.</em>" data-bn="চলুন অর্থবহ কিছু <em>তৈরি করি।</em>">Let’s make something <em>meaningful.</em></h2>
+          <p data-en="Have an idea, a project, or just want to talk about engineering and technology? I’d be happy to hear from you." data-bn="কোনো আইডিয়া, প্রজেক্ট, কিংবা ইঞ্জিনিয়ারিং ও প্রযুক্তি নিয়ে কথা বলতে চান? আপনার সঙ্গে কথা বলতে ভালো লাগবে।">Have an idea, a project, or just want to talk about engineering and technology? I’d be happy to hear from you.</p>
+          <small class="email-note">Choose your preferred way to get in touch.</small>
+        </div>
+        <div class="contact-actions reveal" aria-label="Contact and social links">
+          <a class="connect-card connect-email" href="mailto:mraswad8@email.com" aria-label="Send an email to Noman">
+            <span class="connect-icon" aria-hidden="true">✉</span><span class="connect-copy"><strong>Send an email</strong><small>For projects &amp; professional contact</small></span><span class="connect-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="connect-card connect-facebook" href="https://www.facebook.com/nomansiddiqueasoyad" target="_blank" rel="noopener noreferrer" aria-label="Visit Noman on Facebook">
+            <span class="connect-icon" aria-hidden="true">f</span><span class="connect-copy"><strong>Facebook</strong><small>Connect and say hello</small></span><span class="connect-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="connect-card connect-instagram" href="https://www.instagram.com/notur_noman" target="_blank" rel="noopener noreferrer" aria-label="Visit Noman on Instagram">
+            <span class="connect-icon" aria-hidden="true">◎</span><span class="connect-copy"><strong>Instagram</strong><small>Follow my updates</small></span><span class="connect-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="connect-card connect-whatsapp" href="https://wa.me/notur_noman?s=t" target="_blank" rel="noopener noreferrer" aria-label="Contact Noman on WhatsApp">
+            <span class="connect-icon" aria-hidden="true">◔</span><span class="connect-copy"><strong>WhatsApp</strong><small>Quick message</small></span><span class="connect-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer section-shell"><a class="brand" href="#home">aswad<span>.</span></a><p>© <span id="year"></span> NOMAN SIDDIQUE ASWAD. <span data-en="Made with curiosity." data-bn="কৌতূহল নিয়ে তৈরি।">Made with curiosity.</span></p><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer section-shell">
+    <a class="brand" href="#home">aswad<span>.</span></a>
+    <p>© <span id="year"></span> NOMAN SIDDIQUE ASWAD. <span data-en="Made with curiosity." data-bn="কৌতূহল নিয়ে তৈরি।">Made with curiosity.</span></p>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  </footer>
 
-  <button class="assistant-launcher" id="assistant-launcher" aria-label="Open portfolio assistant">✳</button>
-  <aside class="assistant-panel" id="assistant-panel" aria-label="Portfolio assistant" aria-hidden="true">
-    <div class="assistant-head"><div><span class="assistant-dot"></span><strong>Aswad's Portfolio Guide</strong></div><button id="assistant-close" aria-label="Close assistant">×</button></div>
+  <button class="assistant-launcher" id="assistant-launcher" type="button" aria-label="Open portfolio assistant" aria-expanded="false" aria-controls="assistant-panel">✳</button>
+  <aside class="assistant-panel" id="assistant-panel" role="dialog" aria-label="Portfolio assistant" aria-hidden="true">
+    <div class="assistant-head"><div><span class="assistant-dot"></span><strong>Aswad's Portfolio Guide</strong></div><button id="assistant-close" type="button" aria-label="Close assistant">×</button></div>
     <p class="assistant-greeting">Hi! I can help you explore this portfolio. Choose a question:</p>
     <div class="assistant-questions">
       <button data-answer="Noman is an Automobile Engineering student at Mawts Institute of Technology in Bangladesh, currently studying in the 3rd semester.">What does Noman study?</button>
@@ -1344,38 +1394,5 @@ window.__ecf={S,scenario,render:()=>render(0,0),telemetry,scope};
     <small>Offline portfolio guide · No AI API required</small>
   </aside>
 
-<style id="portfolio-polish">
-:root{--bg:#0b0f14;--surface:#121923;--surface2:#182330;--text:#e7edf4;--muted:#91a0b1;--line:#263442;--accent:#55d6be;--accent-dark:#35b99f}
-body{background:var(--bg)!important;color:var(--text)!important;font-family:"DM Sans",sans-serif!important;line-height:1.72;letter-spacing:-.01em}
-body.light{--bg:#f4f7f8;--surface:#fff;--surface2:#eaf0f2;--text:#17232b;--muted:#62727e;--line:#d9e2e7;--accent:#087f73;--accent-dark:#06675e}
-.site-header{background:color-mix(in srgb,var(--bg) 86%,transparent)!important;border-bottom-color:color-mix(in srgb,var(--line) 78%,transparent)}
-.hero h1{font-family:"Space Grotesk",sans-serif!important;background:none!important;color:var(--text)!important;font-weight:600;letter-spacing:-.055em}
-.hero h1 span{color:var(--accent)!important}
-.eyebrow,.card-kicker{font-family:"DM Sans",sans-serif!important;color:var(--muted)!important;font-size:10px!important;letter-spacing:.16em!important;font-weight:700!important}
-.hero-art{background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 68%)!important;border:1px solid var(--line)}
-.engine-body{background:linear-gradient(145deg,#263b3b,#121b22)!important}
-.button{border-radius:7px;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s ease,box-shadow .35s ease!important}
-.button-primary{background:var(--accent)!important;color:#071512!important}
-.button-primary:hover{background:var(--accent-dark)!important;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 20%,transparent)}
-.skill-card,.project-card,.lab-widget,.education-card{border-radius:12px!important}
-.skill-card,.project-card{background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,white 4%),var(--surface))!important;border-color:var(--line)!important}
-.skill-card:hover,.project-card:hover{transform:translateY(-6px)!important;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))!important;box-shadow:0 18px 42px #0002}
-.project-visual-engine,.project-visual-web{background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 72%)!important}
-.project-gear{color:var(--accent)!important}
-.project-tag{border-radius:999px;color:var(--accent)!important;padding:6px 11px}
-.project-status{display:inline-flex;align-items:center;gap:8px}
-.project-status i{width:7px;height:7px;border-radius:50%;background:#55d6be;box-shadow:0 0 0 4px #55d6be20}
-.project-actions{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.project-link{font-size:11px;font-weight:700;color:var(--accent);transition:color .25s ease,transform .25s ease}
-.project-link:hover{color:var(--text);transform:translateX(2px)}
-.reveal{transform:translate3d(0,20px,0)!important;filter:blur(2px)!important;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease!important}
-.reveal.visible{transform:translate3d(0,0,0)!important;filter:blur(0)!important}
-#cooling-lab{scroll-margin-top:100px}
-#ecf{scroll-margin-top:100px}
-:focus-visible{outline:2px solid var(--accent)!important;outline-offset:4px}
-@media(max-width:680px){.project-actions{gap:12px}.project-link{font-size:12px}.hero h1{letter-spacing:-.045em!important}}
-@media(prefers-reduced-motion:reduce){.engine-symbol{animation:none!important}.reveal{opacity:1!important;transform:none!important;filter:none!important}}
-</style>
-
-
-
+</body>
+</html>

@@ -11,15 +11,21 @@ function applyTheme(theme) {
   const themeMeta=document.querySelector('meta[name="theme-color"]');
   if(themeMeta)themeMeta.setAttribute("content",theme==="light"?"#f4f7f8":"#0b0f14");
 }
-const savedTheme = localStorage.getItem("noman-theme");
-applyTheme(savedTheme || "dark");
+function readPreference(key, fallback) {
+  try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
+}
+function savePreference(key, value) {
+  try { localStorage.setItem(key, value); } catch (_) { /* Storage can be unavailable in private/restricted contexts. */ }
+}
+const savedTheme = readPreference("noman-theme", "dark");
+applyTheme(savedTheme);
 themeButton.addEventListener("click", () => {
   const next = body.classList.contains("light") ? "dark" : "light";
   applyTheme(next);
-  localStorage.setItem("noman-theme", next);
+  savePreference("noman-theme", next);
 });
 
-let currentLanguage = localStorage.getItem("noman-language") || "en";
+let currentLanguage = readPreference("noman-language", "en") === "bn" ? "bn" : "en";
 function applyLanguage(language) {
   currentLanguage = language;
   body.classList.toggle("bn", language === "bn");
@@ -34,7 +40,7 @@ applyLanguage(currentLanguage);
 languageButton.addEventListener("click", () => {
   const next = currentLanguage === "en" ? "bn" : "en";
   applyLanguage(next);
-  localStorage.setItem("noman-language", next);
+  savePreference("noman-language", next);
 });
 
 menuButton.addEventListener("click", () => {
@@ -60,7 +66,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const revealItems = document.querySelectorAll(".reveal");
 if (reduceMotion) {
   revealItems.forEach(el => el.classList.add("visible"));
-} else {
+} else if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -70,21 +76,29 @@ if (reduceMotion) {
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
   revealItems.forEach((el, index) => {
-    el.style.transitionDelay = `${Math.min(index % 4, 3) * 85}ms`;
+    el.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;
     observer.observe(el);
   });
+} else {
+  revealItems.forEach(el => el.classList.add("visible"));
 }
 
 const sections = document.querySelectorAll("main section[id]");
 const navLinks = document.querySelectorAll(".nav-links a");
-const sectionObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting && [...navLinks].some(link => link.getAttribute("href") === `#${entry.target.id}`)) {
-      navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
-    }
-  });
-}, { rootMargin: "-35% 0px -55% 0px" });
-sections.forEach(section => sectionObserver.observe(section));
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && [...navLinks].some(link => link.getAttribute("href") === `#${entry.target.id}`)) {
+        navLinks.forEach(link => {
+          const active = link.getAttribute("href") === `#${entry.target.id}`;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
+        });
+      }
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  sections.forEach(section => sectionObserver.observe(section));
+}
 
 const labContent = {
   engine: { icon: "⚙", title: "Engine basics", text: "An engine converts energy from fuel into mechanical power. Learning the four-stroke cycle is a useful starting point for understanding many petrol engines." },
@@ -92,8 +106,14 @@ const labContent = {
   transmission: { icon: "↔", title: "Transmission basics", text: "The transmission transfers engine power to the driven wheels and helps provide a suitable speed and torque range for different driving conditions." }
 };
 document.querySelectorAll(".lab-tab").forEach(tab => tab.addEventListener("click", () => {
-  document.querySelectorAll(".lab-tab").forEach(item => item.classList.remove("active"));
+  document.querySelectorAll(".lab-tab").forEach(item => {
+    item.classList.remove("active");
+    item.setAttribute("aria-selected", "false");
+    item.setAttribute("tabindex", "-1");
+  });
   tab.classList.add("active");
+  tab.setAttribute("aria-selected", "true");
+  tab.setAttribute("tabindex", "0");
   const topic = labContent[tab.dataset.topic];
   document.getElementById("lab-icon").textContent = topic.icon;
   document.getElementById("lab-title").textContent = topic.title;
@@ -105,9 +125,11 @@ const assistantLauncher = document.getElementById("assistant-launcher");
 function toggleAssistant(open) {
   assistantPanel.classList.toggle("open", open);
   assistantPanel.setAttribute("aria-hidden", String(!open));
+  assistantLauncher.setAttribute("aria-expanded", String(open));
+  if (open) document.getElementById("assistant-close").focus();
 }
 assistantLauncher.addEventListener("click", () => toggleAssistant(!assistantPanel.classList.contains("open")));
-document.getElementById("assistant-close").addEventListener("click", () => toggleAssistant(false));
+document.getElementById("assistant-close").addEventListener("click", () => { toggleAssistant(false); assistantLauncher.focus(); });
 document.querySelectorAll(".assistant-questions button").forEach(button => button.addEventListener("click", () => {
   document.getElementById("assistant-answer").textContent = button.dataset.answer;
 }));
@@ -244,7 +266,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
   function updatePlayLabel() {
     const label = el.play.querySelector("span");
-    if (playing) setText(label, "Pause", "থামান"); else setText(label, "Play", "চালান");
+    if (playing) {
+      setText(label, "Pause", "থামান");
+      el.play.setAttribute("aria-label", currentLanguage === "bn" ? "ইঞ্জিন অ্যানিমেশন থামান" : "Pause engine animation");
+    } else {
+      setText(label, "Play", "চালান");
+      el.play.setAttribute("aria-label", currentLanguage === "bn" ? "ইঞ্জিন অ্যানিমেশন চালান" : "Play engine animation");
+    }
   }
 
   function frame(now) {
@@ -307,10 +335,15 @@ document.getElementById("year").textContent = new Date().getFullYear();
     render();
   });
 
-  new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
-    if (visible) start();
-  }, { threshold: 0.25 }).observe(sim);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (visible) start();
+    }, { threshold: 0.25 }).observe(sim);
+  } else {
+    visible = true;
+    start();
+  }
 
   el.speedOut.textContent = num(speed) + "×";
   updatePlayLabel();
