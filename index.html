@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="NOMAN SIDDIQUE ASWAD — Automobile Engineering student, curious learner and aspiring engineer.">
-  <meta name="theme-color" content="#10110f">
+  <meta name="theme-color" content="#0B0F14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Noman Siddique Aswad | Automobile Engineering Portfolio">
+  <meta property="og:description" content="Automobile Engineering student exploring automotive systems, interactive engineering labs and web projects.">
+  <meta property="og:url" content="https://mraswad.github.io/nomansiddiqueasoyad.github.io/">
+  <meta name="twitter:card" content="summary">
   <title>NOMAN SIDDIQUE ASWAD | Automobile Engineering Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,8 +98,8 @@
       <div class="section-heading reveal"><p class="eyebrow">04 / SELECTED WORK</p><h2 data-en="Learning through <em>doing.</em>" data-bn="কাজের মাধ্যমে <em>শেখা।</em>">Learning through <em>doing.</em></h2></div>
       <p class="section-intro reveal" data-en="A starting collection of my learning activities and personal work. I’ll add more as I complete them." data-bn="আমার শেখার কাজ ও ব্যক্তিগত কাজের প্রাথমিক সংগ্রহ। নতুন কাজ শেষ হলে এখানে যোগ করব।">A starting collection of my learning activities and personal work. I’ll add more as I complete them.</p>
       <div class="project-grid">
-        <article class="project-card reveal"><div class="project-visual project-visual-engine"><span>PROJECT / 01</span><div class="project-gear">⚙</div><small>AUTOMOTIVE STUDIES</small></div><div class="project-copy"><p class="card-kicker">ACADEMIC LEARNING</p><h3>Automotive Engineering Studies</h3><p>Exploring automotive engine systems, vehicle components and mechanical engineering concepts.</p><span class="project-tag">Ongoing learning</span></div></article>
-        <article class="project-card reveal"><div class="project-visual project-visual-web"><span>PROJECT / 02</span><div class="code-art">&lt; <b>n</b> /&gt;</div><small>PERSONAL WEB PROJECT</small></div><div class="project-copy"><p class="card-kicker">WEB DEVELOPMENT</p><h3>Personal Portfolio Website</h3><p>Creating a personal online space using HTML, CSS and JavaScript, hosted with GitHub Pages.</p><span class="project-tag">Personal project</span></div></article>
+        <article class="project-card reveal"><div class="project-visual project-visual-engine"><span>PROJECT / 01</span><div class="project-gear">⚙</div><small>AUTOMOTIVE STUDIES</small></div><div class="project-copy"><p class="card-kicker">ACADEMIC LEARNING</p><h3>Automotive Engineering Studies</h3><p>Exploring automotive engine systems, vehicle components and mechanical engineering concepts through interactive learning tools.</p><span class="project-tag project-status"><i></i> Interactive labs available</span><div class="project-actions"><a class="project-link" href="#engine">Four-stroke engine ↗</a><a class="project-link" href="#cooling-lab">Cooling simulator ↗</a></div></div></article>
+        <article class="project-card reveal"><div class="project-visual project-visual-web"><span>PROJECT / 02</span><div class="code-art">&lt; <b>n</b> /&gt;</div><small>PERSONAL WEB PROJECT</small></div><div class="project-copy"><p class="card-kicker">WEB DEVELOPMENT</p><h3>Personal Portfolio Website</h3><p>A personal online space built with HTML, CSS and JavaScript, and published through GitHub Pages.</p><span class="project-tag project-status"><i></i> Live on GitHub Pages</span><div class="project-actions"><a class="project-link" href="https://mraswad.github.io/nomansiddiqueasoyad.github.io/" target="_blank" rel="noopener noreferrer">Live website ↗</a><a class="project-link" href="https://github.com/mraswad/nomansiddiqueasoyad.github.io" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div></article>
       </div>
     </section>
 
@@ -207,9 +212,9 @@
         </div>
       </div>
     </section>
-<!DOCTYPE html>
-<html lang="en">
-<head>
+
+
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Engine Cooling Lab</title>
@@ -224,8 +229,8 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#0f2a2e55,tran
 h1,h2,h3,.mono{font-family:Orbitron,"Noto Sans Bengali",sans-serif;letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
+
+
 <style>
 .wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
@@ -237,7 +242,7 @@ h1{margin:4px 0 6px;font-size:clamp(24px,4.4vw,40px);font-weight:700;background:
 .btn.on{border-color:var(--cyan);background:#0e2a30;color:var(--cyan)}
 .btn.warn.on{border-color:var(--red);background:#2a1210;color:var(--red)}
 </style>
-<div class="wrap">
+<div class="wrap" id="cooling-lab">
 <div class="top">
   <div>
     <div class="eyebrow">Automobile Engineering · Mini Lab</div>
@@ -551,10 +556,23 @@ function ui(){
   $("modeTag").textContent=S.smart?"MODE: SMART AI · ELECTRIC PUMP · ACTIVE THERMOSTAT":"MODE: CLASSIC · BELT PUMP · WAX THERMOSTAT";
 }
 let last=performance.now();
+const coolingReducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let coolingVisible=true,coolingRaf=0;
 function loop(now){
+  coolingRaf=0;
+  if(!coolingVisible)return;
   const dt=Math.min(.05,(now-last)/1000);last=now;S.t+=dt;
-  if(!matchMedia("(prefers-reduced-motion:reduce)").matches||true){step(dt)}
-  draw();trace();ui();requestAnimationFrame(loop);
+  if(!coolingReducedMotion)step(dt);
+  draw();trace();ui();
+  coolingRaf=requestAnimationFrame(loop);
+}
+const coolingRoot=document.getElementById("cooling-lab");
+if(coolingRoot&&"IntersectionObserver" in window){
+  new IntersectionObserver(entries=>{
+    coolingVisible=entries[0].isIntersecting;
+    if(coolingVisible&&!coolingRaf){last=performance.now();coolingRaf=requestAnimationFrame(loop);}
+    else if(!coolingVisible&&coolingRaf){cancelAnimationFrame(coolingRaf);coolingRaf=0;}
+  },{rootMargin:"120px"}).observe(coolingRoot);
 }
 
 /* controls */
@@ -570,15 +588,48 @@ $("nano").onclick=e=>{S.nano=!S.nano;e.currentTarget.classList.toggle("on",S.nan
 $("leak").onclick=e=>{S.leak=!S.leak;e.currentTarget.classList.toggle("on",S.leak)};
 $("refill").onclick=()=>{S.level=1;S.leak=false;$("leak").classList.remove("on")};
 $("cold").onclick=()=>{S.Tc=S.Te=S.amb+2;S.open=0;S.fan=0;S.fanOn=false;S.limp=false;S.hist=[];S.dTc=0};
-resize();requestAnimationFrame(loop);
+resize();if(!coolingRoot||!("IntersectionObserver" in window))coolingRaf=requestAnimationFrame(loop);
 })();
 </script>
 
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<style id="portfolio-polish">
+:root{--bg:#0b0f14;--surface:#121923;--surface2:#182330;--text:#e7edf4;--muted:#91a0b1;--line:#263442;--accent:#55d6be;--accent-dark:#35b99f}
+body{background:var(--bg)!important;color:var(--text)!important;font-family:"DM Sans",sans-serif!important;line-height:1.72;letter-spacing:-.01em}
+body.light{--bg:#f4f7f8;--surface:#fff;--surface2:#eaf0f2;--text:#17232b;--muted:#62727e;--line:#d9e2e7;--accent:#087f73;--accent-dark:#06675e}
+.site-header{background:color-mix(in srgb,var(--bg) 86%,transparent)!important;border-bottom-color:color-mix(in srgb,var(--line) 78%,transparent)}
+.hero h1{font-family:"Space Grotesk",sans-serif!important;background:none!important;color:var(--text)!important;font-weight:600;letter-spacing:-.055em}
+.hero h1 span{color:var(--accent)!important}
+.eyebrow,.card-kicker{font-family:"DM Sans",sans-serif!important;color:var(--muted)!important;font-size:10px!important;letter-spacing:.16em!important;font-weight:700!important}
+.hero-art{background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 68%)!important;border:1px solid var(--line)}
+.engine-body{background:linear-gradient(145deg,#263b3b,#121b22)!important}
+.button{border-radius:7px;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s ease,box-shadow .35s ease!important}
+.button-primary{background:var(--accent)!important;color:#071512!important}
+.button-primary:hover{background:var(--accent-dark)!important;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 20%,transparent)}
+.skill-card,.project-card,.lab-widget,.education-card{border-radius:12px!important}
+.skill-card,.project-card{background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,white 4%),var(--surface))!important;border-color:var(--line)!important}
+.skill-card:hover,.project-card:hover{transform:translateY(-6px)!important;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))!important;box-shadow:0 18px 42px #0002}
+.project-visual-engine,.project-visual-web{background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 72%)!important}
+.project-gear{color:var(--accent)!important}
+.project-tag{border-radius:999px;color:var(--accent)!important;padding:6px 11px}
+.project-status{display:inline-flex;align-items:center;gap:8px}
+.project-status i{width:7px;height:7px;border-radius:50%;background:#55d6be;box-shadow:0 0 0 4px #55d6be20}
+.project-actions{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.project-link{font-size:11px;font-weight:700;color:var(--accent);transition:color .25s ease,transform .25s ease}
+.project-link:hover{color:var(--text);transform:translateX(2px)}
+.reveal{transform:translate3d(0,20px,0)!important;filter:blur(2px)!important;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease!important}
+.reveal.visible{transform:translate3d(0,0,0)!important;filter:blur(0)!important}
+#cooling-lab{scroll-margin-top:100px}
+#ecf{scroll-margin-top:100px}
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:4px}
+@media(max-width:680px){.project-actions{gap:12px}.project-link{font-size:12px}.hero h1{letter-spacing:-.045em!important}}
+@media(prefers-reduced-motion:reduce){.engine-symbol{animation:none!important}.reveal{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
+
 </body>
-</html> <!DOCTYPE html>
-<html lang="bn">
-<head>
+</html> 
+
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Electric Cooling Fan Circuit — Live Simulator</title>
@@ -655,8 +706,8 @@ html,body{margin:0;background:#10110f}
 .ecf-note{color:var(--mt);font-size:.78rem;margin-top:10px}
 @media(prefers-reduced-motion:reduce){.ecf *{transition:none!important}}
 </style>
-</head>
-<body>
+
+
 
 <!-- ============ PASTE FROM HERE (section) ============ -->
 <section class="ecf" id="ecf">
@@ -1235,7 +1286,10 @@ function telemetry(){
 }
 
 let last=performance.now();
+let ecfVisible=true,ecfRaf=0;
 function frame(now){
+  ecfRaf=0;
+  if(!ecfVisible)return;
   const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(!S.paused&&dt>0){
     const simDt=dt*S.simX;
@@ -1249,10 +1303,17 @@ function frame(now){
   }
   render(S.paused?0:dt,dt);
   telT+=dt;if(telT>=0.1){telT=0;telemetry();scope();}
-  requestAnimationFrame(frame);
+  ecfRaf=requestAnimationFrame(frame);
 }
 syncUI();telemetry();
-requestAnimationFrame(frame);
+const ecfRoot=document.getElementById("ecf");
+if(ecfRoot&&"IntersectionObserver" in window){
+  new IntersectionObserver(entries=>{
+    ecfVisible=entries[0].isIntersecting;
+    if(ecfVisible&&!ecfRaf){last=performance.now();ecfRaf=requestAnimationFrame(frame);}
+    else if(!ecfVisible&&ecfRaf){cancelAnimationFrame(ecfRaf);ecfRaf=0;}
+  },{rootMargin:"120px"}).observe(ecfRoot);
+}else{ecfRaf=requestAnimationFrame(frame);}
 window.__ecf={S,scenario,render:()=>render(0,0),telemetry,scope};
 })();
 </script> 
@@ -1282,5 +1343,39 @@ window.__ecf={S,scenario,render:()=>render(0,0),telemetry,scope};
     <div class="assistant-answer" id="assistant-answer">Select a question above to see an answer.</div>
     <small>Offline portfolio guide · No AI API required</small>
   </aside>
-</body>
-</html>
+
+<style id="portfolio-polish">
+:root{--bg:#0b0f14;--surface:#121923;--surface2:#182330;--text:#e7edf4;--muted:#91a0b1;--line:#263442;--accent:#55d6be;--accent-dark:#35b99f}
+body{background:var(--bg)!important;color:var(--text)!important;font-family:"DM Sans",sans-serif!important;line-height:1.72;letter-spacing:-.01em}
+body.light{--bg:#f4f7f8;--surface:#fff;--surface2:#eaf0f2;--text:#17232b;--muted:#62727e;--line:#d9e2e7;--accent:#087f73;--accent-dark:#06675e}
+.site-header{background:color-mix(in srgb,var(--bg) 86%,transparent)!important;border-bottom-color:color-mix(in srgb,var(--line) 78%,transparent)}
+.hero h1{font-family:"Space Grotesk",sans-serif!important;background:none!important;color:var(--text)!important;font-weight:600;letter-spacing:-.055em}
+.hero h1 span{color:var(--accent)!important}
+.eyebrow,.card-kicker{font-family:"DM Sans",sans-serif!important;color:var(--muted)!important;font-size:10px!important;letter-spacing:.16em!important;font-weight:700!important}
+.hero-art{background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 68%)!important;border:1px solid var(--line)}
+.engine-body{background:linear-gradient(145deg,#263b3b,#121b22)!important}
+.button{border-radius:7px;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s ease,box-shadow .35s ease!important}
+.button-primary{background:var(--accent)!important;color:#071512!important}
+.button-primary:hover{background:var(--accent-dark)!important;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 20%,transparent)}
+.skill-card,.project-card,.lab-widget,.education-card{border-radius:12px!important}
+.skill-card,.project-card{background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,white 4%),var(--surface))!important;border-color:var(--line)!important}
+.skill-card:hover,.project-card:hover{transform:translateY(-6px)!important;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))!important;box-shadow:0 18px 42px #0002}
+.project-visual-engine,.project-visual-web{background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 72%)!important}
+.project-gear{color:var(--accent)!important}
+.project-tag{border-radius:999px;color:var(--accent)!important;padding:6px 11px}
+.project-status{display:inline-flex;align-items:center;gap:8px}
+.project-status i{width:7px;height:7px;border-radius:50%;background:#55d6be;box-shadow:0 0 0 4px #55d6be20}
+.project-actions{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.project-link{font-size:11px;font-weight:700;color:var(--accent);transition:color .25s ease,transform .25s ease}
+.project-link:hover{color:var(--text);transform:translateX(2px)}
+.reveal{transform:translate3d(0,20px,0)!important;filter:blur(2px)!important;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .75s ease!important}
+.reveal.visible{transform:translate3d(0,0,0)!important;filter:blur(0)!important}
+#cooling-lab{scroll-margin-top:100px}
+#ecf{scroll-margin-top:100px}
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:4px}
+@media(max-width:680px){.project-actions{gap:12px}.project-link{font-size:12px}.hero h1{letter-spacing:-.045em!important}}
+@media(prefers-reduced-motion:reduce){.engine-symbol{animation:none!important}.reveal{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
+
+
+

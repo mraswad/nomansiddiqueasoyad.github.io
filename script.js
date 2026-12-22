@@ -8,6 +8,8 @@ function applyTheme(theme) {
   body.classList.toggle("light", theme === "light");
   themeButton.textContent = theme === "light" ? "☀" : "☾";
   themeButton.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
+  const themeMeta=document.querySelector('meta[name="theme-color"]');
+  if(themeMeta)themeMeta.setAttribute("content",theme==="light"?"#f4f7f8":"#0b0f14");
 }
 const savedTheme = localStorage.getItem("noman-theme");
 applyTheme(savedTheme || "dark");
@@ -110,7 +112,12 @@ document.querySelectorAll(".assistant-questions button").forEach(button => butto
   document.getElementById("assistant-answer").textContent = button.dataset.answer;
 }));
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") toggleAssistant(false);
+  if (event.key === "Escape") {
+    toggleAssistant(false);
+    nav.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.textContent = "☰";
+  }
 });
 document.getElementById("year").textContent = new Date().getFullYear();
 

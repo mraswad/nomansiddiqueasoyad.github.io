@@ -28,3 +28,15 @@ Important:
 - This is a static website. The portfolio guide is an offline scripted FAQ, not a live generative AI service.
 - The engine animation is a simplified learning model, not to scale and not a repair guide.
 - Google Fonts is optional; the website has fallback fonts if external fonts are unavailable.
+
+
+PORTFOLIO POLISH UPDATE
+- Updated the portfolio palette to a deep charcoal / muted teal system.
+- Refined reveal and card hover motion, focus states and project actions.
+- Added Open Graph metadata for better link previews.
+- Added direct project navigation to the four-stroke and cooling simulators.
+- Cooling and fan simulators now stop their animation loops when off-screen (where supported), reducing unnecessary work.
+- Reduced-motion preference is respected by the engine cooling simulation.
+
+PUBLISHING
+Upload index.html, style.css and script.js to the repository root, replacing the old versions. Keep a backup first. GitHub Pages will serve the project continuously; your laptop does not need to stay on.
