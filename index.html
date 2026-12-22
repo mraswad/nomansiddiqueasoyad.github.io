@@ -576,7 +576,687 @@ resize();requestAnimationFrame(loop);
 
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
-</html>
+</html> <!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electric Cooling Fan Circuit — Live Simulator</title>
+<style>
+html,body{margin:0;background:#10110f}
+/* ===================== ECF SIMULATOR STYLES ===================== */
+.ecf{--bg:#10110f;--pn:#161815;--ln:#2a2d27;--tx:#e8e8e3;--mt:#9a9f93;--ac:#38b6ff;--hot:#ff5a3c;--ok:#4ade80;--am:#ffb020;
+  max-width:1120px;margin:0 auto;padding:20px 16px 40px;color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ecf *{box-sizing:border-box}
+.ecf-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.ecf-head h2{margin:0;font-size:clamp(1.2rem,2.6vw,1.7rem);letter-spacing:-.01em}
+.ecf-head p{margin:.2rem 0 0;color:var(--mt);font-size:.88rem;max-width:56ch}
+.ecf-tag{display:inline-block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:2px 9px;margin-bottom:6px}
+.ecf-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ecf button{font:inherit;font-size:.8rem;color:var(--tx);background:#20231e;border:1px solid #363a32;border-radius:9px;padding:6px 11px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.ecf button:hover{border-color:var(--ac)}
+.ecf button:active{transform:scale(.97)}
+.ecf button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ecf button.on{background:var(--ac);border-color:var(--ac);color:#08100d;font-weight:600}
+.ecf button.fault.on{background:var(--hot);border-color:var(--hot);color:#fff}
+.ecf-seg{display:inline-flex;gap:0}
+.ecf-seg button{border-radius:0;margin-left:-1px}
+.ecf-seg button:first-child{border-radius:9px 0 0 9px;margin-left:0}
+.ecf-seg button:last-child{border-radius:0 9px 9px 0}
+.ecf-stage{background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow-x:auto;position:relative}
+.ecf-svg{display:block;width:100%;min-width:780px;height:auto}
+.ecf-svg .body{fill:#171915;stroke:#50554b;stroke-width:1.6;transition:stroke .2s}
+.ecf-svg .pt{cursor:pointer}
+.ecf-svg .pt:hover .body,.ecf-svg .pt.sel .body{stroke:var(--ac)}
+.ecf-svg .t{fill:#d4d6cd;font:600 12px system-ui,sans-serif}
+.ecf-svg .t.s{font-size:10px;fill:#8d9286;font-weight:500}
+.ecf-svg .t.c{text-anchor:middle}.ecf-svg .t.e{text-anchor:end}
+.ecf-svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.ecf-svg .scr{fill:#07140c;stroke:#1f4730}
+.ecf-svg .g{fill:#4ade80;font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+.ecf-svg .wb{fill:none;stroke:#30342c;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.ecf-svg .wf{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 12;transition:opacity .15s}
+.ecf-svg .wf.hot{filter:drop-shadow(0 0 3px currentColor)}
+.ecf-svg .dot{fill:#7b8174}
+.ecf-svg .stud{fill:#6b7166}
+.ecf-svg .arm{stroke:#c9ccc2;stroke-width:3.5;stroke-linecap:round;fill:none}
+.ecf-svg .arm.on{stroke:#ffd27a}
+.ecf-svg .coil{fill:#241f18;stroke:#7a6a4a;stroke-width:1.5}
+.ecf-svg .fel{stroke:#c9ccc2;stroke-width:2;fill:none}
+.ecf-svg .fbr{stroke:#c9ccc2;stroke-width:2;fill:none;display:none}
+.ecf-svg .blown .body{stroke:var(--hot)}.ecf-svg .blown .fel{display:none}.ecf-svg .blown .fbr{display:block}
+.ecf-svg .led{fill:#26301f;stroke:#3a4a30;transition:fill .15s}
+.ecf-svg .led.on{fill:var(--ok);filter:drop-shadow(0 0 4px var(--ok))}
+.ecf-svg .led.on.h{fill:var(--am);filter:drop-shadow(0 0 4px var(--am))}
+.ecf-svg .blade{fill:#aab0a2;stroke:#6b7166}
+.ecf-svg .fin{stroke:#5d6356;stroke-width:2}
+.ecf-svg .spark{fill:#ffe9a8;opacity:0;pointer-events:none;filter:drop-shadow(0 0 6px #ffc54d)}
+.ecf-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}
+@media(max-width:860px){.ecf-grid{grid-template-columns:1fr}}
+.ecf-card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.ecf-card h4{margin:0 0 10px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mt);font-weight:600}
+.ecf-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ecf-sl{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:.84rem}
+.ecf-sl output{font:600 .82rem ui-monospace,Menlo,monospace;text-align:right;color:var(--ac)}
+.ecf input[type=range]{width:100%;accent-color:var(--ac)}
+.ecf input[type=range]:disabled{opacity:.35}
+.ecf-tel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ecf-tel div{background:#0f100e;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-width:0}
+.ecf-tel small{display:block;color:var(--mt);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}
+.ecf-tel b{font:600 1.08rem ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+.ecf-tel .bar{display:block;height:4px;border-radius:9px;background:#23261f;margin-top:5px;overflow:hidden}
+.ecf-tel .bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s,background .2s}
+.ecf canvas{display:block;width:100%;height:170px;background:#0f100e;border:1px solid var(--ln);border-radius:10px}
+.ecf-diag{border-left:3px solid var(--ok);background:#0f100e;padding:10px 12px;border-radius:6px;font-size:.88rem;line-height:1.55;min-height:3.4em;transition:border-color .2s}
+.ecf-diag.warn{border-color:var(--am)}.ecf-diag.bad{border-color:var(--hot)}
+.ecf-diag b{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mt);margin-bottom:2px}
+.ecf-info h5{margin:0 0 4px;font-size:.95rem}
+.ecf-info p{margin:0;color:#c9ccc2;font-size:.88rem}
+.ecf-note{color:var(--mt);font-size:.78rem;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.ecf *{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ PASTE FROM HERE (section) ============ -->
+<section class="ecf" id="ecf">
+  <div class="ecf-head">
+    <div>
+      <span class="ecf-tag">Live Simulation</span>
+      <h2>Electric Cooling Fan Circuit</h2>
+      <p>Gari cholche, coolant garom hocche, ECU sensor pore relay on kore, fan ghurche — shob real-time e dekho. Je kono part e click koro.</p>
+    </div>
+    <div class="ecf-bar">
+      <div class="ecf-seg" role="group" aria-label="Simulation speed">
+        <button data-x="1">1×</button><button data-x="3" class="on">3×</button><button data-x="8">8×</button>
+      </div>
+      <button data-a="pause">Pause</button>
+      <button data-a="flow" title="Current direction">Flow: conventional</button>
+      <button data-a="sound">Sound: off</button>
+      <button data-a="reset">Reset</button>
+    </div>
+  </div>
+
+  <div class="ecf-stage">
+    <svg class="ecf-svg" viewBox="0 0 960 540" role="img" aria-label="Electric cooling fan circuit diagram with battery, fuses, ECU, relays and fan motor">
+      <defs>
+        <pattern id="ecf-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1a1d18" stroke-width="1"/></pattern>
+        <linearGradient id="ecf-tube" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="70"><stop offset="0" stop-color="#38b6ff"/><stop offset=".55" stop-color="#ffb020"/><stop offset="1" stop-color="#ff3b30"/></linearGradient>
+      </defs>
+      <rect width="960" height="540" fill="url(#ecf-grid)"/>
+
+      <g data-r="wiresA"></g>
+
+      <!-- labels -->
+      <text x="400" y="40" class="t s c">+12V FUSED BUS</text>
+      <text x="400" y="524" class="t s c">GROUND (CHASSIS) RETURN</text>
+
+      <!-- junction dots -->
+      <circle class="dot" cx="190" cy="50" r="3.5"/><circle class="dot" cx="325" cy="50" r="3.5"/><circle class="dot" cx="600" cy="50" r="3.5"/>
+      <circle class="dot" cx="600" cy="120" r="3.5"/><circle class="dot" cx="720" cy="330" r="3.5"/>
+      <circle class="dot" cx="325" cy="500" r="3.5"/><circle class="dot" cx="280" cy="500" r="3.5"/><circle class="dot" cx="720" cy="500" r="3.5"/>
+
+      <!-- Battery -->
+      <g class="pt" data-k="battery">
+        <rect class="body" x="28" y="255" width="64" height="46" rx="6"/>
+        <text class="t s" x="36" y="271">+</text><text class="t s" x="80" y="271">−</text>
+        <text class="t c" x="60" y="276">BAT</text>
+        <text class="t s c mono" x="60" y="291" data-r="vbat">12.4 V</text>
+      </g>
+
+      <!-- F1 -->
+      <g class="pt" data-k="f1">
+        <rect class="body" x="100" y="38" width="60" height="24" rx="4"/>
+        <path class="fel" d="M108 50H152"/>
+        <text class="t s c" x="130" y="30">F1 · 60A</text>
+      </g>
+
+      <!-- F2 -->
+      <g class="pt" data-k="f2" data-r="f2g">
+        <rect class="body" x="588" y="66" width="24" height="44" rx="4"/>
+        <path class="fel" d="M600 72V104"/>
+        <path class="fbr" d="M600 72V84M600 94V104"/>
+        <text class="t s" x="620" y="86">F2 · 40A</text>
+        <text class="t s" x="620" y="99">FAN FUSE</text>
+      </g>
+
+      <!-- Ignition switch -->
+      <g class="pt" data-k="ign">
+        <rect x="298" y="78" width="66" height="44" fill="transparent"/>
+        <circle class="stud" cx="325" cy="86" r="3.5"/><circle class="stud" cx="325" cy="114" r="3.5"/>
+        <g data-r="ignLever"><line class="arm" x1="325" y1="114" x2="325" y2="88"/></g>
+        <text class="t s" x="338" y="104">IGN SW</text>
+      </g>
+
+      <!-- A/C switch -->
+      <g class="pt" data-k="ac">
+        <rect x="140" y="97" width="110" height="46" fill="transparent"/>
+        <circle class="stud" cx="190" cy="105" r="3.5"/><circle class="stud" cx="190" cy="135" r="3.5"/>
+        <g data-r="acLever"><line class="arm" x1="190" y1="135" x2="190" y2="107"/></g>
+        <text class="t s e" x="178" y="124">A/C REQ</text>
+      </g>
+
+      <!-- ECU -->
+      <g class="pt" data-k="ecu">
+        <rect class="body" x="250" y="140" width="150" height="190" rx="10"/>
+        <text class="t s c" x="325" y="156">FAN CONTROL ECU</text>
+        <rect class="scr" x="262" y="164" width="126" height="76" rx="5"/>
+        <text class="g" x="270" y="184" data-r="eT">T 30.0°C</text>
+        <text class="g" x="270" y="202" data-r="eA">ADC 2.26V</text>
+        <text class="g" x="270" y="220" data-r="eM">MODE OFF</text>
+        <text class="t s mono" x="270" y="234" data-r="eH">hyst 88/92 · 98/102</text>
+        <text class="t s" x="256" y="254">A/C IN</text>
+        <circle class="led" cx="270" cy="280" r="4.5" data-r="led1"/><text class="t s" x="280" y="284">OUT1 LOW</text>
+        <circle class="led h" cx="270" cy="300" r="4.5" data-r="led2"/><text class="t s" x="280" y="304">OUT2 HIGH</text>
+        <text class="t s" x="262" y="324">GND</text><text class="t s c" x="325" y="324">SENS</text>
+      </g>
+
+      <!-- NTC -->
+      <g class="pt" data-k="ntc">
+        <rect class="body" x="311" y="385" width="28" height="56" rx="4"/>
+        <line x1="303" y1="447" x2="347" y2="379" stroke="#38b6ff" stroke-width="2"/>
+        <text class="t s" x="350" y="404">NTC SENSOR</text>
+        <text class="t s mono" x="350" y="419" data-r="eR">R 2.1 kΩ</text>
+      </g>
+
+      <!-- Resistor -->
+      <g class="pt" data-k="res">
+        <rect class="body" x="570" y="321" width="60" height="18" rx="3"/>
+        <rect data-r="resGlow" x="570" y="321" width="60" height="18" rx="3" fill="#ff7a30" opacity="0"/>
+        <path d="M574 330l4-6 7 12 7-12 7 12 7-12 7 12 7-12 7 12 4-6" fill="none" stroke="#c9ccc2" stroke-width="1.6"/>
+        <text class="t s c" x="600" y="314">R 0.45Ω</text>
+        <text class="t s c" x="600" y="353">LOW-SPEED RESISTOR</text>
+      </g>
+
+      <g data-r="relays"></g>
+      <g data-r="wiresB"></g>
+      <g data-r="sparks"></g>
+
+      <!-- Fan -->
+      <g class="pt" data-k="fan">
+        <circle class="body" cx="720" cy="428" r="52"/>
+        <circle cx="720" cy="428" r="46" fill="none" stroke="#2f332c" stroke-width="2"/>
+        <g data-r="blades"></g>
+        <circle data-r="blur" cx="720" cy="428" r="44" fill="#cfe9ff" opacity="0"/>
+        <circle cx="720" cy="428" r="10" fill="#2a2d27" stroke="#6b7166"/>
+        <text class="t s c" x="720" y="431.5">M</text>
+        <text class="t s e" x="660" y="424">FAN MOTOR</text>
+        <text class="t s e mono" x="660" y="438" data-r="rpmT">0 rpm</text>
+      </g>
+
+      <!-- Radiator + airflow -->
+      <g class="pt" data-k="rad">
+        <rect class="body" x="800" y="380" width="36" height="100" rx="5"/>
+        <rect data-r="radTint" x="802" y="382" width="32" height="96" rx="4" fill="#ff5a3c" opacity="0"/>
+        <line class="fin" x1="808" y1="386" x2="808" y2="474"/><line class="fin" x1="818" y1="386" x2="818" y2="474"/><line class="fin" x1="828" y1="386" x2="828" y2="474"/>
+        <text class="t s c" x="818" y="496">RADIATOR</text>
+      </g>
+      <g data-r="air"></g>
+
+      <!-- Thermometer -->
+      <g>
+        <text class="t s c" x="890" y="58">COOLANT</text>
+        <rect class="body" x="881" y="70" width="18" height="260" rx="9"/>
+        <rect data-r="merc" x="885" y="330" width="10" height="0" rx="5" fill="url(#ecf-tube)"/>
+        <circle data-r="bulb" cx="890" cy="346" r="14" fill="#38b6ff" stroke="#50554b"/>
+        <line x1="872" x2="908" y1="159.8" y2="159.8" stroke="#ffb020" stroke-dasharray="3 3"/>
+        <line x1="872" x2="908" y1="136.1" y2="136.1" stroke="#ff5a3c" stroke-dasharray="3 3"/>
+        <text class="t s e" x="868" y="163">LOW ON 92°</text>
+        <text class="t s e" x="868" y="140">HIGH ON 102°</text>
+        <text class="t c mono" x="890" y="376" data-r="thV">30°C</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="ecf-grid">
+    <div class="ecf-card">
+      <h4>Controls</h4>
+      <div class="ecf-row">
+        <button data-a="ign" class="tg">Ignition: OFF</button>
+        <button data-a="ac" class="tg">A/C: OFF</button>
+        <button data-a="manual" class="tg">Manual coolant temp</button>
+      </div>
+      <div class="ecf-sl"><label>Engine load</label><input type="range" min="0" max="100" value="20" data-s="load"><output data-o="load">20%</output></div>
+      <div class="ecf-sl"><label>Vehicle speed</label><input type="range" min="0" max="120" value="0" data-s="speed"><output data-o="speed">0 km/h</output></div>
+      <div class="ecf-sl"><label>Ambient temp</label><input type="range" min="0" max="45" value="30" data-s="amb"><output data-o="amb">30°C</output></div>
+      <div class="ecf-sl"><label>Coolant (manual)</label><input type="range" min="30" max="125" value="90" data-s="manT" disabled><output data-o="manT">90°C</output></div>
+
+      <h4 style="margin-top:16px">Scenarios</h4>
+      <div class="ecf-row">
+        <button data-sc="cold">Cold start</button>
+        <button data-sc="city">City traffic + A/C</button>
+        <button data-sc="hwy">Highway cruise</button>
+        <button data-sc="hill">Hill climb + A/C</button>
+      </div>
+
+      <h4 style="margin-top:16px">Inject faults</h4>
+      <div class="ecf-row">
+        <button class="fault" data-f="f2">F2 fuse blown</button>
+        <button class="fault" data-f="welded">K1 contacts welded</button>
+        <button class="fault" data-f="ntc">NTC open circuit</button>
+        <button class="fault" data-f="weak">Weak battery</button>
+        <button class="fault" data-f="seized">Fan motor seized</button>
+        <button class="fault" data-f="ground">Corroded ground</button>
+      </div>
+    </div>
+
+    <div class="ecf-card">
+      <h4>Live telemetry</h4>
+      <div class="ecf-tel">
+        <div><small>System volt</small><b data-r="tV">12.4 V</b></div>
+        <div><small>Fan current</small><b data-r="tI">0.0 A</b><span class="bar"><i data-r="bI"></i></span></div>
+        <div><small>Fan power</small><b data-r="tP">0 W</b></div>
+        <div><small>Fan speed</small><b data-r="tR">0 rpm</b><span class="bar"><i data-r="bR"></i></span></div>
+        <div><small>Coolant</small><b data-r="tT">30.0 °C</b></div>
+        <div><small>Fan mode</small><b data-r="tM">OFF</b></div>
+        <div><small>NTC / ADC</small><b data-r="tN" style="font-size:.9rem">2.1k · 2.3V</b></div>
+        <div><small>F2 load</small><b data-r="tF">0 %</b><span class="bar"><i data-r="bF"></i></span></div>
+        <div><small>Airflow</small><b data-r="tA">0 %</b><span class="bar"><i data-r="bA"></i></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ecf-grid">
+    <div class="ecf-card">
+      <h4>Scope — coolant temp · fan current · rpm</h4>
+      <canvas data-r="scope"></canvas>
+      <div class="ecf-note"><span style="color:#ff7a45">■</span> Temp (20–130°C) &nbsp; <span style="color:#38b6ff">■</span> Current (0–70A) &nbsp; <span style="color:#e8e8e3">■</span> RPM &nbsp; <span style="color:#ffb020">- -</span> 92° / 102° trip points</div>
+    </div>
+    <div class="ecf-card">
+      <h4>Technician says</h4>
+      <div class="ecf-diag" data-r="diag"><b>Status</b><span data-r="diagT"></span></div>
+      <h4 style="margin-top:14px">Component guide</h4>
+      <div class="ecf-info" data-r="info"><h5>Click any part</h5><p>Diagram er battery, fuse, relay, ECU, sensor, resistor ba fan e click korle tar kaj bujhte parbe.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+'use strict';
+/*MODEL — pure physics + ECU logic (no DOM) */
+const P={Rm:0.62,Rres:0.45,Rw:0.03,RPM:2700,R25:2500,B:3500,Rpu:2500};
+function newState(){return{
+  ign:false,ac:false,load:20,speed:0,amb:30,manual:false,manT:90,
+  T:30,rpm:0,I:0,tgt:0,path:0,k1cmd:false,k2cmd:false,lowL:false,highL:false,afterrun:0,
+  r1:{pos:0,vel:0,closed:false,spark:0,ik:0},r2:{pos:0,vel:0,closed:false,spark:0,ik:0},
+  fuseHeat:0,F:{f2:false,welded:false,ntc:false,weak:false,seized:false,ground:false},
+  vsys:12.4,tecu:30,adc:2.26,rntc:2000,open:false,powered:false,mode:'OFF',
+  Iecu:0,Icoil:0,Ictl:0,Iac:0,Itot:0,Intc:0,Idrop:0};}
+function thermal(S,simDt){
+  const fanN=S.rpm/P.RPM;
+  const Qh=S.ign?(0.35+2.6*S.load/100+(S.ac?0.25:0)):0;
+  const kb=S.T<85?0.006:0.014;
+  const k=kb+0.00028*S.speed+0.03*fanN;
+  let rem=simDt;
+  while(rem>1e-9){const h=Math.min(rem,0.25);S.T+=(Qh-k*(S.T-S.amb))*h;rem-=h;}
+  if(S.T<S.amb)S.T=S.amb;
+  if(S.T>135)S.T=135;
+}
+function ecuStep(S,simDt){
+  const F=S.F;
+  S.vsys=S.ign?(F.weak?13.0:14.2):(F.weak?10.8:12.4);
+  S.rntc=P.R25*Math.exp(P.B*(1/(S.T+273.15)-1/298.15));
+  let adc=F.ntc?5:5*S.rntc/(S.rntc+P.Rpu);
+  adc=Math.round(adc/5*1023)/1023*5;
+  S.adc=adc;S.open=adc>4.9;
+  if(!S.open&&adc>0.001){const Rm=P.Rpu*adc/(5-adc);S.tecu=1/(Math.log(Rm/P.R25)/P.B+1/298.15)-273.15;}
+  if(!S.ign&&S.afterrun>0){S.afterrun-=simDt;if(S.afterrun<=0||(!S.open&&S.tecu<96))S.afterrun=0;}
+  S.powered=(S.ign||S.afterrun>0)&&S.vsys>8;
+  let lo=S.lowL,hi=S.highL;
+  if(!S.powered){lo=false;hi=false;}
+  else if(S.open){hi=true;lo=false;}
+  else{
+    if(S.tecu>=92)lo=true;else if(S.tecu<=88)lo=false;
+    if(S.tecu>=102)hi=true;else if(S.tecu<=98)hi=false;
+  }
+  S.lowL=lo;S.highL=hi;
+  S.k1cmd=S.powered&&!hi&&(lo||(S.ac&&S.ign));
+  S.k2cmd=S.powered&&hi;
+  S.mode=!S.powered?'OFF':S.open?'LIMP':(!S.ign?'AFTER-RUN':hi?'HIGH':S.k1cmd?'LOW':'STANDBY');
+}
+function relayStep(r,cmd,dt,weld,fire){
+  const tgt=cmd?1:0,n=Math.max(1,Math.ceil(dt/0.004)),h=dt/n;
+  for(let i=0;i<n;i++){
+    const a=420*(tgt-r.pos)-22*r.vel;r.vel+=a*h;r.pos+=r.vel*h;
+    if(r.pos>1){r.pos=1;r.vel*=-0.2;}
+    if(r.pos<0){r.pos=0;r.vel*=-0.2;}
+  }
+  const was=r.closed;
+  if(weld)r.closed=true;
+  else if(!r.closed&&r.pos>0.97)r.closed=true;
+  else if(r.closed&&r.pos<0.85)r.closed=false;
+  if(was!==r.closed){if(was&&r.ik>5)r.spark=1;if(fire)fire(r.closed);}
+}
+function elec(S,dt){
+  const F=S.F,k1=S.r1.closed,k2=S.r2.closed,Rg=F.ground?0.6:0.02;
+  S.path=0;if(!F.f2){if(k2)S.path=2;else if(k1)S.path=1;}
+  const Rtot=S.path===2?P.Rm+P.Rw+Rg:S.path===1?P.Rm+P.Rres+P.Rw+Rg:Infinity;
+  const Iss=S.path?S.vsys/Rtot:0;
+  S.tgt=(F.seized||!S.path)?0:P.RPM*(Iss*P.Rm)/13.8;
+  if(F.seized)S.rpm=0;
+  else{const tau=S.tgt>S.rpm?0.9:2.4;S.rpm+=(S.tgt-S.rpm)*(1-Math.exp(-dt/tau));}
+  let I=0;
+  if(S.path){
+    if(F.seized)I=S.vsys/(0.25+(S.path===1?P.Rres:0)+P.Rw+Rg);
+    else{const f=S.tgt>1?Math.max(0,1-S.rpm/S.tgt):0;I=Iss*(1+2*f);}
+  }
+  S.I=I;S.Idrop=I*Rg;
+  S.r1.ik=S.path===1?I:0;S.r2.ik=S.path===2?I:0;
+  if(I>40)S.fuseHeat+=((I/40)*(I/40)-1)*dt;else S.fuseHeat=Math.max(0,S.fuseHeat-0.6*dt);
+  let blew=false;
+  if(S.fuseHeat>=3&&!F.f2){F.f2=true;S.fuseHeat=0;blew=true;}
+  S.Iecu=S.powered?0.28:0;
+  S.Icoil=(S.k1cmd?0.16:0)+(S.k2cmd?0.16:0);
+  S.Ictl=S.Iecu+S.Icoil;
+  S.Iac=(S.ac&&S.ign)?0.04:0;
+  S.Intc=S.powered?0.05:0;
+  S.Itot=S.I+S.Ictl+S.Iac;
+  return blew;
+}
+function diag(S){
+  const F=S.F,cmd=S.k1cmd||S.k2cmd;
+  if(S.T>=108)return['bad','OVERHEAT! Coolant '+S.T.toFixed(0)+'°C. Fan kaj kore na ba cooling kom — engine load komao ba engine bondho koro.'];
+  if(F.f2&&cmd)return['bad','ECU relay on kore diyeche kintu fan current 0 A. F2 (40A) fuse blown — fuse replace kore abar try koro.'];
+  if(F.seized&&cmd)return['bad','Motor seized: stall current ~'+S.I.toFixed(0)+' A. F2 fuse overload hocche (fuse heat '+Math.min(100,S.fuseHeat/3*100).toFixed(0)+'%). Beshi somoy thakle fuse blow korbe.'];
+  if(F.welded&&!S.powered&&S.I>1)return['bad','K1 contact welded: ignition off thakleo fan ghurche — battery drain hobe. Relay replace korte hobe.'];
+  if(F.ntc&&S.powered)return['warn','NTC open-circuit (ADC 5.00 V). ECU limp-home mode e fan HIGH e chalay — safe fallback, kintu sensor wire/connector check koro.'];
+  if(F.ground&&S.path)return['warn','Ground e voltage drop '+S.Idrop.toFixed(1)+' V — motor voltage kom, RPM ar airflow durbol. Ground terminal clean/tight koro.'];
+  if(F.weak&&S.powered)return['warn','Battery weak ('+S.vsys.toFixed(1)+' V). Motor voltage kom tai fan slow, ECU o brown-out hote pare.'];
+  if(!S.powered&&S.rpm<50)return['ok','Ignition OFF — ECU power nei, fan bondho. Coolant 100°C er upore thakle key off er por ECU "after-run" mode e fan kichukkhon chalabe.'];
+  if(S.mode==='AFTER-RUN')return['ok','After-run: engine bondho kintu coolant ekhono '+S.T.toFixed(0)+'°C, tai ECU fan chalacche jate heat-soak na hoy.'];
+  if(S.mode==='HIGH')return['warn','HIGH speed: K2 direct path, resistor bypass. ~'+S.I.toFixed(0)+' A current, maximum cooling. Ei current 3× inrush diye shuru hoy.'];
+  if(S.mode==='LOW')return['ok','LOW speed: K1 on, current series resistor diye jachche — slow ar quiet. 102°C chhule HIGH e jabe.'];
+  return['ok','Standby: coolant '+S.T.toFixed(0)+'°C. 92°C e LOW, 102°C e HIGH speed on hobe. Thermostat 85°C porjonto radiator bypass kore warm-up fast kore.'];
+}
+/*ENDMODEL*/
+if(typeof module!=='undefined'&&module.exports){module.exports={P,newState,thermal,ecuStep,relayStep,elec,diag};return;}
+
+/* ===================== DOM LAYER ===================== */
+const root=document.getElementById('ecf');
+const NS='http://www.w3.org/2000/svg';
+const r=n=>root.querySelector('[data-r="'+n+'"]');
+const S=newState();
+const hooks={click(){}};
+
+/* wires: [key,d,currentKey,layer] */
+const WIRES=[
+ ['batP','M60 255 V50 H100','itot','A'],['busA','M160 50 H190','itot','A'],['busB','M190 50 H325','iBusB','A'],['busC','M325 50 H600','I','A'],
+ ['ign1','M325 50 V86','Ictl','A'],['ign2','M325 114 V140','Ictl','A'],
+ ['ac1','M190 50 V105','Iac','A'],['ac2','M190 135 V250 H250','Iac','A'],
+ ['f2','M600 50 V120','I','A'],['comK1','M600 120 H530 V150','ik1','A'],['comK2','M600 120 H720 V150','ik2','A'],
+ ['k1out','M530 260 V330 H720','ik1','A'],['k2out','M720 260 V330','ik2','A'],
+ ['out1a','M400 280 H477 V260','c1','A'],['out2a','M400 300 H523 a7 7 0 0 1 14 0 H667 V260','c2','A'],
+ ['fanP','M720 330 V378','I','A'],['fanN','M720 478 V500','I','A'],['gndA','M720 500 H325','I','A'],['gndB','M325 500 H60','iGndB','A'],
+ ['batN','M60 500 V301','itot','A'],['ecuG','M280 330 V500','Ictl','A'],['ntc','M325 330 V500','Intc','A'],
+ ['k1a','M530 150 V170','ik1','B'],['k1b','M530 238 V260','ik1','B'],['k2a','M720 150 V170','ik2','B'],['k2b','M720 238 V260','ik2','B'],
+ ['o1b','M477 260 V225','c1','B'],['o2b','M667 260 V225','c2','B']
+];
+const wires=WIRES.map(([k,d,ck,layer])=>{
+  const g=r(layer==='A'?'wiresA':'wiresB');
+  const base=document.createElementNS(NS,'path');base.setAttribute('d',d);base.setAttribute('class','wb');g.appendChild(base);
+  const fl=document.createElementNS(NS,'path');fl.setAttribute('d',d);fl.setAttribute('class','wf');fl.style.opacity=0;g.appendChild(fl);
+  return{k,ck,fl,off:0};
+});
+
+/* relays */
+function relayMarkup(x0,k,label){
+  const px=x0+80,cx=x0+27;
+  return '<g class="pt" data-k="'+k+'"><rect class="body" x="'+x0+'" y="150" width="120" height="110" rx="8"/>'+
+   '<text class="t s" x="'+(x0+10)+'" y="164">'+label+'</text>'+
+   '<path d="M'+cx+' 185V176M'+(cx-6)+' 176H'+(cx+6)+'M'+(cx-4)+' 172.5H'+(cx+4)+'M'+(cx-2)+' 169H'+(cx+2)+'" stroke="#7b8174" stroke-width="1.4" fill="none"/>'+
+   '<rect data-r="'+k+'coil" class="coil" x="'+(x0+12)+'" y="185" width="30" height="40" rx="3"/>'+
+   '<path d="M'+(x0+18)+' 192h18M'+(x0+18)+' 199h18M'+(x0+18)+' 206h18M'+(x0+18)+' 213h18" stroke="#9c8a62" stroke-width="2" fill="none"/>'+
+   '<circle class="stud" cx="'+px+'" cy="170" r="4"/><circle class="stud" cx="'+px+'" cy="238" r="4"/>'+
+   '<text class="t s" x="'+(px+9)+'" y="174">COM</text><text class="t s" x="'+(px+9)+'" y="242">NO</text>'+
+   '<g data-r="'+k+'arm"><line class="arm" data-r="'+k+'armL" x1="'+px+'" y1="170" x2="'+px+'" y2="232"/></g></g>';
+}
+r('relays').innerHTML=relayMarkup(450,'k1','K1 · LOW')+relayMarkup(640,'k2','K2 · HIGH');
+r('sparks').innerHTML='<circle class="spark" data-r="sp1" cx="530" cy="238" r="9"/><circle class="spark" data-r="sp2" cx="720" cy="238" r="9"/>';
+
+/* fan blades + airflow streaks */
+(function(){
+  let h='';
+  for(let i=0;i<7;i++)h+='<path class="blade" d="M720 428C706 412 708 396 722 384C734 396 732 414 720 428Z" transform="rotate('+(i*360/7)+' 720 428)"/>';
+  r('blades').innerHTML=h;
+  const air=r('air'),ys=[398,418,438,458];
+  window.__air=ys.map(y=>{const p=document.createElementNS(NS,'path');p.setAttribute('d','M938 '+y+' H776');p.setAttribute('fill','none');p.setAttribute('stroke','#9fd4ff');p.setAttribute('stroke-width','2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-dasharray','10 18');p.style.opacity=0;air.appendChild(p);return{p,off:0};});
+})();
+const air=window.__air;
+
+/* ===== audio ===== */
+let AC=null,hum=null,humG=null;
+function soundOn(){
+  try{
+    AC=new(window.AudioContext||window.webkitAudioContext)();
+    hum=AC.createOscillator();hum.type='sawtooth';
+    const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=380;
+    humG=AC.createGain();humG.gain.value=0;
+    hum.connect(f);f.connect(humG);humG.connect(AC.destination);hum.start();
+  }catch(e){AC=null;}
+}
+function soundOff(){try{if(humG)humG.gain.value=0;if(hum)hum.stop();if(AC)AC.close();}catch(e){}AC=null;hum=null;humG=null;}
+hooks.click=function(closing){
+  if(!S.sound||!AC)return;
+  const n=Math.floor(AC.sampleRate*0.02),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+  const s=AC.createBufferSource();s.buffer=b;const g=AC.createGain();g.gain.value=closing?0.5:0.3;
+  s.connect(g);g.connect(AC.destination);s.start();
+};
+
+/* ===== UI wiring ===== */
+const INFO={
+ battery:['Battery (12 V)','Engine off thakle ~12.4 V, alternator chalu (ignition ON) hole ~14.2 V. Weak battery hole fan motor er voltage kome jay, tai RPM o kome.'],
+ f1:['F1 — Main fuse 60A','Puro circuit er protection. Short circuit hole ei fuse blow kore wiring ke aagun theke bachay.'],
+ f2:['F2 — Fan fuse 40A','Fan motor er alada fuse. Motor seized hole current 40A er upore jay, fuse er element gole jay (I²t). Simulator e eta sotti sotti blow kore.'],
+ ign:['Ignition switch','Key ON hole ECU power pay. Key OFF korleo coolant 100°C er beshi thakle ECU "after-run" mode e kichukkhon fan chalay.'],
+ ac:['A/C request','A/C chalu hole condenser garom hoy, tai ECU low-speed fan force kore on kore rakhe — coolant temp jai hok.'],
+ ecu:['Fan control ECU','Sensor voltage (ADC) pore temperature berkore. 92°C e LOW, 102°C e HIGH. Hysteresis (88° / 98°) thake jate fan bar bar on-off na kore.'],
+ ntc:['NTC coolant sensor','Temperature barle resistance komay (negative temp. coefficient). ECU 5V + 2.5kΩ pull-up diye voltage divider banay. Wire open hole ECU limp-home e high speed fan chalay.'],
+ k1:['Relay K1 — Low speed','Coil e shudhu ~0.16A diye 12–20A load switch kora jay. Contact current soho khulle spark hoy — arc dekhte fault inject kore dekho.'],
+ k2:['Relay K2 — High speed','Direct path: resistor bypass hoy, full voltage motor e. Tai RPM ar current duitoi beshi. K2 on hole ECU K1 off kore dey.'],
+ res:['Series resistor 0.45Ω','Low speed e motor er voltage kombay. I²R tap hoy, tai resistor glow kore. Real gari te eta fan shroud er airflow e thanda rakha hoy.'],
+ fan:['Fan motor (DC)','Start e inrush current ~3× hoy karon back-EMF nei. RPM barle current kome steady value e pouchay. Scope e spike ta dekho.'],
+ rad:['Radiator','Fan radiator er upor diye batas tane. Gari cholle ram-air o ekoi kaj kore, tai highway te fan kom lage.']
+};
+function showInfo(k){
+  const i=INFO[k];if(!i)return;
+  r('info').innerHTML='<h5>'+i[0]+'</h5><p>'+i[1]+'</p>';
+  root.querySelectorAll('.pt').forEach(g=>g.classList.toggle('sel',g.dataset.k===k));
+}
+root.querySelectorAll('.pt').forEach(g=>g.addEventListener('click',()=>showInfo(g.dataset.k)));
+
+const sliders={};
+root.querySelectorAll('[data-s]').forEach(el=>{
+  const k=el.dataset.s;sliders[k]=el;
+  const fmt={load:v=>v+'%',speed:v=>v+' km/h',amb:v=>v+'°C',manT:v=>v+'°C'}[k];
+  const upd=()=>{S[k]=+el.value;root.querySelector('[data-o="'+k+'"]').textContent=fmt(el.value);if(k==='manT'&&S.manual)S.T=S.manT;};
+  el.addEventListener('input',upd);
+});
+function setSlider(k,v){S[k]=v;sliders[k].value=v;sliders[k].dispatchEvent(new Event('input'));}
+
+function syncUI(){
+  root.querySelector('[data-a="ign"]').classList.toggle('on',S.ign);
+  root.querySelector('[data-a="ign"]').textContent='Ignition: '+(S.ign?'ON':'OFF');
+  root.querySelector('[data-a="ac"]').classList.toggle('on',S.ac);
+  root.querySelector('[data-a="ac"]').textContent='A/C: '+(S.ac?'ON':'OFF');
+  root.querySelector('[data-a="manual"]').classList.toggle('on',S.manual);
+  sliders.manT.disabled=!S.manual;
+  root.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',!!S.F[b.dataset.f]));
+  root.querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('on',+b.dataset.x===S.simX));
+  root.querySelector('[data-a="pause"]').textContent=S.paused?'Resume':'Pause';
+  root.querySelector('[data-a="pause"]').classList.toggle('on',!!S.paused);
+  root.querySelector('[data-a="flow"]').textContent='Flow: '+(S.electron?'electron':'conventional');
+  root.querySelector('[data-a="sound"]').textContent='Sound: '+(S.sound?'on':'off');
+  root.querySelector('[data-a="sound"]').classList.toggle('on',!!S.sound);
+}
+S.simX=3;S.paused=false;S.electron=false;S.sound=false;
+
+root.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='ign'){S.ign=!S.ign;if(S.ign)S.afterrun=0;else if(S.T>=100&&!S.F.ntc)S.afterrun=90;}
+  else if(a==='ac')S.ac=!S.ac;
+  else if(a==='manual'){S.manual=!S.manual;if(S.manual){S.manT=Math.round(Math.min(125,Math.max(30,S.T)));sliders.manT.value=S.manT;sliders.manT.dispatchEvent(new Event('input'));}}
+  else if(a==='pause')S.paused=!S.paused;
+  else if(a==='flow')S.electron=!S.electron;
+  else if(a==='sound'){S.sound=!S.sound;if(S.sound)soundOn();else soundOff();}
+  else if(a==='reset'){const keep={simX:S.simX,electron:S.electron,sound:S.sound};Object.assign(S,newState(),keep,{paused:false});
+     setSlider('load',20);setSlider('speed',0);setSlider('amb',30);hist.length=0;}
+  else if(b.dataset.x)S.simX=+b.dataset.x;
+  else if(b.dataset.f){const f=b.dataset.f;S.F[f]=!S.F[f];if(f==='f2'||f==='seized')S.fuseHeat=0;}
+  else if(b.dataset.sc)scenario(b.dataset.sc);
+  syncUI();
+});
+function scenario(n){
+  const sc={
+    cold:{ign:true,ac:false,load:20,speed:0,amb:20,T:20},
+    city:{ign:true,ac:true,load:55,speed:5,amb:36,T:90},
+    hwy:{ign:true,ac:false,load:65,speed:100,amb:28,T:88},
+    hill:{ign:true,ac:true,load:95,speed:35,amb:38,T:92}
+  }[n];
+  S.ign=sc.ign;S.ac=sc.ac;S.manual=false;S.afterrun=0;S.T=sc.T;
+  setSlider('load',sc.load);setSlider('speed',sc.speed);setSlider('amb',sc.amb);
+}
+
+/* ===== rendering ===== */
+const hist=[];const HMAX=240;let histT=0,telT=0;
+const cv=r('scope');
+function scope(){
+  const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  if(!w||!h)return;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  x.strokeStyle='#22251f';x.lineWidth=1;
+  for(let i=1;i<5;i++){const y=Math.round(h*i/5)+.5;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke();}
+  const yT=v=>h-(Math.min(130,Math.max(20,v))-20)/110*(h-6)-3;
+  const yI=v=>h-Math.min(70,v)/70*(h-6)-3;
+  const yR=v=>h-Math.min(2800,v)/2800*(h-6)-3;
+  x.setLineDash([4,4]);x.strokeStyle='rgba(255,176,32,.55)';
+  [92,102].forEach(v=>{x.beginPath();x.moveTo(0,yT(v));x.lineTo(w,yT(v));x.stroke();});
+  x.setLineDash([]);
+  const plot=(key,fy,col,lw)=>{
+    if(hist.length<2)return;x.beginPath();x.lineWidth=lw;x.strokeStyle=col;x.lineJoin='round';
+    hist.forEach((p,i)=>{const px=(i/(HMAX-1))*w,py=fy(p[key]);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();
+  };
+  plot('rpm',yR,'rgba(232,232,227,.55)',1.4);plot('I',yI,'#38b6ff',1.8);plot('T',yT,'#ff7a45',2.2);
+}
+const RAMP=[[56,182,255],[255,196,70],[255,90,60]];
+const hue=I=>195-Math.min(1,I/40)*175;
+function ramp(I){const t=Math.min(1,I/30)*2,i=Math.min(1,Math.floor(t)),f=t-i,a=RAMP[i],b=RAMP[i+1];
+  return 'rgb('+[0,1,2].map(c=>Math.round(a[c]+(b[c]-a[c])*f)).join(',')+')';}
+
+function render(dtF,dt){
+  /* wires */
+  const C={itot:S.Itot,iBusB:S.Itot-S.Iac,I:S.I,Ictl:S.Ictl,Iac:S.Iac,Intc:S.Intc,
+    ik1:S.r1.ik,ik2:S.r2.ik,c1:S.k1cmd?0.16:0,c2:S.k2cmd?0.16:0,iGndB:S.I+S.Ictl+S.Intc};
+  for(const w of wires){
+    const I=C[w.ck]||0;
+    if(I>0.01){
+      const spd=(26+20*Math.sqrt(I))*(S.electron?-1:1);
+      w.off=(w.off-spd*dtF)%14;
+      const col=ramp(I);
+      w.fl.setAttribute('stroke-dashoffset',w.off.toFixed(2));
+      w.fl.setAttribute('stroke-width',(2.4+Math.min(2.6,I/10)).toFixed(2));
+      w.fl.style.stroke=col;w.fl.style.color=col;
+      w.fl.style.opacity=Math.min(1,0.45+I/8);
+      w.fl.classList.toggle('hot',I>8);
+    }else w.fl.style.opacity=0;
+  }
+  /* relays */
+  [['k1',S.r1,S.k1cmd,S.F.welded,'sp1'],['k2',S.r2,S.k2cmd,false,'sp2']].forEach(([k,rl,cmd,weld,sp])=>{
+    const px=k==='k1'?530:720;
+    const pos=weld?1:rl.pos,ang=(1-pos)*26;
+    r(k+'arm').setAttribute('transform','rotate('+ang.toFixed(2)+' '+px+' 170)');
+    r(k+'armL').classList.toggle('on',rl.closed&&rl.ik>0.5);
+    r(k+'coil').style.fill=cmd?'#6a4c16':'#241f18';
+    r(k+'coil').style.filter=cmd?'drop-shadow(0 0 5px #ffb020)':'none';
+    rl.spark=Math.max(0,rl.spark-dt*5);
+    r(sp).style.opacity=rl.spark;
+    r(sp).setAttribute('r',(6+rl.spark*8).toFixed(1));
+  });
+  /* switches */
+  r('ignLever').setAttribute('transform','rotate('+(S.ign?0:-30)+' 325 114)');
+  r('acLever').setAttribute('transform','rotate('+((S.ac&&S.ign)||S.ac?0:-30)+' 190 135)');
+  /* fuse */
+  r('f2g').classList.toggle('blown',S.F.f2);
+  /* fan */
+  S.ang=((S.ang||0)+Math.min(24,1400*(S.rpm/P.RPM)*dtF))%360; /* capped per-frame step: no wagon-wheel aliasing */
+  r('blades').setAttribute('transform','rotate('+S.ang.toFixed(2)+' 720 428)');
+  const fn=S.rpm/P.RPM;
+  r('blur').style.opacity=(Math.max(0,fn-0.25)*0.55).toFixed(3);
+  r('rpmT').textContent=Math.round(S.rpm)+' rpm';
+  /* resistor glow */
+  const pr=S.path===1?S.I*S.I*P.Rres:0;
+  r('resGlow').setAttribute('opacity',Math.min(0.85,pr/80).toFixed(2));
+  /* ECU screen */
+  r('eT').textContent='T '+(S.open?'---':S.tecu.toFixed(1))+'°C';
+  r('eA').textContent='ADC '+S.adc.toFixed(2)+'V';
+  r('eM').textContent='MODE '+S.mode;
+  r('eM').style.fill=S.mode==='HIGH'||S.mode==='LIMP'?'#ffb020':'#4ade80';
+  r('led1').classList.toggle('on',S.k1cmd);r('led2').classList.toggle('on',S.k2cmd);
+  r('vbat').textContent=S.vsys.toFixed(1)+' V';
+  r('eR').textContent='R '+(S.F.ntc?'∞':S.rntc>=1000?(S.rntc/1000).toFixed(2)+' kΩ':S.rntc.toFixed(0)+' Ω');
+  /* thermometer + radiator */
+  const tp=(Math.min(130,Math.max(20,S.T))-20)/110,mh=tp*260;
+  r('merc').setAttribute('y',(330-mh).toFixed(1));r('merc').setAttribute('height',mh.toFixed(1));
+  const tc='hsl('+(210-tp*210).toFixed(0)+' 90% 55%)';
+  r('bulb').setAttribute('fill',tc);r('thV').textContent=S.T.toFixed(0)+'°C';
+  r('radTint').setAttribute('fill',tc);r('radTint').setAttribute('opacity',(0.15+tp*0.5).toFixed(2));
+  /* airflow */
+  const flow=Math.min(1,fn*0.75+S.speed/120*0.55);
+  air.forEach(a=>{
+    a.off=(a.off+(40+260*flow)*dtF)%28;
+    a.p.setAttribute('stroke-dashoffset',a.off.toFixed(1));
+    a.p.style.opacity=(flow>0.03?0.15+flow*0.6:0).toFixed(2);
+  });
+  S.airflow=flow;
+  /* sound */
+  if(S.sound&&AC&&hum){const t=AC.currentTime;hum.frequency.setTargetAtTime(35+fn*75,t,0.05);humG.gain.setTargetAtTime(fn*0.05,t,0.1);}
+}
+
+function telemetry(){
+  r('tV').textContent=S.vsys.toFixed(1)+' V';
+  r('tI').textContent=S.I.toFixed(1)+' A';
+  r('tP').textContent=Math.round(S.I*S.vsys)+' W';
+  r('tR').textContent=Math.round(S.rpm)+' rpm';
+  r('tT').textContent=S.T.toFixed(1)+' °C';
+  r('tM').textContent=S.mode;
+  r('tN').textContent=(S.F.ntc?'open':(S.rntc>=1000?(S.rntc/1000).toFixed(1)+'k':S.rntc.toFixed(0)+'Ω'))+' · '+S.adc.toFixed(2)+'V';
+  const fl=S.I/40*100;r('tF').textContent=Math.round(fl)+' %';
+  r('tA').textContent=Math.round((S.airflow||0)*100)+' %';
+  const bar=(id,pct,col)=>{const b=r(id);b.style.width=Math.min(100,pct)+'%';b.style.background=col;};
+  bar('bI',S.I/60*100,ramp(S.I));
+  bar('bR',S.rpm/P.RPM*100,'#e8e8e3');
+  bar('bF',fl,fl>100?'#ff5a3c':fl>75?'#ffb020':'#38b6ff');
+  bar('bA',(S.airflow||0)*100,'#9fd4ff');
+  const [lvl,txt]=diag(S);
+  const d=r('diag');d.className='ecf-diag'+(lvl==='ok'?'':' '+lvl);r('diagT').textContent=txt;
+}
+
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(!S.paused&&dt>0){
+    const simDt=dt*S.simX;
+    if(S.manual)S.T=S.manT;else thermal(S,simDt);
+    ecuStep(S,simDt);
+    relayStep(S.r1,S.k1cmd,dt,S.F.welded,hooks.click);
+    relayStep(S.r2,S.k2cmd,dt,false,hooks.click);
+    if(elec(S,dt))syncUI();
+    histT+=dt;
+    if(histT>=0.25){histT=0;hist.push({T:S.T,I:S.I,rpm:S.rpm});if(hist.length>HMAX)hist.shift();}
+  }
+  render(S.paused?0:dt,dt);
+  telT+=dt;if(telT>=0.1){telT=0;telemetry();scope();}
+  requestAnimationFrame(frame);
+}
+syncUI();telemetry();
+requestAnimationFrame(frame);
+window.__ecf={S,scenario,render:()=>render(0,0),telemetry,scope};
+})();
+</script> 
+
 
     <section class="lab-section section-shell">
       <div class="lab-copy reveal"><p class="eyebrow">06 / MINI ENGINEERING LAB</p><h2 data-en="Curiosity starts with <em>questions.</em>" data-bn="কৌতূহল শুরু হয় <em>প্রশ্ন থেকে।</em>">Curiosity starts with <em>questions.</em></h2><p data-en="Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed." data-bn="একটি বিষয় বেছে নিয়ে সংক্ষিপ্ত নোট দেখুন। এটি একটি ছোট অফলাইন ইন্টারঅ্যাকটিভ ফিচার—কোনো API বা পেইড সার্ভিস লাগবে না।">Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed.</p></div>
