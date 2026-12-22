@@ -33,6 +33,7 @@ function applyLanguage(language) {
   document.querySelectorAll("[data-en][data-bn]").forEach(el => {
     el.innerHTML = el.dataset[language];
   });
+  window.dispatchEvent(new CustomEvent("site-language", { detail: language }));
   languageButton.textContent = language === "bn" ? "EN" : "বাং";
   languageButton.setAttribute("aria-label", language === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন");
 }
@@ -57,7 +58,7 @@ nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
 const progress = document.getElementById("scroll-progress");
 function updateScrollProgress() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+  progress.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
 }
 window.addEventListener("scroll", updateScrollProgress, { passive: true });
 updateScrollProgress();
@@ -74,7 +75,7 @@ if (reduceMotion) {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  }, { threshold: 0.01, rootMargin: "0px 0px -40px 0px" });
   revealItems.forEach((el, index) => {
     el.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;
     observer.observe(el);
@@ -83,14 +84,15 @@ if (reduceMotion) {
   revealItems.forEach(el => el.classList.add("visible"));
 }
 
-const sections = document.querySelectorAll("main section[id]");
+const sections = document.querySelectorAll("main section[id], #cooling-lab, #ecf");
 const navLinks = document.querySelectorAll(".nav-links a");
 if ("IntersectionObserver" in window) {
   const sectionObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting && [...navLinks].some(link => link.getAttribute("href") === `#${entry.target.id}`)) {
+      const target = ["cooling-lab", "ecf", "lubrication", "gear-pump", "fuel"].includes(entry.target.id) ? "engine" : entry.target.id;
+      if (entry.isIntersecting && [...navLinks].some(link => link.getAttribute("href") === `#${target}`)) {
         navLinks.forEach(link => {
-          const active = link.getAttribute("href") === `#${entry.target.id}`;
+          const active = link.getAttribute("href") === `#${target}`;
           link.classList.toggle("active", active);
           if (active) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
         });
@@ -716,3 +718,14 @@ document.getElementById("year").textContent = new Date().getFullYear();
   model(0); render(0.016); updateTexts();
   window.__lub = { P, S, M };
 })();
+
+/* ---------- Polish: pointer spotlight on cards ---------- */
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".skill-card, .project-card, .upgrade-card, .vision-card").forEach(card => {
+    card.addEventListener("pointermove", event => {
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${event.clientX - box.left}px`);
+      card.style.setProperty("--my", `${event.clientY - box.top}px`);
+    }, { passive: true });
+  });
+}
