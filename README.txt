@@ -2,6 +2,9 @@ NOMAN SIDDIQUE ASWAD — PORTFOLIO UPGRADE
 
 WHAT'S INCLUDED
 - Refined graphite + muted teal visual system, responsive layout and smoother motion.
+- NEW: Pressure Feed Lubrication System simulator (section 06, before the Mini Lab): oil path, live gauge, scenarios, bearing health, English/Bangla, dark/light, mobile.
+- NEW: Gear Pump Lab (section 07): live external gear oil pump with flow, pressure, relief valve and cavitation, English/Bangla, dark/light, mobile.
+- NEW: Petrol Fuel System with Carburetor simulator (section 08): throttle, choke, cold start, fault injection, live air-fuel ratio, English/Bangla, dark/light, mobile.
 - Four-stroke engine simulator (original simulation logic retained).
 - Engine Cooling Lab (original controls, simulation and charts retained).
 - Electric Cooling Fan Circuit simulator (original circuit logic and controls retained).

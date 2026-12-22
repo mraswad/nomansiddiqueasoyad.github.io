@@ -1329,14 +1329,1067 @@ window.__ecf={S,scenario,render:()=>render(0,0),telemetry,scope};
 </script> 
 
 
+<section class="content-section section-shell lub-section" id="lubrication">
+      <div class="section-heading reveal"><p class="eyebrow">06 / LUBRICATION SYSTEM</p><h2 data-en="Pressure feed <em>lubrication.</em>" data-bn="প্রেসার ফিড <em>লুব্রিকেশন।</em>">Pressure feed <em>lubrication.</em></h2></div>
+      <p class="section-intro reveal" data-en="Follow the oil from the sump, through the pump and filter, to every bearing and back again. Change the engine speed, oil temperature, oil level, filter and bearing wear, then watch the pressure respond. Can you keep the bearings alive?" data-bn="সাম্প থেকে পাম্প ও ফিল্টার হয়ে প্রতিটি বিয়ারিং ঘুরে আবার সাম্পে ফেরা পর্যন্ত তেলের পথ অনুসরণ করুন। ইঞ্জিনের গতি, তেলের তাপমাত্রা, তেলের লেভেল, ফিল্টার ও বিয়ারিংয়ের ক্ষয় বদলে দেখুন চাপ কীভাবে সাড়া দেয়। বিয়ারিংগুলো কি বাঁচিয়ে রাখতে পারবেন?">Follow the oil from the sump, through the pump and filter, to every bearing and back again. Change the engine speed, oil temperature, oil level, filter and bearing wear, then watch the pressure respond. Can you keep the bearings alive?</p>
+
+      <div class="lub-sim reveal" id="lub-sim">
+        <div class="lub-main">
+          <div class="lub-stage"><div class="lub-scroll">
+<svg id="lub-svg" viewBox="0 0 800 460" role="img" aria-label="Animated cross-section of a pressure feed lubrication system: sump, strainer, gear pump, relief valve, oil filter with bypass valve, main oil gallery, crankshaft bearings and camshaft bearings">
+  <defs>
+    <linearGradient id="lubFade" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8f9486" stop-opacity=".9"/><stop offset="1" stop-color="#8f9486" stop-opacity="0"/></linearGradient>
+    <clipPath id="lubClip"><path d="M116 334H754V428Q754 440 742 440H128Q116 440 116 428Z"/></clipPath>
+  </defs>
+
+  <rect class="l-block" x="110" y="40" width="650" height="292" rx="6"/>
+  <rect class="l-head" x="400" y="50" width="320" height="60" rx="5"/>
+  <path class="l-sump" d="M110 330H760V430Q760 446 744 446H126Q110 446 110 430Z"/>
+  <g clip-path="url(#lubClip)"><path id="lub-oil" class="l-oil" d="M116 380H754V440H116Z"/></g>
+  <path id="lub-oiltop" class="l-oiltop" d="M116 380H754"/>
+  <path class="l-mark" d="M690 368H742M690 407H742"/>
+  <text class="l-label" x="686" y="371" text-anchor="end" data-en="MAX" data-bn="সর্বোচ্চ">MAX</text>
+  <text class="l-label" x="686" y="410" text-anchor="end" data-en="MIN" data-bn="সর্বনিম্ন">MIN</text>
+
+  <g class="l-pipes">
+    <path class="l-pipe" d="M170 408V322"/>
+    <path class="l-pipe" d="M200 296H285"/>
+    <path class="l-pipe" d="M235 296V308"/>
+    <path class="l-pipe" d="M224 330H208V380"/>
+    <path class="l-pipe" d="M262 296V196H315"/>
+    <path class="l-pipe" d="M315 212V170H700"/>
+    <path class="l-pipe" d="M430 170V236M540 170V236M650 170V236"/>
+    <path class="l-pipe" d="M480 170V92M620 170V92"/>
+    <path class="l-pipe" d="M722 78H748V372"/>
+  </g>
+  <g class="l-bores">
+    <path class="l-bore" d="M170 408V322"/>
+    <path class="l-bore" d="M200 296H285"/>
+    <path class="l-bore" d="M235 296V308"/>
+    <path class="l-bore" d="M224 330H208V380"/>
+    <path class="l-bore" d="M262 296V196H315"/>
+    <path class="l-bore" d="M315 212V170H700"/>
+    <path class="l-bore" d="M430 170V236M540 170V236M650 170V236"/>
+    <path class="l-bore" d="M480 170V92M620 170V92"/>
+    <path class="l-bore" d="M722 78H748V372"/>
+  </g>
+
+  <g id="lub-flows" style="color:var(--oil)">
+    <path class="l-flow" data-k="a" d="M170 408V322"/>
+    <path class="l-flow" data-k="b" d="M200 296H285"/>
+    <path class="l-flow" data-k="b" d="M235 296V308"/>
+    <path class="l-flow" data-k="b" d="M285 296H304V228H315V212"/>
+    <path class="l-flow" data-k="c" d="M224 330H208V380"/>
+    <path class="l-flow" data-k="d" style="color:var(--oil-dirty)" d="M262 296V196H315"/>
+    <g id="lub-dn">
+      <path class="l-flow" data-k="e" d="M315 212V170H700"/>
+      <path class="l-flow" data-k="e" d="M430 170V236"/>
+      <path class="l-flow" data-k="e" d="M540 170V236"/>
+      <path class="l-flow" data-k="e" d="M650 170V236"/>
+      <path class="l-flow" data-k="e" d="M480 170V92"/>
+      <path class="l-flow" data-k="e" d="M620 170V92"/>
+      <path class="l-flow" data-k="e" d="M430 260H485"/>
+      <path class="l-flow" data-k="e" d="M650 260H595"/>
+      <path class="l-flow" data-k="f" d="M722 78H748V372"/>
+    </g>
+  </g>
+  <path id="lub-airflow" class="l-air" d="M170 408V322"/>
+
+  <g id="lub-pump">
+    <rect class="l-body" x="140" y="270" width="60" height="52" rx="14"/>
+    <rect id="lub-pump-oil" class="l-oilfill" x="143" y="273" width="54" height="46" rx="12"/>
+    <g id="lub-gearA" transform="translate(158 296)"><circle class="l-gear" r="10"/><circle class="l-hub" r="3"/></g>
+    <g id="lub-gearB" transform="translate(182 296)"><circle class="l-gear" r="10"/><circle class="l-hub" r="3"/></g>
+    <circle id="lub-pulse" class="l-pulse" cx="200" cy="296" r="4"/>
+  </g>
+  <g id="lub-strainer"><path class="l-strn" d="M150 420H190L182 408H158Z"/><path class="l-tick" d="M156 414H184"/></g>
+  <g id="lub-air" opacity="0"><text class="l-warntxt" x="198" y="416" data-en="AIR!" data-bn="বাতাস!">AIR!</text></g>
+
+  <g id="lub-relief">
+    <rect class="l-body" x="224" y="306" width="22" height="50" rx="4"/>
+    <path id="lub-rspring" class="l-spring" d="M235 352V343"/>
+    <rect id="lub-rplunger" class="l-plunger" x="227" y="309" width="16" height="14" rx="2"/>
+  </g>
+
+  <g id="lub-filter">
+    <rect class="l-body" x="285" y="212" width="60" height="100" rx="9"/>
+    <rect class="l-elem" x="296" y="224" width="38" height="76" rx="3"/>
+    <rect id="lub-fdirt" class="l-dirt" x="296" y="224" width="38" height="76" rx="3"/>
+    <path class="l-pleat" d="M301 224V300M306 224V300M311 224V300M316 224V300M321 224V300M326 224V300M331 224V300"/>
+  </g>
+  <g id="lub-bypass">
+    <rect class="l-body" x="254" y="236" width="16" height="26" rx="3"/>
+    <circle id="lub-bball" class="l-ball" cx="262" cy="256" r="5"/>
+  </g>
+  <g id="lub-sender">
+    <rect class="l-body" x="372" y="150" width="20" height="14" rx="3"/>
+    <path class="l-tick" d="M382 164V170"/>
+    <circle id="lub-sled" class="l-led" cx="382" cy="157" r="3"/>
+  </g>
+
+  <g id="lub-crankwrap">
+    <rect id="lub-mb1" class="l-brg" x="406" y="238" width="48" height="44" rx="6"/>
+    <rect id="lub-mb2" class="l-brg" x="516" y="238" width="48" height="44" rx="6"/>
+    <rect id="lub-mb3" class="l-brg" x="626" y="238" width="48" height="44" rx="6"/>
+    <rect class="l-film" x="409" y="247" width="42" height="26" rx="3"/>
+    <rect class="l-film" x="519" y="247" width="42" height="26" rx="3"/>
+    <rect class="l-film" x="629" y="247" width="42" height="26" rx="3"/>
+    <line class="l-shaft" x1="380" y1="260" x2="705" y2="260"/>
+    <path class="l-drill" d="M430 260H485M650 260H595"/>
+    <g id="lub-t1">
+      <line id="lub-t1a" class="l-web" x1="468" y1="260" x2="468" y2="240"/>
+      <line id="lub-t1b" class="l-web" x1="502" y1="260" x2="502" y2="240"/>
+      <rect id="lub-t1r" class="l-rod" x="482" y="200" width="6" height="34"/>
+      <rect id="lub-t1p" class="l-pin" x="468" y="234" width="34" height="12"/>
+      <rect id="lub-t1g" class="l-bigend" x="473" y="228" width="24" height="24" rx="5"/>
+    </g>
+    <g id="lub-t2">
+      <line id="lub-t2a" class="l-web" x1="578" y1="260" x2="578" y2="280"/>
+      <line id="lub-t2b" class="l-web" x1="612" y1="260" x2="612" y2="280"/>
+      <rect id="lub-t2r" class="l-rod" x="592" y="240" width="6" height="34"/>
+      <rect id="lub-t2p" class="l-pin" x="578" y="274" width="34" height="12"/>
+      <rect id="lub-t2g" class="l-bigend" x="583" y="268" width="24" height="24" rx="5"/>
+    </g>
+    <g id="lub-fly" transform="translate(705 260)"><circle class="l-fly" r="30"/><circle class="l-flyin" r="20"/><path class="l-spoke" d="M-20 0H20M0-20V20M-14-14L14 14M14-14L-14 14"/><circle class="l-mark2" cx="26" cy="0" r="3"/></g>
+    <g id="lub-pul" transform="translate(380 260)"><circle class="l-flyin" r="12"/><circle class="l-mark2" cx="8" cy="0" r="2.5"/></g>
+  </g>
+
+  <g id="lub-cam">
+    <rect id="lub-cb1" class="l-brg" x="462" y="64" width="36" height="28" rx="5"/>
+    <rect id="lub-cb2" class="l-brg" x="602" y="64" width="36" height="28" rx="5"/>
+    <rect class="l-film" x="465" y="69" width="30" height="18" rx="3"/>
+    <rect class="l-film" x="605" y="69" width="30" height="18" rx="3"/>
+    <line class="l-shaft" x1="410" y1="78" x2="700" y2="78" style="stroke-width:7"/>
+    <ellipse id="lub-l1" class="l-lobe" cx="438" cy="78" rx="9" ry="12"/>
+    <ellipse id="lub-l2" class="l-lobe" cx="520" cy="78" rx="9" ry="12"/>
+    <ellipse id="lub-l3" class="l-lobe" cx="565" cy="78" rx="9" ry="12"/>
+    <ellipse id="lub-l4" class="l-lobe" cx="662" cy="78" rx="9" ry="12"/>
+  </g>
+
+  <g id="lub-drops"></g>
+
+  <text class="l-label" x="360" y="352" data-en="OIL SUMP" data-bn="অয়েল সাম্প">OIL SUMP</text>
+  <text class="l-label" x="214" y="430" data-en="STRAINER" data-bn="স্ট্রেইনার">STRAINER</text>
+  <text class="l-label" x="170" y="262" text-anchor="middle" data-en="OIL PUMP" data-bn="অয়েল পাম্প">OIL PUMP</text>
+  <text class="l-label" x="216" y="374" data-en="RELIEF VALVE" data-bn="রিলিফ ভালভ">RELIEF VALVE</text>
+  <text class="l-label" x="315" y="326" text-anchor="middle" data-en="OIL FILTER" data-bn="অয়েল ফিল্টার">OIL FILTER</text>
+  <text class="l-label" x="254" y="250" text-anchor="end" data-en="BYPASS" data-bn="বাইপাস">BYPASS</text>
+  <text class="l-label" x="336" y="188" data-en="MAIN GALLERY" data-bn="মেইন গ্যালারি">MAIN GALLERY</text>
+  <text class="l-label" x="382" y="144" text-anchor="middle" data-en="SENDER" data-bn="সেন্ডার">SENDER</text>
+  <text class="l-label" x="545" y="324" text-anchor="middle" data-en="MAIN &amp; BIG-END BEARINGS" data-bn="মেইন ও বিগ-এন্ড বিয়ারিং">MAIN &amp; BIG-END BEARINGS</text>
+  <text class="l-label" x="560" y="46" text-anchor="middle" data-en="CAMSHAFT BEARINGS" data-bn="ক্যামশাফট বিয়ারিং">CAMSHAFT BEARINGS</text>
+  <text class="l-label" x="742" y="210" text-anchor="end" data-en="DRAIN-BACK" data-bn="ড্রেন-ব্যাক">DRAIN-BACK</text>
+
+  <g id="lub-hots">
+    <g class="l-hot" data-comp="sump" tabindex="0" role="button" aria-label="Oil sump"><rect class="l-hit" x="112" y="334" width="646" height="110"/><rect class="l-ring" x="112" y="334" width="646" height="110" rx="6"/></g>
+    <g class="l-hot" data-comp="strainer" tabindex="0" role="button" aria-label="Pickup and strainer"><rect class="l-hit" x="144" y="400" width="52" height="26"/><rect class="l-ring" x="144" y="400" width="52" height="26" rx="5"/></g>
+    <g class="l-hot" data-comp="pump" tabindex="0" role="button" aria-label="Oil pump"><rect class="l-hit" x="136" y="264" width="68" height="62"/><rect class="l-ring" x="136" y="264" width="68" height="62" rx="14"/></g>
+    <g class="l-hot" data-comp="relief" tabindex="0" role="button" aria-label="Pressure relief valve"><rect class="l-hit" x="216" y="300" width="36" height="60"/><rect class="l-ring" x="216" y="300" width="36" height="60" rx="6"/></g>
+    <g class="l-hot" data-comp="filter" tabindex="0" role="button" aria-label="Oil filter"><rect class="l-hit" x="280" y="206" width="70" height="112"/><rect class="l-ring" x="280" y="206" width="70" height="112" rx="10"/></g>
+    <g class="l-hot" data-comp="bypass" tabindex="0" role="button" aria-label="Filter bypass valve"><rect class="l-hit" x="248" y="230" width="28" height="38"/><rect class="l-ring" x="248" y="230" width="28" height="38" rx="5"/></g>
+    <g class="l-hot" data-comp="gallery" tabindex="0" role="button" aria-label="Main oil gallery"><rect class="l-hit" x="316" y="160" width="388" height="20"/><rect class="l-ring" x="316" y="160" width="388" height="20" rx="6"/></g>
+    <g class="l-hot" data-comp="sender" tabindex="0" role="button" aria-label="Oil pressure sender"><rect class="l-hit" x="366" y="146" width="32" height="24"/><rect class="l-ring" x="366" y="146" width="32" height="24" rx="5"/></g>
+    <g class="l-hot" data-comp="main" tabindex="0" role="button" aria-label="Main bearings"><rect class="l-hit" x="402" y="234" width="56" height="52"/><rect class="l-ring" x="402" y="234" width="56" height="52" rx="7"/><rect class="l-hit" x="512" y="234" width="56" height="52"/><rect class="l-ring" x="512" y="234" width="56" height="52" rx="7"/><rect class="l-hit" x="622" y="234" width="56" height="52"/><rect class="l-ring" x="622" y="234" width="56" height="52" rx="7"/></g>
+    <g class="l-hot" data-comp="bigend" tabindex="0" role="button" aria-label="Big-end bearings and crank drilling"><rect class="l-hit" x="462" y="196" width="46" height="100"/><rect class="l-ring" x="462" y="196" width="46" height="100" rx="7"/><rect class="l-hit" x="572" y="196" width="46" height="100"/><rect class="l-ring" x="572" y="196" width="46" height="100" rx="7"/></g>
+    <g class="l-hot" data-comp="cam" tabindex="0" role="button" aria-label="Camshaft bearings and valve train"><rect class="l-hit" x="404" y="52" width="316" height="58"/><rect class="l-ring" x="404" y="52" width="316" height="58" rx="6"/></g>
+    <g class="l-hot" data-comp="drain" tabindex="0" role="button" aria-label="Drain-back and splash"><rect class="l-hit" x="738" y="70" width="20" height="300"/><rect class="l-ring" x="738" y="70" width="20" height="300" rx="6"/></g>
+  </g>
+</svg>
+          </div></div>
+          <p class="lub-swipe" data-en="Swipe sideways to see the whole system · Tap any part to learn about it" data-bn="পুরো সিস্টেম দেখতে পাশে সোয়াইপ করুন · যেকোনো অংশে ট্যাপ করে জানুন">Swipe sideways to see the whole system · Tap any part to learn about it</p>
+
+          <div class="lub-advice" id="lub-advice" data-level="ok" role="status" aria-live="polite"><i></i><p id="lub-advice-text" data-en="Healthy: pressure is steady and a full oil film protects every bearing." data-bn="সব ঠিক আছে: চাপ স্থির এবং প্রতিটি বিয়ারিং পূর্ণ তেলের স্তরে সুরক্ষিত।">Healthy: pressure is steady and a full oil film protects every bearing.</p></div>
+
+          <div class="lub-info">
+            <p class="card-kicker" id="lub-kicker" data-en="PART 3 OF 12" data-bn="অংশ ৩ / ১২">PART 3 OF 12</p>
+            <h3 id="lub-title" data-en="Oil pump (gear type)" data-bn="অয়েল পাম্প (গিয়ার টাইপ)">Oil pump (gear type)</h3>
+            <p id="lub-text" data-en="" data-bn=""></p>
+            <p class="lub-why" id="lub-why" data-en="" data-bn=""></p>
+            <button class="button button-quiet" id="lub-next" type="button"><span data-en="Follow the oil ▸" data-bn="তেলের পথ অনুসরণ ▸">Follow the oil ▸</span></button>
+          </div>
+        </div>
+
+        <aside class="lub-side">
+          <div class="lub-dash">
+            <svg id="lub-gauge" viewBox="0 0 200 150" role="img" aria-label="Oil pressure gauge">
+              <g id="lub-dial"></g>
+              <line id="lub-needle" class="l-needle" x1="100" y1="95" x2="100" y2="38"/>
+              <circle class="l-nhub" cx="100" cy="95" r="6"/>
+              <g id="lub-lamp" transform="translate(100 129)"><path d="M-13 -5H5L11 -11H17V-8L9 -2L8 6H-11Z"/><path d="M-13 -5H-18L-14 1"/><circle cx="15" cy="3" r="2.2"/></g>
+            </svg>
+            <div class="lub-read">
+              <span class="lub-read-label" data-en="Gallery pressure" data-bn="গ্যালারির চাপ">Gallery pressure</span>
+              <strong><span id="lub-p">0.0</span> <em data-en="bar" data-bn="বার">bar</em></strong>
+              <small id="lub-psi">0 psi</small>
+            </div>
+          </div>
+
+          <div class="lub-health">
+            <div class="lub-health-top"><span data-en="Bearing health" data-bn="বিয়ারিংয়ের অবস্থা">Bearing health</span><b id="lub-health-val">100%</b><button class="lub-rebuild" id="lub-rebuild" type="button" hidden><span data-en="Rebuild ↺" data-bn="নতুন করুন ↺">Rebuild ↺</span></button></div>
+            <div class="lub-health-bar" aria-hidden="true"><span id="lub-health-fill"></span></div>
+          </div>
+
+          <div class="lub-chips">
+            <span class="eng-chip" id="lub-c-flow"><span data-en="Pump flow" data-bn="পাম্প প্রবাহ">Pump flow</span><b>0</b></span>
+            <span class="eng-chip" id="lub-c-need"><span data-en="Needed" data-bn="প্রয়োজন">Needed</span><b>0.8</b></span>
+            <span class="eng-chip" id="lub-c-dp"><span data-en="Filter drop" data-bn="ফিল্টারে চাপ কমে">Filter drop</span><b>0.0</b></span>
+            <span class="eng-chip" id="lub-c-relief"><span data-en="Relief valve" data-bn="রিলিফ ভালভ">Relief valve</span><b data-en="Closed" data-bn="বন্ধ">Closed</b></span>
+            <span class="eng-chip" id="lub-c-bypass"><span data-en="Bypass valve" data-bn="বাইপাস ভালভ">Bypass valve</span><b data-en="Closed" data-bn="বন্ধ">Closed</b></span>
+            <span class="eng-chip" id="lub-c-film"><span data-en="Oil film" data-bn="তেলের স্তর">Oil film</span><b data-en="Engine off" data-bn="ইঞ্জিন বন্ধ">Engine off</b></span>
+          </div>
+
+          <div class="lub-presets" role="group" aria-label="Scenarios">
+            <button class="lub-preset" type="button" data-preset="normal"><span data-en="Normal" data-bn="স্বাভাবিক">Normal</span></button>
+            <button class="lub-preset" type="button" data-preset="cold"><span data-en="Cold start" data-bn="ঠান্ডা স্টার্ট">Cold start</span></button>
+            <button class="lub-preset" type="button" data-preset="hot"><span data-en="Hot idle" data-bn="গরম আইডল">Hot idle</span></button>
+            <button class="lub-preset" type="button" data-preset="clog"><span data-en="Clogged filter" data-bn="বন্ধ ফিল্টার">Clogged filter</span></button>
+            <button class="lub-preset" type="button" data-preset="low"><span data-en="Low oil" data-bn="কম তেল">Low oil</span></button>
+            <button class="lub-preset" type="button" data-preset="worn"><span data-en="Worn bearings" data-bn="ক্ষয়ে যাওয়া বিয়ারিং">Worn bearings</span></button>
+          </div>
+
+          <div class="lub-controls">
+            <button class="button button-primary" id="lub-start" type="button"><span data-en="Stop engine" data-bn="ইঞ্জিন বন্ধ করুন">Stop engine</span></button>
+            <label class="lub-ctl"><span class="lub-ctl-top"><span data-en="Engine speed" data-bn="ইঞ্জিনের গতি">Engine speed</span><output id="lub-rpm-out">2000 rpm</output></span><input type="range" id="lub-rpm" min="600" max="6500" step="100" value="2000"></label>
+            <label class="lub-ctl"><span class="lub-ctl-top"><span data-en="Oil temperature" data-bn="তেলের তাপমাত্রা">Oil temperature</span><output id="lub-temp-out">90 °C</output></span><input type="range" id="lub-temp" min="10" max="130" step="5" value="90"></label>
+            <label class="lub-ctl"><span class="lub-ctl-top"><span data-en="Oil level (MIN mark at 30%)" data-bn="তেলের লেভেল (MIN দাগ ৩০%)">Oil level (MIN mark at 30%)</span><output id="lub-level-out">75%</output></span><input type="range" id="lub-level" min="0" max="100" step="1" value="75"></label>
+            <label class="lub-ctl"><span class="lub-ctl-top"><span data-en="Filter clogging" data-bn="ফিল্টারে ময়লা">Filter clogging</span><output id="lub-clog-out">10%</output></span><input type="range" id="lub-clog" min="0" max="100" step="5" value="10"></label>
+            <label class="lub-ctl"><span class="lub-ctl-top"><span data-en="Bearing wear" data-bn="বিয়ারিংয়ের ক্ষয়">Bearing wear</span><output id="lub-wear-out">10%</output></span><input type="range" id="lub-wear" min="0" max="100" step="5" value="10"></label>
+          </div>
+
+          <p class="eng-note" data-en="Simplified learning model: numbers are illustrative, not to scale, and not a repair guide" data-bn="সরলীকৃত শেখার মডেল: সংখ্যাগুলো উদাহরণস্বরূপ, স্কেল অনুযায়ী নয় এবং মেরামতের গাইড নয়">Simplified learning model: numbers are illustrative, not to scale, and not a repair guide</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section section-shell gp-section" id="gear-pump">
+      <div class="section-heading reveal"><p class="eyebrow">07 / GEAR PUMP</p><h2 data-en="Gear pump <em>in motion.</em>" data-bn="গিয়ার পাম্প <em>গতিতে।</em>">Gear pump <em>in motion.</em></h2></div>
+      <p class="section-intro reveal" data-en="Two meshing gears carry oil from the suction port to the delivery port. Change the speed, oil temperature, load, tooth count and wear, then watch flow, pressure, the relief valve and cavitation respond." data-bn="দুটি গিয়ার পরস্পরের সঙ্গে মিশে ঘুরে সাকশন পোর্ট থেকে ডেলিভারি পোর্টে তেল পৌঁছে দেয়। গতি, তেলের তাপমাত্রা, লোড, দাঁতের সংখ্যা ও ক্ষয় বদলে দেখুন প্রবাহ, চাপ, রিলিফ ভাল্ভ ও ক্যাভিটেশন কীভাবে সাড়া দেয়।">Two meshing gears carry oil from the suction port to the delivery port. Change the speed, oil temperature, load, tooth count and wear, then watch flow, pressure, the relief valve and cavitation respond.</p>
+
+      <div class="gp-sim reveal" id="gp-sim">
+        <div class="gp-main">
+          <div class="gp-stage">
+            <div class="gp-hud"><span class="status-pill gp-badge" id="gp-badge" data-level="ok"><i></i><span id="gp-status">Optimal</span></span><span class="gp-mode" id="gp-mode"></span></div>
+            <canvas id="gp-cv" role="img" aria-label="Animated external gear pump: two meshing gears, oil path from tank to load, relief valve and pressure dial"></canvas>
+          </div>
+          <div class="gp-gauges">
+            <div class="gp-g"><span class="gp-gl" data-en="Flow" data-bn="প্রবাহ">Flow</span><strong id="gp-gF">0</strong><em data-en="L/min" data-bn="লি/মি">L/min</em></div>
+            <div class="gp-g"><span class="gp-gl" data-en="Pressure" data-bn="চাপ">Pressure</span><strong id="gp-gP">0</strong><em data-en="bar" data-bn="বার">bar</em></div>
+            <div class="gp-g"><span class="gp-gl" data-en="Drive torque" data-bn="ড্রাইভ টর্ক">Drive torque</span><strong id="gp-gT">0</strong><em>N·m</em></div>
+            <div class="gp-g"><span class="gp-gl" data-en="Input power" data-bn="ইনপুট পাওয়ার">Input power</span><strong id="gp-gW">0</strong><em>kW</em></div>
+            <div class="gp-g"><span class="gp-gl" data-en="Volumetric eff." data-bn="ভলিউমেট্রিক দক্ষতা">Volumetric eff.</span><strong id="gp-gE">0</strong><em>%</em></div>
+            <div class="gp-g"><span class="gp-gl" data-en="Oil viscosity" data-bn="তেলের ঘনত্ব">Oil viscosity</span><strong id="gp-gV">0</strong><em>cSt</em></div>
+          </div>
+          <div class="lub-info gp-info">
+            <p class="card-kicker" id="gp-kicker">PART 1 OF 3</p>
+            <h3 id="gp-title"></h3>
+            <p id="gp-text"></p>
+            <button class="button button-quiet" id="gp-next" type="button"><span data-en="Next topic ▸" data-bn="পরের বিষয় ▸">Next topic ▸</span></button>
+          </div>
+        </div>
+
+        <aside class="gp-side">
+          <div class="lub-advice" id="gp-advice" data-level="ok" role="status" aria-live="polite"><i></i><p id="gp-advice-text"></p></div>
+
+          <div class="lub-presets" role="group" aria-label="Scenarios">
+            <button class="lub-preset" type="button" data-gp="cruise"><span data-en="Cruise" data-bn="ক্রুজ">Cruise</span></button>
+            <button class="lub-preset" type="button" data-gp="idle"><span data-en="Idle" data-bn="আইডল">Idle</span></button>
+            <button class="lub-preset" type="button" data-gp="cold"><span data-en="Cold start" data-bn="ঠান্ডা স্টার্ট">Cold start</span></button>
+            <button class="lub-preset" type="button" data-gp="over"><span data-en="Overload" data-bn="ওভারলোড">Overload</span></button>
+            <button class="lub-preset" type="button" data-gp="worn"><span data-en="Worn and hot" data-bn="ক্ষয় ও গরম">Worn and hot</span></button>
+          </div>
+
+          <div class="lub-controls">
+            <label class="lub-ctl"><span class="lub-ctl-top"><span data-en="Shaft speed" data-bn="শ্যাফটের গতি">Shaft speed</span><output id="gp-rpm-out">2000 rpm</output></span><input type="range" id="gp-rpm" min="300" max="6000" step="50" value="2000"></label>
+            <label class="lub-ctl"><span class="lub-ctl-top"><span data-en="Oil temperature" data-bn="তেলের তাপমাত্রা">Oil temperature</span><output id="gp-temp-out">60 °C</output></span><input type="range" id="gp-temp" min="0" max="120" step="1" value="60"></label>
+            <label class="lub-ctl"><span class="lub-ctl-top"><span data-en="System load" data-bn="সিস্টেম লোড">System load</span><output id="gp-load-out">35%</output></span><input type="range" id="gp-load" min="0" max="100" step="1" value="35"></label>
+            <label class="lub-ctl"><span class="lub-ctl-top"><span data-en="Teeth per gear" data-bn="প্রতি গিয়ারে দাঁত">Teeth per gear</span><output id="gp-teeth-out">12</output></span><input type="range" id="gp-teeth" min="8" max="16" step="1" value="12"></label>
+            <label class="lub-ctl"><span class="lub-ctl-top"><span data-en="Gear wear" data-bn="গিয়ারের ক্ষয়">Gear wear</span><output id="gp-wear-out">10%</output></span><input type="range" id="gp-wear" min="0" max="100" step="1" value="10"></label>
+          </div>
+
+          <div class="lub-presets" role="group" aria-label="Options">
+            <button class="lub-preset" type="button" id="gp-tour" aria-pressed="false"><span data-en="Auto tour" data-bn="অটো ট্যুর">Auto tour</span></button>
+            <button class="lub-preset" type="button" id="gp-slow" aria-pressed="false"><span data-en="Slow motion" data-bn="স্লো মোশন">Slow motion</span></button>
+            <button class="lub-preset on" type="button" id="gp-map" aria-pressed="true"><span data-en="Pressure colours" data-bn="চাপের রং">Pressure colours</span></button>
+          </div>
+
+          <div>
+            <p class="lub-read-label" data-en="Pressure and flow history" data-bn="চাপ ও প্রবাহের ইতিহাস">Pressure and flow history</p>
+            <canvas id="gp-trace" aria-hidden="true"></canvas>
+            <p class="eng-note gp-legend" data-en="Gold line: pressure (0 to 200 bar). Green line: flow (0 to 140 L/min)." data-bn="সোনালি রেখা: চাপ (০ থেকে ২০০ বার)। সবুজ রেখা: প্রবাহ (০ থেকে ১৪০ লি/মি)।">Gold line: pressure (0 to 200 bar). Green line: flow (0 to 140 L/min).</p>
+          </div>
+          <p class="eng-note" data-en="Simplified learning model: numbers are illustrative, animation runs at about 3% of real shaft speed, and this is not a repair guide" data-bn="সরলীকৃত শেখার মডেল: সংখ্যাগুলো উদাহরণস্বরূপ, অ্যানিমেশন আসল গতির প্রায় ৩% এ চলে এবং এটি মেরামতের গাইড নয়">Simplified learning model: numbers are illustrative, animation runs at about 3% of real shaft speed, and this is not a repair guide</p>
+        </aside>
+      </div>
+    </section>
+
+    <script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cv=$("gp-cv"),tr=$("gp-trace");if(!cv||!tr||!cv.getContext)return;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const ctx=cv.getContext("2d"),tx=tr.getContext("2d"),CY=300,RP=105,TAU=6.2832;
+const L=()=>document.documentElement.lang==="bn"?"bn":"en";
+/* palette comes from the site's own CSS variables */
+let C={},cls=null;
+const hex=h=>{h=(h||"").trim();if(h[0]!=="#")return[128,128,128];if(h.length===4)h="#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]};
+const mixc=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=(c,a)=>a==null?`rgb(${c})`:`rgba(${c},${a})`;
+function theme(){const cs=getComputedStyle(document.body),g=n=>hex(cs.getPropertyValue(n));
+  C={bg:g("--bg"),sf:g("--surface"),s2:g("--surface2"),ln:g("--line"),mu:g("--muted"),tx:g("--text"),ac:g("--accent"),oil:g("--oil"),wr:g("--warn"),am:g("--amber"),light:document.body.classList.contains("light")};
+  C.house=mixc(C.ln,C.mu,.35);C.stA=mixc(C.s2,C.mu,.5);C.stB=mixc(C.s2,C.bg,.25);cls=document.body.className}
+const oc=p=>rgb(mixc(C.oil,C.wr,p)),oca=(p,a)=>rgb(mixc(C.oil,C.wr,p),a);
+const TXT={
+ st:{ok:["Optimal","সর্বোত্তম","ok"],cold:["Cold oil","ঠান্ডা তেল","warn"],cav:["Cavitation","ক্যাভিটেশন","bad"],rel:["Relief valve open","রিলিফ ভাল্ভ খোলা","warn"],worn:["Worn gears","ক্ষয়প্রাপ্ত গিয়ার","warn"]},
+ adv:{ok:["Healthy: oil fills each tooth space at the suction port, rides the outer wall and leaves at the delivery port under pressure.","সব ঠিক আছে: সাকশন পোর্টে প্রতিটি দাঁতের ফাঁকে তেল ভরে, বাইরের দেয়াল ধরে ঘুরে চাপের সঙ্গে ডেলিভারি পোর্টে বেরিয়ে যায়।"],
+  cold:["Cold oil is very thick. It resists flow and raises drive torque, though very little leaks past the teeth.","ঠান্ডা তেল খুব ঘন। প্রবাহে বাধা দেয় এবং টর্ক বাড়ায়, তবে দাঁতের ফাঁক দিয়ে খুব কম চুঁইয়ে যায়।"],
+  cav:["Cavitation: thick oil and high speed starve the suction side. Bubbles form, then collapse near the delivery port. Flow drops and the gears get pitted.","ক্যাভিটেশন: ঘন তেল আর বেশি গতিতে সাকশন দিকে তেল কম পড়ে। বুদবুদ তৈরি হয়ে ডেলিভারির কাছে ফেটে যায়। প্রবাহ কমে এবং গিয়ারে গর্ত হয়।"],
+  rel:["Pressure has reached the relief setting. The valve lifts and dumps the extra flow back to the tank, so pressure stays capped.","চাপ রিলিফ সেটিংয়ে পৌঁছেছে। ভাল্ভ উঠে বাড়তি তেল ট্যাংকে ফেরত পাঠায়, তাই চাপ সীমার মধ্যে থাকে।"],
+  worn:["Hot, thin oil and worn teeth let oil slip back across the tips, so less of the theoretical flow reaches the load.","গরম পাতলা তেল আর ক্ষয়ে যাওয়া দাঁতের কারণে তেল দাঁতের মাথা দিয়ে পিছনে চুঁইয়ে যায়, তাই তাত্ত্বিক প্রবাহের কম অংশই লোডে পৌঁছায়।"]},
+ mode:["Spur gears, {v} cc per rev, relief at 150 bar","স্পার গিয়ার, ডিসপ্লেসমেন্ট {v} সিসি প্রতি ঘূর্ণন, রিলিফ ১৫০ বার"],
+ lab:[["Tank","ট্যাংক"],["Suction","সাকশন"],["Delivery","ডেলিভারি"],["Drive gear","ড্রাইভ গিয়ার"],["Driven gear","চালিত গিয়ার"],["Relief valve","রিলিফ ভাল্ভ"],["Load valve","লোড ভাল্ভ"]],
+ kick:["PART 1 OF 3","PART 2 OF 3","PART 3 OF 3"],kickBn:["অংশ ১ / ৩","অংশ ২ / ৩","অংশ ৩ / ৩"],
+ notes:[["How a gear pump works","গিয়ার পাম্প কীভাবে কাজ করে","Two gears mesh inside a tight housing. Oil fills the spaces between teeth on the suction side, rides around the outer wall and is pushed out on the delivery side. The pump moves a fixed volume per turn, so flow rises with speed.","ঘন হাউজিংয়ের ভেতরে দুটি গিয়ার মিশে ঘোরে। সাকশন দিকে দাঁতের ফাঁকে তেল ভরে, বাইরের দেয়াল ধরে ঘোরে এবং ডেলিভারি দিকে বেরিয়ে যায়। প্রতি ঘূর্ণনে নির্দিষ্ট আয়তন তেল সরে, তাই গতি বাড়লে প্রবাহ বাড়ে।"],
+  ["Why a relief valve matters","রিলিফ ভাল্ভ কেন দরকার","The pump keeps pushing oil even if the line is blocked, so pressure would climb until something fails. A spring-loaded relief valve opens at a set pressure and sends the extra oil back to the tank.","লাইন বন্ধ থাকলেও পাম্প তেল ঠেলতে থাকে, ফলে চাপ বাড়তে বাড়তে কিছু ভেঙে যেতে পারে। স্প্রিংযুক্ত রিলিফ ভাল্ভ নির্দিষ্ট চাপে খুলে বাড়তি তেল ট্যাংকে ফেরত পাঠায়।"],
+  ["What cavitation does","ক্যাভিটেশনে কী হয়","When oil is too thick or too fast to fill the tooth spaces, pressure on the suction side drops and vapour bubbles form. They collapse sharply at high pressure and can pit metal surfaces.","তেল বেশি ঘন বা গতি বেশি হলে দাঁতের ফাঁক ভরে না, সাকশন দিকে চাপ কমে বাষ্পের বুদবুদ তৈরি হয়। উচ্চ চাপে এগুলো হঠাৎ ফেটে ধাতুর গায়ে গর্ত করতে পারে।"]]};
+const S={rpm:2000,T:60,load:35,z:12,wear:10,slow:false,map:true,th:0,om:0,P:0,Q:0,Qth:0,By:0,cav:0,ve:1,tq:0,pw:0,mu:46,Vd:22.8,hist:[],ht:0,t:0};
+const SL={rpm:["rpm",v=>v+" rpm"],T:["temp",v=>v+" °C"],load:["load",v=>v+"%"],z:["teeth",v=>v],wear:["wear",v=>v+"%"]};
+for(const k in SL){const el=$("gp-"+SL[k][0]),o=$("gp-"+SL[k][0]+"-out");const f=()=>{S[k]=+el.value;o.textContent=SL[k][1](el.value)};el.addEventListener("input",f);f()}
+const setv=(id,v)=>{const el=$("gp-"+id);el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))};
+const PR={cold:{rpm:3500,temp:5,load:40,wear:10},idle:{rpm:700,temp:80,load:15,wear:10},cruise:{rpm:2800,temp:85,load:40,wear:10},over:{rpm:3000,temp:70,load:100,wear:10},worn:{rpm:2500,temp:110,load:60,wear:90}};
+function tw(p){const f0={};for(const id in p)f0[id]=+$("gp-"+id).value;const t0=performance.now();(function f(n){const u=sm((n-t0)/1300);for(const id in p)setv(id,Math.round(lerp(f0[id],p[id],u)));if(u<1)requestAnimationFrame(f)})(t0)}
+document.querySelectorAll("[data-gp]").forEach(b=>b.onclick=()=>tw(PR[b.dataset.gp]));
+const tog=(el,on)=>{el.classList.toggle("on",on);el.setAttribute("aria-pressed",on)};
+let tour=null,ti=0;const pn=Object.keys(PR);
+$("gp-tour").onclick=()=>{if(tour){clearInterval(tour);tour=null}else{const go=()=>tw(PR[pn[ti++%pn.length]]);go();tour=setInterval(go,7000)}tog($("gp-tour"),!!tour)};
+$("gp-slow").onclick=()=>{S.slow=!S.slow;tog($("gp-slow"),S.slow)};
+$("gp-map").onclick=()=>{S.map=!S.map;tog($("gp-map"),S.map)};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){S.slow=true;tog($("gp-slow"),true)}
+let ni=0,lastLang="",lastKey="";
+function renderNote(){const l=L()==="bn"?1:0,n=TXT.notes[ni];$("gp-kicker").textContent=l?TXT.kickBn[ni]:TXT.kick[ni];$("gp-title").textContent=n[l];$("gp-text").textContent=n[2+l]}
+$("gp-next").onclick=()=>{ni=(ni+1)%3;renderNote()};
+
+function phys(dt){
+  const Vd=S.z*1.9,mu=46*Math.exp(-.032*(S.T-40)),mn=mu/46,vac=S.rpm/6000*Math.pow(mn,.6),a=clamp((vac-.5)/.45,0,1);
+  const Qth=Vd*S.rpm/1000,Qe=Qth*(1-.45*a),cl=.03*(1+S.wear/25),K=.002+S.load/100*.05,Pr=150;
+  let P=0,Q=Qe;for(let i=0;i<10;i++){Q=Math.max(0,Qe-cl*P/mn);P=Math.min(Pr,K*Q*Q)}
+  const by=P>=Pr-.05?Math.max(0,Q-Math.sqrt(P/K)):0;
+  const tq=Vd*P/62.83*1.07+.5+.4*Math.pow(Math.min(mn,4),.4),pin=tq*S.rpm*.10472/1000,k=Math.min(1,dt*5);
+  S.P=lerp(S.P,P,k);S.Q=lerp(S.Q,Q,k);S.Qth=Qth;S.By=lerp(S.By,by,k);S.cav=lerp(S.cav,a,k);
+  S.ve=Qth>0?S.Q/Qth:1;S.tq=lerp(S.tq,tq,k);S.pw=lerp(S.pw,pin,k);S.mu=mu;S.Vd=Vd;
+}
+function resize(){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(300,Math.round(cv.clientWidth*d));cv.height=Math.round(cv.width*2/3);tr.width=Math.max(200,Math.round(tr.clientWidth*d));tr.height=Math.round(110*d)}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(cv);addEventListener("resize",resize);
+function geo(){const m=2*RP/S.z,rt=RP+m,bore=rt+4;return{m,rt,rr:RP-1.15*m,bore,ny:Math.sqrt(bore*bore-RP*RP)}}
+function circ(p,x,y,r){p.moveTo(x+r,y);p.arc(x,y,r,0,TAU)}
+
+const parts=[];let acc=0,bacc=0;
+const mk=b=>parts.push({st:0,u:0,s:0,side:Math.random()<.5?-1:1,b,jx:Math.random()*2-1,rf:.15+.7*Math.random()});
+function stepP(dt,om){
+  const g=geo(),ang0=Math.atan2(g.ny,RP),sweep=TAU-2*ang0,vp=40+om*6,vo=40+S.Q*1.6,rate=om/TAU*S.z*2*3;
+  acc+=rate*dt*S.ve;bacc+=rate*dt*S.cav*1.6;
+  while(acc>=1&&parts.length<600){acc--;mk(false)}while(bacc>=1&&parts.length<600){bacc--;mk(true)}
+  acc=Math.min(acc,3);bacc=Math.min(bacc,3);
+  for(let i=parts.length-1;i>=0;i--){const q=parts[i];
+    if(q.st===0){q.u+=vp*dt;q.x=450+q.jx*28;q.y=46+q.u;if(q.y>=CY-g.ny){q.st=1;q.s=0}}
+    else if(q.st===1){q.s+=om*dt;const rg=g.rr+(g.rt-g.rr)*q.rf,a=q.side<0?-ang0-q.s:-Math.PI+ang0+q.s;
+      let x=(q.side<0?450-RP:450+RP)+Math.cos(a)*rg,y=CY+Math.sin(a)*rg;
+      const b1=sm(q.s/.35),b2=sm((q.s-(sweep-.35))/.35);
+      x=lerp(450+q.jx*28,x,b1);y=lerp(CY-g.ny,y,b1);x=lerp(x,450+q.jx*28,b2);y=lerp(y,CY+g.ny,b2);q.x=x;q.y=y;
+      if(q.b&&q.s>sweep*.8){parts.splice(i,1);continue}
+      if(q.s>=sweep)q.st=2}
+    else if(q.st===2){q.y+=vo*dt;q.x=450+q.jx*28;if(q.y>=520+q.jx*18)q.st=3}
+    else{q.x+=vo*dt;q.y=520+q.jx*18;if(q.x>=866)parts.splice(i,1)}}
+}
+function gear(cx,cy,th){
+  const g=geo(),z=S.z,N=z*16,p=new Path2D();
+  for(let i=0;i<=N;i++){const f=i/N*TAU,c=Math.cos(z*(f-th)),r=g.rr+(g.rt-g.rr)*sm((c+.05)*2.6),x=cx+Math.cos(f)*r,y=cy+Math.sin(f)*r;i?p.lineTo(x,y):p.moveTo(x,y)}
+  p.closePath();const q=new Path2D(p);
+  for(let i=0;i<6;i++){const a=th+i*1.0472+.5236;circ(q,cx+Math.cos(a)*g.rr*.58,cy+Math.sin(a)*g.rr*.58,g.rr*.19)}
+  circ(q,cx,cy,g.rr*.2);
+  const gr=ctx.createRadialGradient(cx-30,cy-30,8,cx,cy,g.rt);gr.addColorStop(0,rgb(C.stA));gr.addColorStop(1,rgb(C.stB));
+  ctx.fillStyle=gr;ctx.fill(q,"evenodd");ctx.lineWidth=1.8;ctx.strokeStyle=rgb(C.ac);ctx.stroke(p);
+  ctx.fillStyle=rgb(C.bg);ctx.strokeStyle=rgb(C.ac);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,g.rr*.2,0,TAU);ctx.fill();ctx.stroke();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(th);ctx.fillStyle=rgb(C.ac);ctx.fillRect(g.rr*.03,-2.2,g.rr*.15,4.4);ctx.restore();
+}
+const lb=(t,x,y,al)=>{ctx.font="600 11px 'DM Sans',sans-serif";ctx.textAlign=al||"center";ctx.fillStyle=rgb(C.mu);ctx.fillText(t,x,y)};
+function dial(){
+  const cx=105,cy=125,r=62,a0=2.356,sw=4.712;ctx.save();
+  ctx.fillStyle=rgb(C.bg);ctx.strokeStyle=rgb(C.ln);ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r+9,0,TAU);ctx.fill();ctx.stroke();
+  ctx.lineWidth=6;[[0,.5,C.ac],[.5,.75,C.am],[.75,1,C.wr]].forEach(([s,e,c])=>{ctx.strokeStyle=rgb(c);ctx.beginPath();ctx.arc(cx,cy,r,a0+sw*s,a0+sw*e);ctx.stroke()});
+  ctx.fillStyle=rgb(C.mu);ctx.font="600 9px 'Space Grotesk',sans-serif";ctx.textAlign="center";
+  for(let i=0;i<=4;i++){const a=a0+sw*i/4;ctx.fillText(i*50,cx+Math.cos(a)*(r-15),cy+Math.sin(a)*(r-15)+3)}
+  const a=a0+sw*clamp(S.P/200,0,1);ctx.strokeStyle=rgb(C.tx);ctx.lineWidth=2.4;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*(r-7),cy+Math.sin(a)*(r-7));ctx.stroke();
+  ctx.fillStyle=rgb(C.bg);ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,6,0,TAU);ctx.fill();ctx.stroke();
+  ctx.font="600 14px 'Space Grotesk',sans-serif";ctx.fillStyle=rgb(C.tx);ctx.fillText(S.P.toFixed(0)+" bar",cx,cy+40);
+  ctx.font="500 12px 'Space Grotesk',sans-serif";ctx.fillStyle=rgb(C.oil);ctx.fillText(S.Q.toFixed(0)+" L/min",cx,cy+102);ctx.restore();
+}
+function draw(){
+  if(document.body.className!==cls)theme();
+  const k=cv.width/900;ctx.setTransform(k,0,0,k,0,0);ctx.fillStyle=rgb(C.sf);ctx.fillRect(0,0,900,600);
+  const g=geo(),AX=450-RP,BX=450+RP,pp=clamp(S.P/150,0,1),ny=g.ny;
+  const hp=new Path2D();circ(hp,AX,CY,g.bore);circ(hp,BX,CY,g.bore);
+  hp.rect(415,46,70,CY-ny+4-46);hp.rect(415,CY+ny-4,70,545-(CY+ny-4));hp.rect(415,495,455,50);hp.rect(723,430,14,66);hp.rect(723,19,14,411);hp.rect(540,19,190,14);
+  ctx.lineJoin="round";ctx.lineWidth=16;ctx.strokeStyle=rgb(C.house);ctx.stroke(hp);
+  ctx.fillStyle=rgb(C.bg);ctx.fill(hp);
+  const gr=ctx.createLinearGradient(0,46,0,545),la=C.light?.5:1;gr.addColorStop(0,oca(0,.28*la));gr.addColorStop(.45,oca(0,.28*la));
+  const hv=S.map?oca(pp,(.2+.4*pp)*la):oca(0,.28*la);gr.addColorStop(.62,hv);gr.addColorStop(1,hv);ctx.fillStyle=gr;ctx.fill(hp);
+  if(S.By>.3){const bp=new Path2D();bp.rect(723,19,14,411);bp.rect(540,19,190,14);ctx.fillStyle=oca(pp,.4*la);ctx.fill(bp);
+    ctx.save();ctx.setLineDash([6,10]);ctx.lineDashOffset=-S.t*90;ctx.strokeStyle=rgb(C.am,clamp(S.By/8,0,1));ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(730,490);ctx.lineTo(730,26);ctx.lineTo(545,26);ctx.stroke();ctx.restore()}
+  gear(AX,CY,-S.th);gear(BX,CY,Math.PI-Math.PI/S.z+S.th);
+  ctx.fillStyle=oca(pp,.15+.5*pp);ctx.beginPath();ctx.arc(450,CY,10,0,TAU);ctx.fill();
+  if(S.cav>.15){ctx.fillStyle=rgb(C.wr,S.cav*(.35+.3*Math.sin(S.t*30)));ctx.beginPath();ctx.arc(450,CY+ny,16,0,TAU);ctx.fill()}
+  ctx.globalCompositeOperation=C.light?"source-over":"lighter";
+  const sw=TAU-2*Math.atan2(ny,RP);
+  for(const q of parts){
+    if(q.b){const r=3.8*(1-sm((q.s-.55*sw)/(.25*sw)));if(q.st>1||r<.3)continue;ctx.strokeStyle=C.light?"rgba(60,120,170,.9)":"rgba(207,232,255,.85)";ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(q.x,q.y,r,0,TAU);ctx.stroke();continue}
+    const p=q.st===0?0:q.st===1?pp*sm((q.s/sw-.6)/.4):pp;
+    ctx.globalAlpha=q.st===0?clamp(q.u/30,0,1):q.st===3?clamp((866-q.x)/50,0,1):1;
+    ctx.fillStyle=oc(p);ctx.beginPath();ctx.arc(q.x,q.y,2.6,0,TAU);ctx.fill();
+    ctx.fillStyle=oca(p,C.light?.12:.2);ctx.beginPath();ctx.arc(q.x,q.y,5.5,0,TAU);ctx.fill();ctx.globalAlpha=1}
+  ctx.globalCompositeOperation="source-over";
+  ctx.fillStyle=rgb(C.s2);ctx.strokeStyle=rgb(C.house);ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(360,6,200,40,4);ctx.fill();ctx.stroke();
+  ctx.fillStyle=oca(0,.35);ctx.fillRect(364,22,192,22);
+  const gh=4+S.load/100*40,steel=rgb(mixc(C.mu,C.s2,.25));ctx.fillStyle=steel;ctx.fillRect(787,468,6,22);ctx.fillRect(780,489,20,6+gh);ctx.fillRect(772,466,36,4);
+  const lift=clamp(S.By/25,0,1)*14;ctx.fillStyle=rgb(C.house);ctx.fillRect(708,396,44,42);
+  ctx.strokeStyle=rgb(C.mu);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(730,398);for(let i=1;i<=6;i++)ctx.lineTo(730+(i%2?8:-8),398+(430-lift-398)*i/6);ctx.stroke();
+  ctx.fillStyle=lift>7?rgb(C.am):rgb(C.tx);ctx.fillRect(720,430-lift,20,8);
+  const l=L()==="bn"?1:0,T=TXT.lab;
+  lb(T[0][l],460,18);lb(T[1][l],405,150,"right");lb(T[2][l],405,440,"right");lb(T[3][l],AX,455);lb(T[4][l],BX,455);lb(T[5][l],730,386);lb(T[6][l],790,458);
+  dial();
+}
+function trace(){
+  const w=tr.width,h=tr.height;tx.clearRect(0,0,w,h);if(S.hist.length<2)return;
+  tx.lineWidth=2*(w/600);tx.lineJoin="round";
+  [[0,200,C.oil],[1,140,C.ac]].forEach(([i,mx,c])=>{tx.strokeStyle=rgb(c);tx.beginPath();S.hist.forEach((v,j)=>{const x=j/239*w,y=h-clamp(v[i]/mx,0,1)*(h-6)-3;j?tx.lineTo(x,y):tx.moveTo(x,y)});tx.stroke()})
+}
+function ui(){
+  const l=L(),li=l==="bn"?1:0;
+  $("gp-gF").textContent=S.Q.toFixed(0);$("gp-gP").textContent=S.P.toFixed(0);$("gp-gT").textContent=S.tq.toFixed(1);$("gp-gW").textContent=S.pw.toFixed(2);$("gp-gE").textContent=(S.ve*100).toFixed(0);$("gp-gV").textContent=S.mu.toFixed(0);
+  let key="ok";if(S.cav>.3)key="cav";else if(S.By>.5)key="rel";else if(S.T<15)key="cold";else if(S.ve<.8)key="worn";
+  if(key!==lastKey||l!==lastLang){const st=TXT.st[key];$("gp-status").textContent=st[li];$("gp-badge").dataset.level=st[2];$("gp-advice").dataset.level=st[2];$("gp-advice-text").textContent=TXT.adv[key][li];lastKey=key}
+  if(l!==lastLang){lastLang=l;renderNote()}
+  $("gp-mode").textContent=TXT.mode[li].replace("{v}",S.Vd.toFixed(1));
+}
+let last=0,raf=0,vis=false;
+function loop(now){
+  if(!vis||document.hidden){raf=0;return}
+  const rdt=Math.min(.05,(now-last)/1000);last=now;const dt=rdt*(S.slow?.25:1);S.t+=dt;phys(rdt);
+  S.om=lerp(S.om,S.rpm/60*TAU*.03,Math.min(1,rdt*3));S.th+=S.om*dt;stepP(dt,S.om);
+  S.ht+=rdt;if(S.ht>.1){S.ht=0;S.hist.push([S.P,S.Q]);if(S.hist.length>240)S.hist.shift()}
+  draw();trace();ui();raf=requestAnimationFrame(loop);
+}
+function start(){if(!raf&&vis&&!document.hidden){last=performance.now();raf=requestAnimationFrame(loop)}}
+theme();resize();phys(1);ui();renderNote();
+if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)start()},{rootMargin:"120px"}).observe($("gp-sim"));else{vis=true;start()}
+document.addEventListener("visibilitychange",start);
+})();
+</script>
+
+    <section class="content-section section-shell" id="fuel">
+      <div class="section-heading reveal"><p class="eyebrow">08 / FUEL SYSTEM</p><h2 data-en="Petrol fuel system with a <em>carburetor.</em>" data-bn="কার্বুরেটরসহ পেট্রল <em>ফুয়েল সিস্টেম।</em>">Petrol fuel system with a <em>carburetor.</em></h2></div>
+      <p class="section-intro reveal" data-en="From tank to cylinder. Air speeds up in the venturi, the pressure drops, and fuel is pulled out of the jet. Drive the throttle and choke, start the engine cold, or inject a fault and see what the mixture does." data-bn="ট্যাংক থেকে সিলিন্ডার পর্যন্ত। ভেঞ্চুরিতে বাতাসের গতি বাড়ে, চাপ কমে, আর জেট থেকে জ্বালানি উঠে আসে। থ্রটল ও চোক চালান, ঠান্ডা ইঞ্জিন স্টার্ট দিন, বা ত্রুটি যোগ করে মিশ্রণের পরিবর্তন দেখুন।">From tank to cylinder. Air speeds up in the venturi, the pressure drops, and fuel is pulled out of the jet. Drive the throttle and choke, start the engine cold, or inject a fault and see what the mixture does.</p>
+      <div class="sim-board reveal" id="fuel-sim">
+        <div class="sim-stage">
+          <div class="sim-hud"><span class="sim-pill" id="fuel-mix">IDEAL</span><span class="sim-pill" id="fuel-eng">RUNNING</span></div>
+          <canvas id="fuel-cv" aria-label="Animated cutaway of a petrol fuel system: tank, filter, pump, carburetor, manifold and engine cylinder"></canvas>
+        </div>
+        <div class="afr-meter" aria-label="Air-fuel ratio meter">
+          <div class="afr-track"><i id="afr-mark"></i></div>
+          <div class="afr-scale"><span data-en="RICH 8" data-bn="রিচ ৮">RICH 8</span><span>12</span><span class="afr-ideal">14.7</span><span>17</span><span data-en="22 LEAN" data-bn="২২ লিন">22 LEAN</span></div>
+        </div>
+        <p class="fuel-msg" id="fuel-msg" aria-live="polite"></p>
+        <div class="sim-gauges">
+          <div class="sim-g"><small data-en="Air-fuel ratio" data-bn="বায়ু-জ্বালানি অনুপাত">Air-fuel ratio</small><b id="fg-afr">--</b></div>
+          <div class="sim-g"><small data-en="Engine speed" data-bn="ইঞ্জিন গতি">Engine speed</small><b id="fg-rpm">--</b><span>rpm</span></div>
+          <div class="sim-g"><small data-en="Fuel rate" data-bn="জ্বালানি খরচ">Fuel rate</small><b id="fg-fuel">--</b><span>L/h</span></div>
+          <div class="sim-g"><small data-en="Float bowl" data-bn="ফ্লোট বাউল">Float bowl</small><b id="fg-bowl">--</b><span>%</span></div>
+          <div class="sim-g"><small data-en="Manifold vacuum" data-bn="ম্যানিফোল্ড ভ্যাকুয়াম">Manifold vacuum</small><b id="fg-vac">--</b><span>kPa</span></div>
+          <div class="sim-g"><small data-en="Tank" data-bn="ট্যাংক">Tank</small><b id="fg-tank">--</b><span>%</span></div>
+        </div>
+        <div class="sim-panel">
+          <div class="sim-card">
+            <p class="card-kicker" data-en="DRIVER CONTROLS" data-bn="ড্রাইভার কন্ট্রোল">DRIVER CONTROLS</p>
+            <div class="sim-chips">
+              <button class="button button-primary sim-btn" type="button" id="f-start" data-en="Start" data-bn="স্টার্ট">Start</button>
+              <button class="button button-quiet sim-btn" type="button" id="f-stop" data-en="Stop" data-bn="বন্ধ">Stop</button>
+              <button class="button button-quiet sim-btn" type="button" id="f-cold" data-en="Cold-start challenge" data-bn="কোল্ড-স্টার্ট চ্যালেঞ্জ">Cold-start challenge</button>
+              <button class="button button-quiet sim-btn" type="button" id="f-refuel" data-en="Refuel" data-bn="জ্বালানি ভরুন">Refuel</button>
+            </div>
+            <div class="sim-chips">
+              <button class="button button-quiet sim-btn" type="button" data-fsc="idle" data-en="Idle" data-bn="আইডল">Idle</button>
+              <button class="button button-quiet sim-btn" type="button" data-fsc="cruise" data-en="Cruise" data-bn="ক্রুজ">Cruise</button>
+              <button class="button button-quiet sim-btn" type="button" data-fsc="wot" data-en="Full throttle" data-bn="ফুল থ্রটল">Full throttle</button>
+              <button class="button button-quiet sim-btn" type="button" id="f-snap" data-en="Snap throttle" data-bn="স্ন্যাপ থ্রটল">Snap throttle</button>
+            </div>
+            <div class="sim-row"><label for="f-thr" data-en="Throttle" data-bn="থ্রটল">Throttle</label><input id="f-thr" type="range" min="0" max="100" value="8"><output id="f-thr-o"></output></div>
+            <div class="sim-row"><label for="f-choke" data-en="Choke" data-bn="চোক">Choke</label><input id="f-choke" type="range" min="0" max="100" value="0"><output id="f-choke-o"></output></div>
+            <div class="sim-row"><label for="f-load" data-en="Engine load" data-bn="ইঞ্জিন লোড">Engine load</label><input id="f-load" type="range" min="0" max="100" value="20"><output id="f-load-o"></output></div>
+            <div class="sim-row"><label for="f-mix" data-en="Idle mixture screw" data-bn="আইডল মিক্সচার স্ক্রু">Idle mixture screw</label><input id="f-mix" type="range" min="50" max="150" value="100"><output id="f-mix-o"></output></div>
+            <div class="sim-row"><label for="f-jet" data-en="Main jet size" data-bn="মেইন জেট সাইজ">Main jet size</label><input id="f-jet" type="range" min="80" max="120" value="100"><output id="f-jet-o"></output></div>
+            <div class="sim-row"><label for="f-alt" data-en="Altitude" data-bn="উচ্চতা">Altitude</label><input id="f-alt" type="range" min="0" max="4000" step="100" value="0"><output id="f-alt-o"></output></div>
+          </div>
+          <div class="sim-card">
+            <p class="card-kicker" data-en="LAB OPTIONS" data-bn="ল্যাব অপশন">LAB OPTIONS</p>
+            <div class="sim-chips">
+              <button class="button button-quiet sim-btn" type="button" id="f-accel" data-en="Accelerator pump" data-bn="অ্যাকসেলারেটর পাম্প">Accelerator pump</button>
+              <button class="button button-quiet sim-btn" type="button" id="f-pview" data-en="Pressure view" data-bn="প্রেসার ভিউ">Pressure view</button>
+              <button class="button button-quiet sim-btn" type="button" id="f-efi" data-en="EFI target line" data-bn="EFI টার্গেট লাইন">EFI target line</button>
+            </div>
+            <p class="card-kicker" style="margin-top:14px" data-en="INJECT A FAULT" data-bn="ত্রুটি যোগ করুন">INJECT A FAULT</p>
+            <div class="sim-chips">
+              <button class="button button-quiet sim-btn warn" type="button" id="f-x-filter" data-en="Clogged filter" data-bn="ফিল্টার বন্ধ">Clogged filter</button>
+              <button class="button button-quiet sim-btn warn" type="button" id="f-x-jet" data-en="Blocked jet" data-bn="জেট আংশিক বন্ধ">Blocked jet</button>
+              <button class="button button-quiet sim-btn warn" type="button" id="f-x-needle" data-en="Stuck needle" data-bn="নিডল আটকে গেছে">Stuck needle</button>
+              <button class="button button-quiet sim-btn warn" type="button" id="f-x-leak" data-en="Vacuum leak" data-bn="ভ্যাকুয়াম লিক">Vacuum leak</button>
+            </div>
+            <canvas id="fuel-trace" class="sim-trace" aria-label="Air-fuel ratio over the last 60 seconds"></canvas>
+            <p class="sim-note" data-en="Air-fuel ratio, last 60 s. Shaded band = ideal 14 to 15.6. A fuel-injection system holds 14.7 almost flat." data-bn="বায়ু-জ্বালানি অনুপাত, শেষ ৬০ সেকেন্ড। ছায়াযুক্ত অংশ = আদর্শ ১৪ থেকে ১৫.৬। ফুয়েল-ইনজেকশন সিস্টেম ১৪.৭-এ প্রায় স্থির রাখে।">Air-fuel ratio, last 60 s. Shaded band = ideal 14 to 15.6. A fuel-injection system holds 14.7 almost flat.</p>
+          </div>
+        </div>
+        <div class="step-cards">
+          <div class="step-card"><b>1</b><h3 data-en="Tank, filter, pump" data-bn="ট্যাংক, ফিল্টার, পাম্প">Tank, filter, pump</h3><p data-en="A diaphragm pump driven by the engine pulls petrol through the filter and pushes it to the carburetor." data-bn="ইঞ্জিনচালিত ডায়াফ্রাম পাম্প ফিল্টার দিয়ে পেট্রল টেনে কার্বুরেটরে পাঠায়।">A diaphragm pump driven by the engine pulls petrol through the filter and pushes it to the carburetor.</p></div>
+          <div class="step-card"><b>2</b><h3 data-en="Float bowl" data-bn="ফ্লোট বাউল">Float bowl</h3><p data-en="The float and needle valve keep the fuel level steady, so the jets always see the same pressure head." data-bn="ফ্লোট ও নিডল ভালভ জ্বালানির লেভেল স্থির রাখে, ফলে জেট সবসময় একই চাপ পায়।">The float and needle valve keep the fuel level steady, so the jets always see the same pressure head.</p></div>
+          <div class="step-card"><b>3</b><h3 data-en="Venturi" data-bn="ভেঞ্চুরি">Venturi</h3><p data-en="The narrow throat speeds the air up and drops its pressure. Atmospheric pressure in the bowl then pushes fuel out of the jet." data-bn="সরু গলায় বাতাস দ্রুত চলে ও চাপ কমে। বাউলের বায়ুমণ্ডলীয় চাপ তখন জেট দিয়ে জ্বালানি ঠেলে দেয়।">The narrow throat speeds the air up and drops its pressure. Atmospheric pressure in the bowl then pushes fuel out of the jet.</p></div>
+          <div class="step-card"><b>4</b><h3 data-en="Choke and throttle" data-bn="চোক ও থ্রটল">Choke and throttle</h3><p data-en="The choke restricts air for a rich cold start. The throttle plate sets how much mixture reaches the engine." data-bn="চোক বাতাস কমিয়ে ঠান্ডা স্টার্টের জন্য মিশ্রণ ঘন করে। থ্রটল প্লেট ঠিক করে কতটা মিশ্রণ ইঞ্জিনে যাবে।">The choke restricts air for a rich cold start. The throttle plate sets how much mixture reaches the engine.</p></div>
+          <div class="step-card"><b>5</b><h3 data-en="Idle and accelerator circuits" data-bn="আইডল ও অ্যাকসেলারেটর সার্কিট">Idle and accelerator circuits</h3><p data-en="The idle circuit feeds fuel below the closed throttle. The accelerator pump squirts extra fuel when you open the throttle quickly." data-bn="আইডল সার্কিট বন্ধ থ্রটলের নিচে জ্বালানি দেয়। অ্যাকসেলারেটর পাম্প হঠাৎ থ্রটল খুললে বাড়তি জ্বালানি ছিটায়।">The idle circuit feeds fuel below the closed throttle. The accelerator pump squirts extra fuel when you open the throttle quickly.</p></div>
+          <div class="step-card"><b>6</b><h3 data-en="Why ratio matters" data-bn="অনুপাত কেন গুরুত্বপূর্ণ">Why ratio matters</h3><p data-en="About 14.7 kg of air per 1 kg of petrol burns cleanly. Too rich wastes fuel and smokes, too lean runs hot and pops." data-bn="১ কেজি পেট্রলের জন্য প্রায় ১৪.৭ কেজি বাতাস হলে পরিষ্কার দহন হয়। বেশি ঘন হলে জ্বালানি নষ্ট ও ধোঁয়া, বেশি পাতলা হলে গরম ও পপিং।">About 14.7 kg of air per 1 kg of petrol burns cleanly. Too rich wastes fuel and smokes, too lean runs hot and pops.</p></div>
+        </div>
+        <p class="eng-note" data-en="Simplified learning model, not to scale · Time and tank use run faster than real life · Not a repair guide" data-bn="সরলীকৃত শেখার মডেল, স্কেল অনুযায়ী নয় · সময় ও জ্বালানি খরচ বাস্তবের চেয়ে দ্রুত · মেরামতের গাইড নয়">Simplified learning model, not to scale · Time and tank use run faster than real life · Not a repair guide</p>
+      </div>
+    </section>
+    <script>
+(function () {
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const curLang = () => document.documentElement.lang === "bn" ? "bn" : "en";
+
+/* ---------- Shared theme colours for the canvas simulators ---------- */
+const simTheme = (function () {
+  const c = {};
+  function read() {
+    const s = getComputedStyle(document.body);
+    ["bg", "surface", "surface2", "text", "muted", "line", "accent"].forEach(k => { c[k] = s.getPropertyValue("--" + k).trim() || "#888888"; });
+    c.light = document.body.classList.contains("light");
+  }
+  read();
+  new MutationObserver(read).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  function rgba(col, a) {
+    let h = String(col).replace("#", "");
+    if (h.length === 3) h = h.split("").map(x => x + x).join("");
+    const n = parseInt(h, 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+  }
+  return { c, rgba };
+})();
+
+
+/* ---------- Petrol fuel system with carburetor ---------- */
+(function () {
+  const sim = document.getElementById("fuel-sim");
+  if (!sim) return;
+  const $ = id => document.getElementById(id);
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t;
+  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const num = n => curLang() === "bn" ? String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]) : String(n);
+  const bi = () => curLang() === "bn" ? 1 : 0;
+  const cv = $("fuel-cv"), ctx = cv.getContext("2d"), tr = $("fuel-trace"), tx = tr.getContext("2d");
+  if (!ctx.roundRect) ctx.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+  const W = 1000, H = 580, TC = simTheme.c, rgba = simTheme.rgba;
+  const FONT = '600 9.5px "DM Sans","Noto Sans Bengali",sans-serif';
+
+  /* ---------- text ---------- */
+  const T = {
+    mix: { rich: ["RICH", "রিচ"], ideal: ["IDEAL", "আদর্শ"], lean: ["LEAN", "লিন"], off: ["NO MIXTURE", "মিশ্রণ নেই"] },
+    eng: { off: ["ENGINE OFF", "ইঞ্জিন বন্ধ"], crank: ["CRANKING", "স্টার্টার চলছে"], run: ["RUNNING", "চলছে"], stall: ["STALLED", "স্টল করেছে"], miss: ["MISFIRING", "মিসফায়ার"] },
+    msg: {
+      welcome: ["Engine is idling. Move the throttle, close the choke, or inject a fault and watch the mixture change.", "ইঞ্জিন আইডলে চলছে। থ্রটল সরান, চোক বন্ধ করুন বা ত্রুটি যোগ করে দেখুন মিশ্রণ কীভাবে বদলায়।"],
+      ok: ["Engine started and running.", "ইঞ্জিন স্টার্ট হয়ে চলছে।"],
+      cough: ["Engine coughs and dies. It is cold: it needs a rich mixture, so close the choke and try again.", "ইঞ্জিন কেশে বন্ধ হয়ে গেল। ইঞ্জিন ঠান্ডা, তাই রিচ মিশ্রণ লাগবে। চোক বন্ধ করে আবার চেষ্টা করুন।"],
+      flood: ["Flooded! Too much choke for this engine temperature. Open the throttle fully, open the choke and crank again.", "ফ্লাড হয়ে গেছে! এই তাপমাত্রার জন্য চোক বেশি। থ্রটল পুরো খুলে, চোক খুলে আবার ক্র্যাঙ্ক করুন।"],
+      dry: ["No fuel reaches the engine. Check the tank, the filter and the float bowl.", "ইঞ্জিনে জ্বালানি পৌঁছাচ্ছে না। ট্যাংক, ফিল্টার ও ফ্লোট বাউল দেখুন।"],
+      stall: ["Engine stalled. The mixture was too weak, too rich or the fuel ran out.", "ইঞ্জিন স্টল করেছে। মিশ্রণ খুব পাতলা বা খুব ঘন ছিল, নয়তো জ্বালানি শেষ।"],
+      cold: ["Cold-start challenge: engine is cold and stopped. Set the choke, then press Start.", "কোল্ড-স্টার্ট চ্যালেঞ্জ: ইঞ্জিন ঠান্ডা ও বন্ধ। চোক দিন, তারপর স্টার্ট চাপুন।"],
+      refuel: ["Tank refilled.", "ট্যাংক ভরা হয়েছে।"],
+      lean: ["Mixture is too lean: hot, rough running and popping in the intake.", "মিশ্রণ খুব পাতলা: ইঞ্জিন গরম, অসম চলা ও ইনটেকে পপিং।"],
+      rich: ["Mixture is too rich: black smoke, wasted fuel and sooty plugs.", "মিশ্রণ খুব ঘন: কালো ধোঁয়া, জ্বালানি অপচয় ও প্লাগে কার্বন।"],
+      good: ["Mixture is close to ideal (about 14.7 : 1).", "মিশ্রণ আদর্শের কাছাকাছি (প্রায় ১৪.৭ : ১)।"]
+    },
+    lab: { n1: ["AIR FILTER", "এয়ার ফিল্টার"], n2: ["CHOKE", "চোক"], n3: ["VENTURI", "ভেঞ্চুরি"], n4: ["THROTTLE", "থ্রটল"], n5: ["FLOAT BOWL", "ফ্লোট বাউল"], n6: ["MAIN JET", "মেইন জেট"], n7: ["IDLE CIRCUIT", "আইডল সার্কিট"], n8: ["ACCEL. PUMP", "অ্যাকসেল পাম্প"], n9: ["MANIFOLD", "ম্যানিফোল্ড"], n10: ["CYLINDER", "সিলিন্ডার"], n11: ["TANK", "ট্যাংক"], n12: ["FILTER", "ফিল্টার"], n13: ["FUEL PUMP", "ফুয়েল পাম্প"], vac: ["VACUUM", "ভ্যাকুয়াম"], exh: ["EXHAUST", "এক্সহস্ট"], pop: ["POP!", "পপ!"] }
+  };
+  const lb = k => T.lab[k][bi()];
+
+  /* ---------- state ---------- */
+  const S = {
+    thrCmd: .08, thr: .08, thrPrev: .08, choke: 0, load: .2, mix: 1, jet: 1, alt: 0,
+    accel: true, pview: false, efi: false, fFilter: false, fJet: false, fNeedle: false, fLeak: false,
+    running: true, crank: 0, N: 1300, cold: .1, L: .5, tank: .8,
+    Fm: 0, Fi: 0, Fa: 0, tdot: 0, A: 1.3, Atot: 1.3, afr: 14.2, eff: 1, pm: 50, Pv: 0, Ftot: 0.1, inflow: 0, valve: 0,
+    theta: 0, t: 0, hist: [], histT: 0, shake: 0, flash: 0, fireNow: true, lastStroke: 0, msg: "welcome", msgT: 0, state: "run",
+    snapBack: null, tween: 0
+  };
+  const rnd = Math.random;
+
+  /* ---------- carburetor geometry ---------- */
+  const CX = 500;
+  function hw(y) { if (y < 110) return 46; if (y < 140) return lerp(46, 22, sstep(110, 140, y)); if (y < 180) return 22; if (y < 215) return lerp(22, 44, sstep(180, 215, y)); return 44; }
+  function halfW(y) { return y < 70 ? lerp(68, 46, sstep(24, 70, y)) : hw(y); }
+  function mk(pts) { const seg = []; let len = 0; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); len += l; } return { pts, seg, len }; }
+  function at(p, d) { let i = 0; while (i < p.seg.length - 1 && d > p.seg[i]) { d -= p.seg[i]; i++; } const t = clamp(d / p.seg[i], 0, 1), a = p.pts[i], b = p.pts[i + 1]; return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), b[0] - a[0], b[1] - a[1]]; }
+  const PATH = {
+    line1: mk([[150, 470], [176, 470]]), line2: mk([[212, 470], [250, 470]]),
+    line3: mk([[276, 444], [276, 330], [225, 330], [225, 92], [330, 92], [330, 114]]),
+    main: mk([[335, 250], [335, 272], [440, 272], [440, 160], [478, 160]]),
+    idle: mk([[390, 226], [414, 226], [414, 118], [426, 118], [426, 246], [456, 246]]),
+    accel: mk([[676, 112], [534, 112]]),
+    man: mk([[500, 282], [500, 300], [735, 300], [735, 322]]),
+    exh: mk([[785, 322], [785, 270], [985, 270]])
+  };
+  const MAN_LEN = PATH.man.len, EXH_LEN = PATH.exh.len;
+  const BOWL = { x: 250, y: 110, w: 140, h: 140 };
+  const CRK = { x: 760, y: 525, R: 34, L: 96 };
+
+  /* ---------- colours ---------- */
+  const FUEL = () => TC.light ? [214, 120, 0] : [255, 176, 52];
+  function afrRGB(afr) {
+    const L = TC.light;
+    const rich = L ? [200, 60, 20] : [255, 110, 50], amber = L ? [214, 130, 0] : [255, 190, 70], ideal = L ? [90, 140, 0] : [200, 243, 106], lean = L ? [30, 120, 230] : [95, 180, 255], vlean = L ? [90, 150, 230] : [170, 215, 255];
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    if (afr < 10) return rich; if (afr < 12.5) return mix(rich, amber, sstep(10, 12.5, afr)); if (afr < 14) return mix(amber, ideal, sstep(12.5, 14, afr));
+    if (afr < 15.6) return ideal; if (afr < 18) return mix(ideal, lean, sstep(15.6, 18, afr)); return mix(lean, vlean, sstep(18, 24, afr));
+  }
+  const rgb = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+  /* ---------- physics ---------- */
+  function startAttempt() {
+    const need = .05 + .85 * S.cold, have = S.choke * .9 + S.thr * .15;
+    if (S.tank <= 0 || S.L < .08) return "dry";
+    if (S.L > .9 || have > need + .7) return "flood";
+    if (have < need - .1) return "cough";
+    return "ok";
+  }
+  function say(k) { S.msg = k; S.msgT = S.t; }
+
+  function step(dt) {
+    S.t += dt;
+    /* pedal: limited speed so the accelerator pump has something to react to */
+    S.thrPrev = S.thr; S.thr += clamp(S.thrCmd - S.thr, -5 * dt, 5 * dt);
+    const dthr = (S.thr - S.thrPrev) / dt;
+    S.tdot += Math.max(0, S.thr - S.thrPrev) * 6; S.tdot = Math.min(1.2, S.tdot) * Math.exp(-dt / .3);
+
+    /* cranking */
+    if (S.crank > 0) {
+      S.crank -= dt; S.state = "crank"; S.N += (250 - S.N) * (1 - Math.exp(-dt / .15));
+      if (S.crank <= 0) {
+        const r = startAttempt();
+        if (r === "ok") { S.running = true; S.N = 700; say("ok"); }
+        else { say(r); if (r === "flood") S.L = Math.min(1.05, S.L + .3); }
+      }
+    }
+
+    const rho = Math.exp(-S.alt / 8000), n = S.crank > 0 ? 250 : S.N;
+    const etaV = .25 + .7 * Math.pow(S.thr, .8), c = S.choke;
+    const A0 = .5 * (n / 120) * 1.2 * etaV * rho;          /* air through the venturi, g/s */
+    const A = A0 * (1 - .25 * c);                            /* the choke restricts the air that reaches the engine */
+    const leakA = S.fLeak ? (.1 + .5 * Math.pow(1 - S.thr, 3)) * Math.min(1, n / 900) : 0;
+    S.Pv = .033 * A0 * A0;                                   /* venturi depression, kPa (display) */
+    const jetEff = S.jet * (S.fJet ? .85 : 1);
+    const wm = sstep(.8, 3.0, A0), wi = 1 - wm;              /* idle circuit hands over to the main jet as airflow grows */
+    const mL = S.L > .02 ? clamp(1 + 2.5 * (S.L - .5), 0, 3) : 0;   /* fuel head: float level */
+    const common = A0 / 14.7 * (1 + .55 * c) * mL / Math.pow(rho, .4);
+    const FmT = common * jetEff * jetEff * wm + (S.L > .6 ? .6 * (S.L - .6) : 0);
+    const FiT = common * S.mix * wi;
+    S.pm = 55 * (1 - Math.pow(S.thr, 1.3)) * Math.pow(Math.min(1, n / 900), 2.5) * (S.fLeak ? .6 : 1);
+    S.Fm += (FmT - S.Fm) * (1 - Math.exp(-dt / (FmT > S.Fm ? .35 : .12)));
+    S.Fi += (FiT - S.Fi) * (1 - Math.exp(-dt / (FiT > S.Fi ? .35 : .12)));
+    S.Fa = S.accel && S.L > .02 ? .14 * S.tdot * (A + .8) : 0;
+    const Atr = 1 + 1.6 * S.tdot;                            /* manifold filling on a sudden throttle opening */
+    S.A = A; S.Atot = A * Atr + leakA;
+    S.Ftot = S.Fm + S.Fi + S.Fa;
+    S.afr = S.Ftot > .004 ? clamp(S.Atot / S.Ftot, 2, 45) : (S.Atot > .05 ? 45 : 0);
+
+    /* float bowl, needle valve, fuel pump */
+    const pumpRun = (S.running || S.crank > 0) && S.tank > 0;
+    const pump = pumpRun ? 5 * (S.fFilter ? .12 : 1) : 0;
+    S.valve = S.fNeedle ? 1 : clamp((.55 - S.L) / .1, 0, 1);
+    S.inflow = pump * S.valve;
+    let m = S.L * 20 + (S.inflow - S.Ftot) * dt; S.L = clamp(m / 20, 0, 1.1);
+    S.pumpFlow = pump;
+
+    /* tank */
+    if (S.running) S.tank = Math.max(0, S.tank - S.Ftot * dt * 30 / 14800);
+    if (S.tank <= 0 && S.running && S.L <= .02) { /* starved */ }
+
+    /* combustion quality */
+    const center = 14 - 5.5 * S.cold, d = S.afr - center;
+    S.eff = S.afr > 0 ? Math.exp(-Math.pow(d / (d < 0 ? 3.2 : 4.2), 2)) : 0;
+    if (S.afr > 20) S.eff *= .6;
+
+    /* engine speed */
+    if (S.running) {
+      const idle = 850 + 450 * c + 250 * S.cold;
+      const base = idle + (6500 - idle) * Math.pow(S.thr, .9) * (1 - .6 * S.load);
+      let Nt = base * (.25 + .75 * S.eff);
+      if (S.eff < .10 || (S.L < .02 && S.Ftot < .02)) Nt = 0;
+      S.N += (Nt - S.N) * (1 - Math.exp(-dt / .55));
+      S.cold = Math.max(0, S.cold - dt * .03 * (.3 + S.N / 3000));
+      S.state = S.eff < .55 ? "miss" : "run";
+      if (S.N < 320) { S.running = false; S.state = "stall"; say("stall"); }
+    } else if (S.crank <= 0) { S.N *= Math.exp(-dt / .5); if (S.N < 5) S.N = 0; if (S.state !== "stall") S.state = "off"; }
+
+    /* mixture messages */
+    if (S.running && S.t - S.msgT > 4) {
+      if (S.afr > 18.5) say("lean"); else if (S.afr > 0 && S.afr < 10.5 && S.N > 600) say("rich");
+      else if (S.msg === "lean" || S.msg === "rich") say("good");
+    }
+    S.shake = S.running && S.eff < .7 ? (1 - S.eff) * 3 : 0;
+    S.flash = Math.max(0, S.flash - dt * 4);
+    if (S.running && S.afr > 19 && rnd() < dt * 1.6) S.flash = 1;
+
+    /* visual crank */
+    const visRPS = S.crank > 0 ? .55 : S.N <= 5 ? 0 : .6 + 2.4 * clamp(S.N / 6500, 0, 1);
+    const oldStroke = Math.floor((S.theta % 720) / 180);
+    S.theta = (S.theta + visRPS * 360 * dt) % 720;
+    const newStroke = Math.floor(S.theta / 180);
+    if (oldStroke !== newStroke && newStroke === 2) S.fireNow = S.running && rnd() < clamp(S.eff * 1.5, 0, 1);
+
+    stepParticles(dt);
+
+    S.histT += dt;
+    if (S.histT > .25) { S.histT = 0; S.hist.push(S.running || S.crank > 0 ? S.afr : 0); if (S.hist.length > 240) S.hist.shift(); }
+  }
+
+  /* ---------- particles ---------- */
+  const pool = [], smoke = [], drops = [];
+  function airSpeed() { return 24 + 190 * Math.sqrt(clamp(S.Atot / 25, 0, 1.2)); }
+  function spawn(dt) {
+    const rate = (S.running || S.crank > 0 ? 30 + 230 * Math.sqrt(clamp(S.Atot / 25, 0, 1)) : 0);
+    let k = rate * dt; while (k > 0) { if (k >= 1 || rnd() < k) { if (pool.length < 620) pool.push({ type: 0, st: 0, y: 24, u: rnd() * 2 - 1, s: 0, v: .85 + rnd() * .3, off: rnd() * 2 - 1, a: 1, age: 0, tint: 0 }); } k -= 1; }
+    const fm = S.Fm * 90 * dt, fi = S.Fi * 160 * dt;
+    let a = fm; while (a > 0) { if ((a >= 1 || rnd() < a) && pool.length < 700) pool.push({ type: 1, st: 0, y: 160 + rnd() * 6, u: -.95, s: 0, v: .8 + rnd() * .4, off: rnd() * 1.2 - .6, a: 1, age: 0, tint: 1, port: 0 }); a -= 1; }
+    a = fi; while (a > 0) { if ((a >= 1 || rnd() < a) && pool.length < 700) pool.push({ type: 1, st: 0, y: 247, u: -.95, s: 0, v: .8 + rnd() * .4, off: rnd() * 1.2 - .6, a: 1, age: 0, tint: 1, port: 1 }); a -= 1; }
+    a = S.Fa * 140 * dt; while (a > 0) { if (a >= 1 || rnd() < a) drops.push({ x: 534, y: 112, vx: -(90 + rnd() * 80), vy: -20 + rnd() * 60, a: 1 }); a -= 1; }
+    /* flooding drip from the venturi when level is above the nozzle */
+    if (S.L > .6 && !S.running) { let b = (S.L - .55) * 30 * dt; while (b > 0) { if (b >= 1 || rnd() < b) pool.push({ type: 1, st: 0, y: 162, u: -.95, s: 0, v: .3, off: rnd() - .5, a: 1, age: 0, tint: 1, port: 0 }); b -= 1; } }
+  }
+  function intakeLift() { const a = S.theta; const r = 18; return Math.min(clamp((a - 0) / r, 0, 1), 1 - clamp((a - (180 - r)) / r, 0, 1)); }
+  function exhaustLift() { const a = S.theta, r = 18; return Math.min(clamp((a - 540) / r, 0, 1), 1 - clamp((a - (720 - r)) / r, 0, 1)); }
+  function stepParticles(dt) {
+    spawn(dt);
+    const base = airSpeed(), lift = intakeLift();
+    for (let i = pool.length - 1; i >= 0; i--) {
+      const p = pool[i]; p.age += dt;
+      if (p.st === 0) {
+        const area = 46 / halfW(p.y), v = base * p.v * clamp(area, 1, 2.2) * (p.type === 1 ? .95 : 1);
+        p.y += v * dt;
+        if (p.type === 1) p.u = lerp(p.u, p.off, 1 - Math.exp(-dt * 3.2));
+        if (p.y >= 282) { p.st = 1; p.s = 0; }
+      } else if (p.st === 1) {
+        p.s += base * .85 * p.v * (.4 + .6 * lift) * dt;
+        if (p.s >= MAN_LEN - 6) { if (lift > .12) { p.st = 2; p.cy = 322; p.cx = 735 + (rnd() - .5) * 6; p.ty = 340 + rnd() * 50; p.a = 1; } else p.a -= dt * 6; }
+      } else {
+        p.cy += 140 * dt; p.cx = lerp(p.cx, 712 + rnd() * 96, dt * 2); p.a -= dt * 1.8;
+      }
+      if (p.a <= 0 || p.age > 9 || (p.st === 2 && p.cy > p.ty)) pool.splice(i, 1);
+    }
+    for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i]; d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 220 * dt; d.a -= dt * 1.6; if (d.a <= 0 || d.x < 470) drops.splice(i, 1); }
+    /* exhaust */
+    const el = exhaustLift();
+    if (el > .1 && S.running) { let k = 70 * dt * el; while (k > 0) { if (k >= 1 || rnd() < k) smoke.push({ s: 0, a: .7, r: 3 + rnd() * 2, dark: S.afr < 11 ? 1 : 0, off: (rnd() - .5) * 8, v: .8 + rnd() * .4 }); k -= 1; } }
+    for (let i = smoke.length - 1; i >= 0; i--) {
+      const s = smoke[i]; s.s += 120 * s.v * dt; s.r += dt * (s.dark ? 7 : 4); s.a -= dt * (s.dark ? .22 : .38);
+      if (s.s > EXH_LEN) { s.a -= dt * .4; }
+      if (s.a <= 0) smoke.splice(i, 1);
+    }
+    if (smoke.length > 260) smoke.splice(0, smoke.length - 260);
+  }
+
+  /* ---------- drawing helpers ---------- */
+  function polyline(pts) { ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); }
+  function pathStroke(p, w, col) { polyline(p.pts); ctx.lineWidth = w; ctx.strokeStyle = col; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke(); }
+  function flowDash(p, w, col, speed) { ctx.save(); ctx.setLineDash([4, 9]); ctx.lineDashOffset = -S.t * speed; pathStroke(p, w, col); ctx.restore(); }
+  function text(t, x, y, col, al, size) { ctx.fillStyle = col || TC.muted; ctx.font = size ? FONT.replace("9.5px", size + "px") : FONT; ctx.textAlign = al || "center"; ctx.fillText(t, x, y); }
+  function badge(n, x, y) { ctx.fillStyle = TC.accent; ctx.beginPath(); ctx.arc(x, y, 8, 0, 6.283); ctx.fill(); ctx.fillStyle = TC.light ? "#fff" : "#10110f"; ctx.font = '700 9px "DM Sans",sans-serif'; ctx.textAlign = "center"; ctx.fillText(String(n), x, y + 3.2); }
+  function plate(cx, cy, halfLen, ang, w) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang); ctx.strokeStyle = TC.text; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-halfLen, 0); ctx.lineTo(halfLen, 0); ctx.stroke(); ctx.fillStyle = TC.accent; ctx.beginPath(); ctx.arc(0, 0, 3.4, 0, 6.283); ctx.fill(); ctx.restore(); }
+
+  const bowlTop = () => BOWL.y + BOWL.h - clamp(S.L, 0, 1.05) * (BOWL.h - 25) - 0;
+  function gasColor(a) {
+    const s = Math.floor(a / 180), t = (a % 180) / 180, m = afrRGB(S.afr || 14.7), L = TC.light;
+    const BLUE = L ? [30, 120, 230] : [95, 180, 255], AMBER = L ? [214, 130, 0] : [255, 190, 70], ORANGE = L ? [225, 70, 20] : [255, 120, 40], GREY = L ? [110, 110, 100] : [160, 160, 150];
+    const mix = (x, y, k) => x.map((v, i) => Math.round(v + (y[i] - v) * k));
+    let c, al;
+    if (s === 0) { c = mix(BLUE, m, .55); al = .2 + .12 * t; } else if (s === 1) { c = mix(mix(BLUE, m, .55), AMBER, t); al = .3 + .3 * t; } else if (s === 2) { c = mix(ORANGE, GREY, t); al = .7 - .4 * t; } else { c = GREY; al = .38 - .2 * t; }
+    return rgb(c, al.toFixed(3));
+  }
+
+  function draw() {
+    ctx.setTransform(sc, 0, 0, sc, 0, 0); ctx.clearRect(0, 0, W, H);
+    const line = rgba(TC.text, .14), fuelA = a => rgb(FUEL(), a), run = S.running || S.crank > 0;
+
+    /* ----- fuel supply line ----- */
+    const fl = S.pumpFlow || 0;
+    for (const k of ["line1", "line2", "line3"]) { pathStroke(PATH[k], 10, line); pathStroke(PATH[k], 6, TC.bg); }
+    const lineFuel = S.tank > 0 ? fuelA(.7) : "transparent";
+    if (fl > .05) for (const k of ["line1", "line2", "line3"]) flowDash(PATH[k], 3, lineFuel, 40 + 40 * fl);
+    else for (const k of ["line1", "line2", "line3"]) pathStroke(PATH[k], 3, S.tank > 0 ? fuelA(.28) : "transparent");
+    /* tank */
+    ctx.fillStyle = TC.surface2; ctx.strokeStyle = rgba(TC.text, .28); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(20, 340, 130, 160, 12); ctx.fill(); ctx.stroke();
+    const th = 148 * S.tank; ctx.fillStyle = fuelA(.55); ctx.beginPath(); ctx.roundRect(24, 496 - th, 122, th, 8); ctx.fill();
+    ctx.strokeStyle = fuelA(.9); ctx.lineWidth = 1.5; if (th > 2) { ctx.beginPath(); ctx.moveTo(24, 496 - th); ctx.lineTo(146, 496 - th); ctx.stroke(); }
+    ctx.fillStyle = rgba(TC.text, .5); ctx.beginPath(); ctx.roundRect(60, 328, 36, 12, 4); ctx.fill();
+    /* filter */
+    ctx.fillStyle = TC.bg; ctx.strokeStyle = S.fFilter ? "#ff5a2a" : rgba(TC.text, .5); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(176, 450, 36, 40, 6); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = S.fFilter ? "rgba(255,90,42,.8)" : rgba(TC.muted, .8); ctx.lineWidth = 1.2;
+    for (let x = 182; x < 210; x += 5) { ctx.beginPath(); ctx.moveTo(x, 456); ctx.lineTo(x, 484); ctx.stroke(); }
+    /* mechanical pump + diaphragm */
+    ctx.fillStyle = TC.bg; ctx.strokeStyle = TC.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(276, 470, 27, 0, 6.283); ctx.fill(); ctx.stroke();
+    const dia = run ? Math.sin(S.theta * Math.PI / 90) * 7 : 0;
+    ctx.strokeStyle = fuelA(.9); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(257, 470 + dia); ctx.quadraticCurveTo(276, 470 + dia * -1.3, 295, 470 + dia); ctx.stroke();
+    ctx.strokeStyle = rgba(TC.muted, .8); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(276, 497); ctx.lineTo(276, 512 + dia * .5); ctx.stroke();
+
+    /* ----- float bowl ----- */
+    ctx.fillStyle = TC.surface2; ctx.strokeStyle = rgba(TC.text, .3); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(BOWL.x, BOWL.y, BOWL.w, BOWL.h, 8); ctx.fill(); ctx.stroke();
+    const fy = Math.min(bowlTop(), BOWL.y + BOWL.h - 2), flood = S.L > .62;
+    ctx.fillStyle = fuelA(flood ? .62 : .5); ctx.fillRect(BOWL.x + 2, fy, BOWL.w - 4, BOWL.y + BOWL.h - fy - 2);
+    ctx.strokeStyle = fuelA(1); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(BOWL.x + 2, fy); ctx.lineTo(BOWL.x + BOWL.w - 2, fy); ctx.stroke();
+    /* float + arm + needle */
+    const flY = fy - 9; ctx.strokeStyle = rgba(TC.text, .7); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(375, 124); ctx.lineTo(344, flY + 8); ctx.stroke();
+    ctx.fillStyle = TC.accent; ctx.beginPath(); ctx.arc(375, 124, 3.5, 0, 6.283); ctx.fill();
+    ctx.fillStyle = rgba(TC.accent, .85); ctx.strokeStyle = TC.accent; ctx.beginPath(); ctx.roundRect(290, flY, 56, 16, 5); ctx.fill(); ctx.stroke();
+    const tip = 114 + 11 * S.valve; ctx.strokeStyle = S.fNeedle ? "#ff5a2a" : TC.text; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(330, tip + 15); ctx.lineTo(330, tip); ctx.stroke();
+    ctx.fillStyle = TC.bg; ctx.fillRect(322, 111, 16, 3);
+    if (S.inflow > .1) { ctx.strokeStyle = fuelA(.9); ctx.lineWidth = 2; ctx.setLineDash([3, 4]); ctx.lineDashOffset = -S.t * 40; ctx.beginPath(); ctx.moveTo(330, 116); ctx.lineTo(330, Math.min(fy, 150)); ctx.stroke(); ctx.setLineDash([]); }
+    if (S.L > 1.0) { ctx.fillStyle = fuelA(.8); for (let i = 0; i < 3; i++) { const yy = 255 + ((S.t * 60 + i * 14) % 40); ctx.beginPath(); ctx.arc(BOWL.x + 60 + i * 4, yy, 2, 0, 6.283); ctx.fill(); } }
+
+    /* ----- carburettor body + bore ----- */
+    ctx.fillStyle = TC.surface2; ctx.strokeStyle = rgba(TC.text, .3); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(410, 70, 180, 212, 6); ctx.fill(); ctx.stroke();
+    /* fuel passages (inside body) */
+    const act = (v, k) => clamp(v * k, 0, 1);
+    for (const [k, w] of [["main", 4], ["idle", 3]]) pathStroke(PATH[k], w + 4, rgba(TC.bg, .9));
+    pathStroke(PATH.main, 4, fuelA(.25)); pathStroke(PATH.idle, 3, fuelA(.22));
+    if (S.Fm > .01) flowDash(PATH.main, 3, fuelA(.4 + .6 * act(S.Fm, 2.5)), 30 + 90 * S.Fm);
+    if (S.Fi > .005) flowDash(PATH.idle, 2, fuelA(.4 + .6 * act(S.Fi, 12)), 30 + 500 * S.Fi);
+    /* emulsion bubbles in the main well */
+    if (S.Fm > .02) { ctx.fillStyle = rgba(TC.text, .75); for (let i = 0; i < 6; i++) { const t = (S.t * (.6 + S.Fm) + i / 6) % 1; ctx.beginPath(); ctx.arc(440 + Math.sin(i * 3 + S.t * 4) * 1.2, 272 - t * 112, 1.5, 0, 6.283); ctx.fill(); } }
+    /* bore */
+    ctx.save(); ctx.beginPath();
+    ctx.moveTo(CX - hw(70), 70); for (let y = 70; y <= 282; y += 4) ctx.lineTo(CX - hw(y), y);
+    for (let y = 282; y >= 70; y -= 4) ctx.lineTo(CX + hw(y), y); ctx.closePath(); ctx.fillStyle = TC.bg; ctx.fill(); ctx.clip();
+    if (S.pview) {
+      const vis = clamp(Math.sqrt(S.Pv / 12) + .1 * (S.running ? 1 : 0), 0, 1), cvac = clamp(.5 * Math.pow(S.choke, 1.5) * 1.2 + 0, 0, 1);
+      for (let y = 70; y < 282; y += 3) {
+        const area = (46 / hw(y)); let vf = (area * area - 1) / 3.37; let a = vf * vis * .85;
+        if (y < 84) a += cvac * .1; if (y > 238) a = clamp(S.pm / 55, 0, 1) * .55;
+        if (y > 84 && y < 94 && S.choke > .4) a = Math.max(a, S.choke * .15);
+        ctx.fillStyle = TC.light ? `rgba(40,90,230,${a.toFixed(3)})` : `rgba(95,150,255,${a.toFixed(3)})`; ctx.fillRect(CX - 50, y, 100, 3.2);
+      }
+    }
+    ctx.restore();
+    ctx.strokeStyle = rgba(TC.text, .45); ctx.lineWidth = 2; ctx.beginPath(); for (let y = 70; y <= 282; y += 4) { y === 70 ? ctx.moveTo(CX - hw(y), y) : ctx.lineTo(CX - hw(y), y); } ctx.stroke();
+    ctx.beginPath(); for (let y = 70; y <= 282; y += 4) { y === 70 ? ctx.moveTo(CX + hw(y), y) : ctx.lineTo(CX + hw(y), y); } ctx.stroke();
+    /* accelerator pump (right side), linked to the throttle lever */
+    const lev = 236 - 40 * S.thr, pb = lev - 38, pt = pb - 10;
+    pathStroke(PATH.accel, 10, line); pathStroke(PATH.accel, 6, TC.bg); pathStroke(PATH.accel, 3, fuelA(.25));
+    if (S.Fa > .02 || S.tdot > .05) flowDash(PATH.accel, 3, fuelA(.95), 160);
+    ctx.fillStyle = TC.surface2; ctx.strokeStyle = rgba(TC.text, .3); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(676, 100, 44, 98, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = fuelA(.4); ctx.fillRect(679, 103, 38, Math.max(0, pt - 103));
+    ctx.fillStyle = TC.accent; ctx.fillRect(679, pt, 38, 10);
+    ctx.strokeStyle = rgba(TC.text, .7); ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(698, pb); ctx.lineTo(698, lev); ctx.lineTo(590, 236); ctx.stroke();
+    if (!S.accel) { ctx.strokeStyle = "rgba(255,90,42,.85)"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(682, 130); ctx.lineTo(714, 162); ctx.moveTo(714, 130); ctx.lineTo(682, 162); ctx.stroke(); }
+
+    /* ----- air filter ----- */
+    ctx.fillStyle = TC.surface2; ctx.strokeStyle = rgba(TC.text, .3); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(430, 20, 140, 46, 6); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = rgba(TC.muted, .55); ctx.lineWidth = 1.2; for (let x = 438; x < 566; x += 6) { ctx.beginPath(); ctx.moveTo(x, 26); ctx.lineTo(x, 60); ctx.stroke(); }
+
+    /* ----- manifold ----- */
+    pathStroke(PATH.man, 24, line); pathStroke(PATH.man, 20, TC.bg);
+    if (S.pview) { pathStroke(PATH.man, 20, TC.light ? `rgba(40,90,230,${(clamp(S.pm / 55, 0, 1) * .45).toFixed(3)})` : `rgba(95,150,255,${(clamp(S.pm / 55, 0, 1) * .45).toFixed(3)})`); }
+
+    /* ----- engine ----- */
+    ctx.save();
+    if (S.shake > .1) ctx.translate((rnd() - .5) * S.shake, (rnd() - .5) * S.shake);
+    drawEngine();
+    ctx.restore();
+
+    /* ----- particles ----- */
+    const afrC = afrRGB(S.afr || 14.7), fc = FUEL(), air = TC.light ? [70, 110, 160] : [170, 200, 225];
+    if (!TC.light) ctx.globalCompositeOperation = "lighter";
+    const base = airSpeed();
+    for (const p of pool) {
+      let x, y, c, r = 2.1, a = p.a * clamp(p.age * 4, 0, 1);
+      if (p.st === 0) {
+        let ue = p.u; const sg = ue < 0 ? -1 : 1, ab = Math.abs(ue);
+        const wc = Math.exp(-Math.pow((p.y - 86) / 12, 2)) * S.choke, wt = Math.exp(-Math.pow((p.y - 236) / 14, 2)) * (1 - S.thr);
+        let ua = lerp(ab, Math.max(ab, .78), wc); ua = lerp(ua, .84 + .14 * ab, wt); ue = sg * ua;
+        x = CX + ue * halfW(p.y) * .92; y = p.y;
+        if (p.type === 1) { c = fc; r = 2.6; } else if (p.y > 162) c = air.map((v, i) => Math.round(lerp(v, afrC[i], sstep(162, 250, p.y) * .85))); else c = air;
+        if (p.y > 250 && p.type === 0) c = afrC;
+        if (p.type === 1 && p.y > 200) c = afrC.map((v, i) => Math.round(lerp(fc[i], v, sstep(200, 280, p.y))));
+      } else if (p.st === 1) {
+        const q = at(PATH.man, p.s); const nx = -q[3], ny = q[2], nl = Math.hypot(nx, ny) || 1;
+        x = q[0] + nx / nl * p.off * 7; y = q[1] + ny / nl * p.off * 7; c = afrC; r = p.type === 1 ? 2.3 : 2;
+        if (p.s > MAN_LEN - 30 && intakeLift() < .15) a *= clamp((MAN_LEN - p.s) / 30, 0, 1);
+      } else { x = p.cx; y = p.cy; c = afrC; r = 2.2; }
+      ctx.fillStyle = rgb(c, (a * (TC.light ? .95 : .85)).toFixed(3)); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+      if (!TC.light) { ctx.fillStyle = rgb(c, (a * .14).toFixed(3)); ctx.beginPath(); ctx.arc(x, y, r * 2.6, 0, 6.283); ctx.fill(); }
+    }
+    ctx.globalCompositeOperation = "source-over";
+    for (const d of drops) { ctx.fillStyle = fuelA(d.a.toFixed(3)); ctx.beginPath(); ctx.arc(d.x, d.y, 2.2, 0, 6.283); ctx.fill(); }
+    /* smoke */
+    for (const s of smoke) {
+      const q = at(PATH.exh, Math.min(s.s, EXH_LEN)); let x = q[0], y = q[1] + s.off * .3; if (s.s > EXH_LEN) { x = q[0] + (s.s - EXH_LEN) * .2; y = q[1] - (s.s - EXH_LEN) * .5; }
+      ctx.fillStyle = s.dark ? (TC.light ? `rgba(30,30,30,${(s.a * .8).toFixed(3)})` : `rgba(20,20,20,${(s.a * .95).toFixed(3)})`) : rgba(TC.muted, (s.a * .45).toFixed(3));
+      ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill();
+    }
+    /* backfire flash at the air horn */
+    if (S.flash > .02) { const g = ctx.createRadialGradient(CX, 40, 4, CX, 40, 80); g.addColorStop(0, `rgba(255,200,80,${(.8 * S.flash).toFixed(3)})`); g.addColorStop(1, "rgba(255,120,40,0)"); ctx.fillStyle = g; ctx.fillRect(CX - 90, -40, 180, 160); text(lb("pop"), CX, 12, "#ff9a3c", "center", 11); }
+
+    /* ----- plates ----- */
+    plate(CX, 86, hw(86) * .98, (1 - S.choke) * 1.4, 4);
+    plate(CX, 236, hw(236) * .98, .1 + S.thr * 1.4, 4.5);
+    /* idle mixture screw + main nozzle marker */
+    const sx = 396, tipX = 420 + 12 * (S.mix - .5); ctx.strokeStyle = rgba(TC.text, .8); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx, 246); ctx.lineTo(tipX, 246); ctx.stroke();
+    ctx.fillStyle = TC.accent; ctx.fillRect(sx - 6, 241, 8, 10);
+    ctx.fillStyle = fuelA(.9); ctx.beginPath(); ctx.arc(478, 160, 2.6, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.arc(456, 246, 2.2, 0, 6.283); ctx.fill();
+    /* main jet restrictor */
+    ctx.fillStyle = S.fJet ? "#ff5a2a" : TC.text; ctx.fillRect(331, 255, 8, 4 + (S.fJet ? 0 : 0));
+
+    /* vacuum readout at throat */
+    if (S.pview) { text("−" + num(S.Pv.toFixed(1)) + " kPa", 560, 168, TC.accent, "left", 10); text(lb("vac") + " −" + num(S.pm.toFixed(0)), 552, 262, TC.accent, "left", 10); }
+
+    /* ----- labels ----- */
+    const L1 = (n, bx, by, k, tx, ty, al) => { badge(n, bx, by); text(lb(k), tx, ty, TC.muted, al || "left"); };
+    L1(1, 420, 26, "n1", 408, 29, "right"); L1(2, 606, 86, "n2", 620, 89); L1(3, 606, 160, "n3", 620, 163); L1(4, 606, 262, "n4", 620, 265);
+    L1(5, 262, 124, "n5", 276, 127); L1(6, 352, 296, "n6", 366, 299); L1(7, 404, 64, "n7", 392, 67, "right"); L1(8, 698, 86, "n8", 712, 89);
+    L1(9, 560, 326, "n9", 574, 329); L1(10, 846, 400, "n10", 860, 403); L1(11, 36, 356, "n11", 52, 360);
+    badge(12, 194, 506); text(lb("n12"), 194, 524, TC.muted, "center"); badge(13, 276, 520); text(lb("n13"), 276, 538, TC.muted, "center");
+    text(lb("exh"), 930, 254, TC.muted, "center");
+  }
+
+  function drawEngine() {
+    const a = S.theta, ar = a * Math.PI / 180, R = CRK.R, Ln = CRK.L;
+    const pinY = CRK.y - (R * Math.cos(ar) + Math.sqrt(Ln * Ln - Math.pow(R * Math.sin(ar), 2)));
+    const pTop = pinY - 34, il = intakeLift(), el = exhaustLift();
+    /* head block with carved intake and exhaust ports */
+    ctx.fillStyle = TC.surface2; ctx.strokeStyle = rgba(TC.text, .3); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(690, 252, 140, 72, 4); ctx.fill(); ctx.stroke();
+    pathStroke(PATH.man, 20, TC.bg);
+    pathStroke(PATH.exh, 24, rgba(TC.text, .14)); pathStroke(PATH.exh, 20, TC.bg);
+    /* liner walls */
+    ctx.fillStyle = TC.surface2; ctx.strokeStyle = rgba(TC.text, .3); ctx.fillRect(696, 324, 14, 148); ctx.fillRect(810, 324, 14, 148); ctx.strokeRect(696, 324, 14, 148); ctx.strokeRect(810, 324, 14, 148);
+    /* gas */
+    const h = Math.max(0, pTop - 322); ctx.fillStyle = gasColor(a); ctx.fillRect(710, 322, 100, h);
+    /* flame */
+    if (S.fireNow && a >= 352 && a < 540) { const f = sstep(352, 368, a) * (1 - .85 * sstep(368, 540, a)); const g = ctx.createLinearGradient(0, 322, 0, pTop); g.addColorStop(0, `rgba(255,226,122,${(.9 * f).toFixed(3)})`); g.addColorStop(1, `rgba(255,90,42,${(.9 * f).toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(710, 322, 100, h); }
+    /* piston, rod, crank */
+    ctx.fillStyle = TC.surface; ctx.strokeStyle = TC.accent; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(713, pTop, 94, 62, 3); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = rgba(TC.accent, .5); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(713, pTop + 9); ctx.lineTo(807, pTop + 9); ctx.moveTo(713, pTop + 15); ctx.lineTo(807, pTop + 15); ctx.stroke();
+    const cx = CRK.x + R * Math.sin(ar), cy = CRK.y - R * Math.cos(ar);
+    ctx.strokeStyle = rgba(TC.text, .55); ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(CRK.x, pinY); ctx.lineTo(cx, cy); ctx.stroke();
+    ctx.strokeStyle = rgba(TC.accent, .7); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(CRK.x, CRK.y, 46, 0, 6.283); ctx.stroke();
+    ctx.strokeStyle = TC.accent; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(CRK.x, CRK.y); ctx.lineTo(cx, cy); ctx.stroke();
+    ctx.fillStyle = TC.accent; ctx.beginPath(); ctx.arc(CRK.x, CRK.y, 7, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 6.283); ctx.fill();
+    ctx.fillStyle = TC.bg; ctx.strokeStyle = TC.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(CRK.x, pinY, 5, 0, 6.283); ctx.fill(); ctx.stroke();
+    /* valves */
+    for (const [vx, lift] of [[735, il], [785, el]]) {
+      const off = 9 * lift; ctx.strokeStyle = TC.text; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(vx, 238 + off); ctx.lineTo(vx, 322 + off); ctx.stroke();
+      ctx.fillStyle = TC.text; ctx.fillRect(vx - 11, 321 + off, 22, 5); ctx.fillRect(vx - 7, 232 + off, 14, 6);
+    }
+    /* spark plug */
+    ctx.fillStyle = TC.muted; ctx.fillRect(757, 246, 6, 78); ctx.fillStyle = TC.text; ctx.fillRect(753, 236, 14, 10);
+    const sp = S.running && a >= 348 && a < 372 && S.fireNow;
+    if (sp) { ctx.strokeStyle = "#ffe27a"; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 8; i++) { const an = i * .785; ctx.moveTo(760 + Math.cos(an) * 6, 332 + Math.sin(an) * 6); ctx.lineTo(760 + Math.cos(an) * 15, 332 + Math.sin(an) * 15); } ctx.stroke(); }
+  }
+
+  /* ---------- trace ---------- */
+  function trace() {
+    const w = tr.width, h = tr.height, d = devicePixelRatio || 1; tx.clearRect(0, 0, w, h);
+    const lo = 6, hi = 26, Y = v => h - (clamp(v, lo, hi) - lo) / (hi - lo) * h;
+    tx.fillStyle = rgba(TC.accent, .12); tx.fillRect(0, Y(15.6), w, Y(14) - Y(15.6));
+    tx.setLineDash([6 * d, 6 * d]); tx.lineWidth = d;
+    if (S.efi) { tx.strokeStyle = rgba(TC.text, .75); tx.beginPath(); tx.moveTo(0, Y(14.7)); tx.lineTo(w, Y(14.7)); tx.stroke(); }
+    tx.strokeStyle = rgba(TC.muted, .4); for (const v of [10, 18, 22]) { tx.beginPath(); tx.moveTo(0, Y(v)); tx.lineTo(w, Y(v)); tx.stroke(); }
+    tx.setLineDash([]);
+    if (S.hist.length < 2) return;
+    tx.lineWidth = 2 * d; tx.lineJoin = "round";
+    for (let i = 1; i < S.hist.length; i++) {
+      const v0 = S.hist[i - 1], v1 = S.hist[i]; if (v0 <= 0 || v1 <= 0) continue;
+      tx.strokeStyle = rgb(afrRGB(v1), 1); tx.beginPath(); tx.moveTo((i - 1) / 239 * w, Y(v0)); tx.lineTo(i / 239 * w, Y(v1)); tx.stroke();
+    }
+  }
+
+  /* ---------- UI ---------- */
+  let lastUi = 0;
+  function ui(force) {
+    const now = performance.now(); if (!force && now - lastUi < 90) return; lastUi = now;
+    const B = bi(), run = S.running || S.crank > 0;
+    const afr = run ? S.afr : 0;
+    $("fg-afr").textContent = afr > 0 ? num(afr.toFixed(1)) + ":1" : "--";
+    $("fg-rpm").textContent = num(Math.round(S.N / 10) * 10);
+    $("fg-fuel").textContent = num((S.running ? S.Ftot * 4.86 : 0).toFixed(1));
+    $("fg-bowl").textContent = num(Math.round(clamp(S.L, 0, 1) * 100));
+    $("fg-vac").textContent = num(S.pm.toFixed(0));
+    $("fg-tank").textContent = num(Math.round(S.tank * 100));
+    let mk = "off"; if (afr > 0) mk = afr < 12.5 ? "rich" : afr > 16 ? "lean" : "ideal";
+    const pill = $("fuel-mix"), cls = { rich: "hot", ideal: "", lean: "cold", off: "warn" }[mk];
+    pill.className = "sim-pill " + cls; pill.textContent = T.mix[mk][B] + (afr > 0 ? " · λ " + num((afr / 14.7).toFixed(2)) : "");
+    const es = $("fuel-eng"); es.textContent = T.eng[S.state][B];
+    es.className = "sim-pill " + (S.state === "run" ? "" : S.state === "miss" ? "hot" : S.state === "crank" ? "cold" : "crit");
+    const mark = $("afr-mark"); mark.style.display = afr > 0 ? "block" : "none"; mark.style.left = ((clamp(afr, 8, 22) - 8) / 14 * 100) + "%";
+    $("fuel-msg").textContent = T.msg[S.msg][B];
+    $("f-thr-o").textContent = num(Math.round(S.thr * 100)) + "%";
+    $("f-start").disabled = S.running || S.crank > 0; $("f-stop").disabled = !S.running && S.crank <= 0;
+  }
+  function drawAll() { draw(); trace(); ui(true); }
+  function resize() { const w = cv.getBoundingClientRect().width, d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.max(1, Math.round(w * d)); cv.height = Math.round(w * H / W * d); sc = cv.width / W; const r = tr.getBoundingClientRect(); tr.width = Math.max(1, Math.round(r.width * (devicePixelRatio || 1))); tr.height = Math.max(1, Math.round(r.height * (devicePixelRatio || 1))); drawAll(); }
+  let sc = 1;
+
+  let last = performance.now(), visible = false, raf = 0;
+  function loop(now) { raf = 0; if (!visible) return; const dt = Math.min(.05, (now - last) / 1000); last = now; step(dt); draw(); trace(); ui(false); raf = requestAnimationFrame(loop); }
+  function start() { if (raf || !visible) return; last = performance.now(); raf = requestAnimationFrame(loop); }
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) start(); }, { threshold: .08 }).observe(sim);
+  function settle() { for (let i = 0; i < 160; i++) step(.05); drawAll(); }
+
+  /* ---------- controls ---------- */
+  const sl = {
+    thr: [v => { S.thrCmd = v / 100; }, v => ""],
+    choke: [v => { S.choke = v / 100; }, v => v + "%"],
+    load: [v => { S.load = v / 100; }, v => v + "%"],
+    mix: [v => { S.mix = v / 100; }, v => (v / 100).toFixed(2) + "×"],
+    jet: [v => { S.jet = v / 100; }, v => (v / 100).toFixed(2) + "×"],
+    alt: [v => { S.alt = +v; }, v => v + " m"]
+  };
+  for (const id in sl) {
+    const el = $("f-" + id), o = $("f-" + id + "-o");
+    const f = () => { sl[id][0](+el.value); if (id !== "thr") o.textContent = num(sl[id][1](el.value)); if (reduceMotion) { S.thr = S.thrCmd; settle(); } };
+    el.addEventListener("input", f); f();
+  }
+  function setv(id, v) { const el = $("f-" + id); el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); }
+  $("f-start").onclick = () => { if (!S.running && S.crank <= 0) { S.crank = 2.2; S.state = "crank"; } };
+  $("f-stop").onclick = () => { S.running = false; S.crank = 0; S.state = "off"; };
+  $("f-cold").onclick = () => { S.running = false; S.crank = 0; S.N = 0; S.cold = 1; S.state = "off"; S.L = .5; setv("thr", 0); setv("choke", 0); S.hist = []; say("cold"); if (reduceMotion) settle(); };
+  $("f-refuel").onclick = () => { S.tank = 1; say("refuel"); };
+  $("f-snap").onclick = () => { const back = +$("f-thr").value; setv("thr", 90); clearTimeout(S.snapBack); S.snapBack = setTimeout(() => setv("thr", back), 2200); };
+  sim.querySelectorAll("[data-fsc]").forEach(b => b.onclick = () => { const [t, l] = { idle: [3, 10], cruise: [25, 30], wot: [100, 25] }[b.dataset.fsc]; setv("thr", t); setv("load", l); });
+  const tg = (id, key) => { const el = $(id); el.onclick = () => { S[key] = !S[key]; el.classList.toggle("on", S[key]); if (reduceMotion) settle(); }; el.classList.toggle("on", S[key]); };
+  tg("f-accel", "accel"); tg("f-pview", "pview"); tg("f-efi", "efi");
+  tg("f-x-filter", "fFilter"); tg("f-x-jet", "fJet"); tg("f-x-needle", "fNeedle"); tg("f-x-leak", "fLeak");
+  new MutationObserver(() => { for (const id in sl) if (id !== "thr") $("f-" + id + "-o").textContent = num(sl[id][1]($("f-" + id).value)); drawAll(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  new MutationObserver(() => drawAll()).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", resize);
+  S.theta = 40; for (let i = 0; i < 60; i++) step(.05);
+  resize(); if (reduceMotion) settle();
+})();
+
+
+})();
+</script>
+
     <section class="lab-section section-shell">
-      <div class="lab-copy reveal"><p class="eyebrow">06 / MINI ENGINEERING LAB</p><h2 data-en="Curiosity starts with <em>questions.</em>" data-bn="কৌতূহল শুরু হয় <em>প্রশ্ন থেকে।</em>">Curiosity starts with <em>questions.</em></h2><p data-en="Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed." data-bn="একটি বিষয় বেছে নিয়ে সংক্ষিপ্ত নোট দেখুন। এটি একটি ছোট অফলাইন ইন্টারঅ্যাকটিভ ফিচার—কোনো API বা পেইড সার্ভিস লাগবে না।">Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed.</p></div>
+      <div class="lab-copy reveal"><p class="eyebrow">09 / MINI ENGINEERING LAB</p><h2 data-en="Curiosity starts with <em>questions.</em>" data-bn="কৌতূহল শুরু হয় <em>প্রশ্ন থেকে।</em>">Curiosity starts with <em>questions.</em></h2><p data-en="Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed." data-bn="একটি বিষয় বেছে নিয়ে সংক্ষিপ্ত নোট দেখুন। এটি একটি ছোট অফলাইন ইন্টারঅ্যাকটিভ ফিচার—কোনো API বা পেইড সার্ভিস লাগবে না।">Choose a topic to see a short learning note. This mini lab is a simple offline interactive feature—no API or paid service needed.</p></div>
       <div class="lab-widget reveal"><div class="lab-tabs" role="tablist" aria-label="Engineering topics"><button class="lab-tab active" type="button" role="tab" aria-selected="true" tabindex="0" data-topic="engine">Engine</button><button class="lab-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-topic="brakes">Brakes</button><button class="lab-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-topic="transmission">Transmission</button></div><div class="lab-note"><span class="lab-note-icon" id="lab-icon">⚙</span><h3 id="lab-title">Engine basics</h3><p id="lab-text">An engine converts energy from fuel into mechanical power. Learning the four-stroke cycle is a useful starting point for understanding many petrol engines.</p></div><p class="lab-footnote">A small learning resource · Not a repair guide</p></div>
     </section>
 
     <section class="vision-section section-shell" id="vision" aria-labelledby="vision-title">
       <div class="vision-intro reveal">
-        <p class="eyebrow">08 / MY FINAL VISION</p>
+        <p class="eyebrow">10 / MY FINAL VISION</p>
         <h2 id="vision-title" data-en="Building a future through <em>knowledge.</em>" data-bn="জ্ঞান ও দক্ষতায় <em>ভবিষ্যৎ গড়া।</em>">Building a future through <em>knowledge.</em></h2>
         <p data-en="My vision is to become a skilled and responsible Automobile Engineer who understands technology, solves real-world problems and keeps learning with curiosity and purpose." data-bn="আমার লক্ষ্য একজন দক্ষ ও দায়িত্বশীল অটোমোবাইল ইঞ্জিনিয়ার হয়ে ওঠা—যিনি প্রযুক্তি বোঝেন, বাস্তব সমস্যার সমাধান করেন এবং কৌতূহল ও নিষ্ঠার সঙ্গে প্রতিনিয়ত শিখে যান।">My vision is to become a skilled and responsible Automobile Engineer who understands technology, solves real-world problems and keeps learning with curiosity and purpose.</p>
       </div>
@@ -1352,7 +2405,7 @@ window.__ecf={S,scenario,render:()=>render(0,0),telemetry,scope};
     <section class="contact-section section-shell" id="contact" aria-labelledby="contact-title">
       <div class="contact-layout">
         <div class="contact-inner reveal">
-          <p class="eyebrow">09 / LET’S CONNECT</p>
+          <p class="eyebrow">11 / LET’S CONNECT</p>
           <h2 id="contact-title" data-en="Let’s make something <em>meaningful.</em>" data-bn="চলুন অর্থবহ কিছু <em>তৈরি করি।</em>">Let’s make something <em>meaningful.</em></h2>
           <p data-en="Have an idea, a project, or just want to talk about engineering and technology? I’d be happy to hear from you." data-bn="কোনো আইডিয়া, প্রজেক্ট, কিংবা ইঞ্জিনিয়ারিং ও প্রযুক্তি নিয়ে কথা বলতে চান? আপনার সঙ্গে কথা বলতে ভালো লাগবে।">Have an idea, a project, or just want to talk about engineering and technology? I’d be happy to hear from you.</p>
           <small class="email-note">Choose your preferred way to get in touch.</small>
@@ -1394,5 +2447,6 @@ window.__ecf={S,scenario,render:()=>render(0,0),telemetry,scope};
     <small>Offline portfolio guide · No AI API required</small>
   </aside>
 
+<script>setTimeout(function(){if(!document.querySelector(".reveal.visible"))document.documentElement.classList.add("reveal-fallback")},2500);</script>
 </body>
 </html>
